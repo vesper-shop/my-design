@@ -1,8 +1,8 @@
 import { defineConfig } from "vite-plus";
 import react from "@vitejs/plugin-react";
-import { sharingPages, resolvePage } from "./src/lib/metadata";
+import { pageMetadata, sharingPages, resolvePage } from "./src/lib/metadata";
 
-import { renderMetadata } from "./scripts/site-metadata";
+import { renderMetadata, siteUrl } from "./scripts/site-metadata";
 
 export default defineConfig({
   lint: {
@@ -46,6 +46,34 @@ export default defineConfig({
               source: renderMetadata(index.source, page.locale, page.documentId, page.section),
             });
           }
+          this.emitFile({
+            type: "asset",
+            fileName: "404.html",
+            source: index.source
+              .replace(/\s*<link rel="canonical"[^>]*>/, "")
+              .replace(
+                "<!-- site-metadata:end -->",
+                '<meta name="robots" content="noindex" />\n<!-- site-metadata:end -->',
+              ),
+          });
+          const home = pageMetadata("en");
+          this.emitFile({
+            type: "asset",
+            fileName: "llms.txt",
+            source: [
+              `# ${home.siteName}`,
+              "",
+              `> ${home.description}`,
+              "",
+              "## Pages",
+              "",
+              ...sharingPages.map(
+                (page) =>
+                  `- [${page.title}](${new URL(page.path, siteUrl).href}) (${page.locale}): ${page.description}`,
+              ),
+              "",
+            ].join("\n"),
+          });
         },
       },
     },
