@@ -22,12 +22,10 @@ export function setLocale(next: Locale) {
   try {
     window.localStorage.setItem(localeKey, next);
   } catch (error) {
-    if (
-      !(
-        error instanceof DOMException &&
-        (error.name === "SecurityError" || error.name === "QuotaExceededError")
-      )
-    )
+    if (!(
+      error instanceof DOMException &&
+      (error.name === "SecurityError" || error.name === "QuotaExceededError")
+    ))
       throw error;
   }
   syncLocaleMetadata();
