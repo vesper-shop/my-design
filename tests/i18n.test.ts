@@ -52,7 +52,7 @@ it("shows a localized loading status and redirects only once under StrictMode", 
   render(createElement(StrictMode, null, createElement(LoadingLanding)));
   expect(screen.getByRole("status").textContent).toBe(englishLoading.status);
   expect(screen.getByRole("link", { name: englishLoading.continue }).getAttribute("href")).toBe(
-    "https://design.you-find.me/zh/oc/",
+    "https://design.kawa.ee/zh/oc/",
   );
   expect(document.title).toBe("l0ad.ing");
   act(() => {
@@ -62,7 +62,7 @@ it("shows a localized loading status and redirects only once under StrictMode", 
   act(() => {
     vi.advanceTimersByTime(1);
   });
-  expect(replace).toHaveBeenCalledExactlyOnceWith("https://design.you-find.me/zh/oc/");
+  expect(replace).toHaveBeenCalledExactlyOnceWith("https://design.kawa.ee/zh/oc/");
 });
 
 it("cancels the loading redirect when the page unmounts", () => {
@@ -102,7 +102,7 @@ it("shortens the intro for reduced motion and keeps the Chinese status accessibl
   act(() => {
     vi.advanceTimersByTime(1);
   });
-  expect(replace).toHaveBeenCalledExactlyOnceWith("https://design.you-find.me/zh/oc/");
+  expect(replace).toHaveBeenCalledExactlyOnceWith("https://design.kawa.ee/zh/oc/");
 });
 
 it.each(["ring", "dots", "bars", "wave", "pulse", "bouncing-dots"])(
@@ -368,13 +368,13 @@ it("resolves localized sharing routes and preserves legacy document links", () =
 it("updates the share URL and metadata while retaining query parameters and hash", () => {
   history.replaceState(null, "", "/documents/essay/?source=link#section");
   document.head.innerHTML +=
-    '<link rel="canonical" href="https://design.you-find.me/documents/essay/"><meta property="og:image"><meta property="og:url">';
+    '<link rel="canonical" href="https://design.kawa.ee/documents/essay/"><meta property="og:image"><meta property="og:url">';
   setLocale("zh");
   expect(location.pathname).toBe("/zh/documents/essay/");
   expect(location.search).toBe("?source=link");
   expect(location.hash).toBe("#section");
   expect(document.querySelector('meta[property="og:image"]')?.getAttribute("content")).toBe(
-    "https://design.you-find.me/og/zh-essay.png",
+    "https://design.kawa.ee/og/zh-essay.png",
   );
   expect(document.title).toBe(pageMetadata("zh", "essay").title);
   history.replaceState(null, "", "/");

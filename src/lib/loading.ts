@@ -1,2 +1,2 @@
 export const loadingHost = "l0ad.ing";
-export const loadingDestination = "https://design.you-find.me/zh/oc/";
+export const loadingDestination = "https://design.kawa.ee/zh/oc/";

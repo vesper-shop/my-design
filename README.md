@@ -2,11 +2,11 @@
 
 A bilingual design guide and Vesper character profile built with React, TypeScript and Vite+.
 
-`design.you-find.me` serves the design site. `l0ad.ing` shows a random [Loading UI](https://www.loading-ui.com/) animation on black, then redirects to the Chinese character profile after 1.8 seconds. Both use the same build; the intro runs only on `l0ad.ing`.
+`design.kawa.ee` serves the design site. `l0ad.ing` shows a random [Loading UI](https://www.loading-ui.com/) animation on black, then redirects to the Chinese character profile after 1.8 seconds. Both use the same build; the intro runs only on `l0ad.ing`.
 
 ## Development
 
-Use Node.js 22.22.2+, 24.15+ or 26+, and pnpm 12.6.0.
+Use Node.js 22.22.2+, 24.15+ or 26+, and pnpm 12.29.0.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -32,13 +32,13 @@ Images, icons and the sitemap are committed under `public/`. After changing thei
 
 Build from the repository root with `pnpm run build`; the output is `dist/`.
 
-| Host                 | Service            | Configuration                                                                                             |
-| -------------------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
-| `design.you-find.me` | GitHub Pages       | `.github/workflows/deploy.yml` deploys `main`; select GitHub Actions in Settings → Pages                  |
-| `l0ad.ing`           | Cloudflare Workers | Connect `main`; deploy with `pnpm dlx wrangler@4.143.0 deploy`; `wrangler.jsonc` configures static assets |
+| Host             | Service            | Configuration                                                                                             |
+| ---------------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
+| `design.kawa.ee` | GitHub Pages       | `.github/workflows/deploy.yml` deploys `main`; select GitHub Actions in Settings → Pages                  |
+| `l0ad.ing`       | Cloudflare Workers | Connect `main`; deploy with `pnpm dlx wrangler@4.143.0 deploy`; `wrangler.jsonc` configures static assets |
 
-For GitHub Pages, set the custom domain to `design.you-find.me`, enable HTTPS, and point the `design` DNS CNAME to `pleasurecruise.github.io`. Keep `public/CNAME` set to this domain.
+For GitHub Pages, set the custom domain to `design.kawa.ee`, enable HTTPS, and point the `design` DNS CNAME to `pleasurecruise.github.io`. Keep `public/CNAME` set to this domain.
 
-For Cloudflare, set `NODE_VERSION=26.10.0` and `PNPM_VERSION=12.6.0`. Add `l0ad.ing` under the Worker's Settings → Domains & Routes → Custom Domain, using its Cloudflare DNS zone.
+For Cloudflare, set `NODE_VERSION=26.10.0` and `PNPM_VERSION=12.29.0`. Add `l0ad.ing` under the Worker's Settings → Domains & Routes → Custom Domain, using its Cloudflare DNS zone.
 
 Cloudflare Pages is also supported: choose no framework preset, use the same build command and `dist` output directory, then add `l0ad.ing` under Custom domains. Pages manages deployment without a custom deploy command.

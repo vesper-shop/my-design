@@ -51,7 +51,7 @@ it("ships crawler-readable metadata and valid linked image assets without JavaSc
   expect(html.source).not.toMatch(/%[A-Z_]+%|__THEME_KEY__|__LOADING_HOST__/);
   for (const hostname of [
     "l0ad.ing",
-    "design.you-find.me",
+    "design.kawa.ee",
     "localhost",
     "example.pages.dev",
     "l0ad.ing.example.com",
