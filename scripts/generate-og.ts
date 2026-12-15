@@ -1,8 +1,10 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Cat } from "lucide-react";
 import { chromium } from "playwright";
 import { sharingPages } from "../src/lib/metadata.ts";
 import { escapeHtml, siteUrl } from "./site-metadata.ts";
-import content from "../src/content/showcase.json" with { type: "json" };
 
 const root = new URL("../", import.meta.url);
 const font = async (path: string) =>
@@ -13,10 +15,8 @@ const tokens = (await readFile(new URL("src/styles/tokens.css", root), "utf8")).
   '@import "./palette.css";',
   "",
 );
-const avatar = (await readFile(new URL(`public${content.oc.portrait.src}`, root))).toString(
-  "base64",
-);
-const base = (await readFile(new URL("scripts/og-base.jpg", root))).toString("base64");
+// The feline mark from the sidebar is the site's icon and the mark on every sharing card.
+const mark = renderToStaticMarkup(createElement(Cat, { strokeWidth: 1.75, "aria-hidden": true }));
 await mkdir(new URL("public/og/", root), { recursive: true });
 const browser = await chromium.launch();
 try {
@@ -25,10 +25,11 @@ try {
     deviceScaleFactor: 1,
   });
   await page.setContent(`<!doctype html><html><head><style>
+    ${palette}
     html,body { margin:0; width:100%; height:100%; }
-    img { display:block; width:100%; height:100%; object-fit:contain; }
-    </style></head><body><img src="data:image/png;base64,${avatar}" alt=""></body></html>`);
-  await page.evaluate(() => Promise.all(Array.from(document.images, (img) => img.decode())));
+    body { display:grid; place-items:center; background:var(--palette-dark-0); color:var(--palette-gold-dark); }
+    svg { width:64%; height:64%; }
+    </style></head><body>${mark}</body></html>`);
   for (const icon of [
     { size: 180, name: "apple-touch-icon.png" },
     { size: 192, name: "icon-192.png" },
@@ -58,20 +59,20 @@ try {
   }
   await writeFile(new URL("public/favicon.ico", root), Buffer.concat([iconHeader, ...iconImages]));
   await page.setViewportSize({ width: 1200, height: 630 });
-  // The base image carries the fixed part of every card: the warm wash, the illustration card
-  // and the handwritten name. Each page only adds its own heading, cut to a single line.
-  await page.setContent(`<!doctype html><html lang="en"><head>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=block">
-  <style>
+  await page.setContent(`<!doctype html><html lang="en"><head><style>
   ${palette}${tokens}
   @font-face { font-family: Geist; src: url("${geist}"); font-weight:100 900; }
   html,body { width:1200px; height:630px; margin:0; }
-  body { position:relative; background:url("data:image/jpeg;base64,${base}") center / cover; }
-  h1, p { position:absolute; left:76px; margin:0; white-space:nowrap; }
-  h1 { top:356px; max-width:500px; overflow:hidden; text-overflow:ellipsis;
-    font:400 31px "LXGW WenKai TC",sans-serif; color:var(--color-foreground); }
-  p { top:420px; font:400 21px Geist,sans-serif; color:var(--color-muted-foreground); }
-  </style></head><body><h1></h1><p>${escapeHtml(new URL(siteUrl).hostname)}</p></body></html>`);
+  body { box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:20px;
+    padding:0 96px; background:var(--color-background); color:var(--color-foreground);
+    font-family:Geist,"PingFang SC","Noto Sans SC",sans-serif; }
+  svg { width:72px; height:72px; color:var(--color-secondary); }
+  strong { font-size:72px; font-weight:650; letter-spacing:-0.02em; }
+  h1 { margin:0; max-width:1000px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    font-size:36px; font-weight:450; }
+  p { margin:0; font-size:22px; color:var(--color-muted-foreground); }
+  </style></head><body>${mark}<strong>My Design</strong><h1></h1>
+  <p>${escapeHtml(new URL(siteUrl).hostname)}</p></body></html>`);
   for (const item of sharingPages) {
     await page.evaluate((item) => {
       document.documentElement.lang = item.locale === "zh" ? "zh-CN" : "en";

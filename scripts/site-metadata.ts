@@ -1,10 +1,9 @@
 import content from "../src/content/showcase.json" with { type: "json" };
 import { pageMetadata, pagePath } from "../src/lib/metadata.ts";
-import type { Locale, SiteSection } from "../src/lib/metadata.ts";
-import { loadingHost } from "../src/lib/loading.ts";
+import type { Locale } from "../src/lib/metadata.ts";
 import { readFileSync } from "node:fs";
 
-export const siteUrl = `https://${readFileSync(new URL("../public/CNAME", import.meta.url), "utf8").trim()}/`;
+export const siteUrl = "https://design.kawa.ee/";
 
 export const escapeHtml = (text: string) =>
   text
@@ -15,12 +14,11 @@ export const escapeHtml = (text: string) =>
 
 const palette = readFileSync(new URL("../src/styles/palette.css", import.meta.url), "utf8");
 const tokens = readFileSync(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
-function themeColor(theme: "light" | "dark" | "loading" = "light") {
+function themeColor(theme: "light" | "dark" = "light") {
   const block = tokens.match(
     theme === "dark" ? /\.dark\s*\{([^}]+)\}/ : /:root\s*\{([^}]+)\}/,
   )?.[1];
-  const token = theme === "loading" ? "--color-loading-background" : "--color-background";
-  const name = block?.match(new RegExp(`${token}:\\s*var\\((--palette-[\\w-]+)\\)`))?.[1];
+  const name = block?.match(/--color-background:\s*var\((--palette-[\w-]+)\)/)?.[1];
   const values = new Map(
     [...palette.matchAll(/(--palette-[\w-]+):\s*(#[\da-f]{6})/gi)].map(([, name, value]) => [
       name,
@@ -32,13 +30,8 @@ function themeColor(theme: "light" | "dark" | "loading" = "light") {
   return value;
 }
 
-export function renderMetadata(
-  html: string,
-  locale: Locale,
-  documentId?: string,
-  section: SiteSection = "design",
-) {
-  const page = pageMetadata(locale, documentId, section);
+export function renderMetadata(html: string, locale: Locale, documentId?: string) {
+  const page = pageMetadata(locale, documentId);
   const url = new URL(page.path, siteUrl).href;
   const image = new URL(page.imagePath, siteUrl).href;
   const tags = [
@@ -46,9 +39,9 @@ export function renderMetadata(
     `<link rel="canonical" href="${escapeHtml(url)}" />`,
     ...(["en", "zh"] satisfies Locale[]).map(
       (language) =>
-        `<link rel="alternate" hreflang="${language === "zh" ? "zh-CN" : "en"}" href="${new URL(pagePath(language, page.documentId, section), siteUrl).href}" />`,
+        `<link rel="alternate" hreflang="${language === "zh" ? "zh-CN" : "en"}" href="${new URL(pagePath(language, page.documentId), siteUrl).href}" />`,
     ),
-    `<link rel="alternate" hreflang="x-default" href="${new URL(pagePath("en", page.documentId, section), siteUrl).href}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${new URL(pagePath("en", page.documentId), siteUrl).href}" />`,
     ...Object.entries({
       description: page.description,
       "application-name": page.siteName,
@@ -80,8 +73,6 @@ export function renderMetadata(
       `<!-- site-metadata:start -->\n${tags.join("\n")}\n<!-- site-metadata:end -->`,
     )
     .replaceAll("%THEME_LIGHT%", themeColor())
-    .replaceAll("%LOADING_BACKGROUND%", themeColor("loading"))
-    .replaceAll("__LOADING_HOST__", loadingHost)
     .replaceAll("%THEME_DARK%", themeColor("dark"))
     .replace(
       /(['"])__THEME_KEY__\1/,

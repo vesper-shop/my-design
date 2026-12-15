@@ -5,7 +5,6 @@ import { DocumentPage, getDocument } from "./components/Documents";
 import "./styles/global.css";
 import "./styles/showcase.css";
 import "./styles/examples.css";
-import "./styles/character.css";
 
 syncLocaleMetadata();
 

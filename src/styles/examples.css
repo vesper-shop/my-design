@@ -200,9 +200,6 @@ textarea[aria-invalid="true"] {
 .interaction-dialog {
   width: min(34rem, calc(100% - 2rem));
 }
-.interaction-dialog h3 {
-  font-family: var(--font-serif);
-}
 .interaction-dialog--sheet {
   position: fixed;
   inset: auto 0 0;
@@ -240,7 +237,7 @@ textarea[aria-invalid="true"] {
   margin-top: 1rem;
 }
 .long-title {
-  font-family: var(--font-serif);
+  font-weight: var(--weight-strong);
   font-size: var(--text-heading);
   line-height: var(--leading-heading);
   overflow-wrap: anywhere;
@@ -320,7 +317,8 @@ textarea[aria-invalid="true"] {
   margin-bottom: 2rem;
 }
 .document-paper h1 {
-  font: var(--weight-regular) var(--text-section)/var(--leading-heading) var(--font-serif);
+  font: var(--weight-strong) var(--text-section)/var(--leading-heading) var(--font-sans);
+  letter-spacing: -0.02em;
   margin: 1rem 0;
   overflow-wrap: anywhere;
 }
@@ -351,6 +349,11 @@ textarea[aria-invalid="true"] {
   border-radius: var(--radius-md);
   margin-bottom: 1.5rem;
 }
+.document-page--essay .document-paper h1 {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+}
 .document-page--essay .document-prose {
   font: var(--text-reading)/var(--leading-reading) var(--font-serif);
 }
@@ -372,7 +375,7 @@ textarea[aria-invalid="true"] {
 }
 .document-metrics dd {
   margin: 0;
-  font: var(--text-section)/var(--leading-heading) var(--font-serif);
+  font: var(--weight-medium) var(--text-section)/var(--leading-heading) var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 .document-footer {

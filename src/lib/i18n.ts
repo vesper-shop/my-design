@@ -33,8 +33,8 @@ export function setLocale(next: Locale) {
 }
 export function syncLocaleMetadata() {
   document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
-  const { documentId, section } = resolvePage(location.pathname, location.search);
-  const page = pageMetadata(locale, documentId, section);
+  const { documentId } = resolvePage(location.pathname, location.search);
+  const page = pageMetadata(locale, documentId);
   const canonical = document.querySelector('link[rel="canonical"]');
   const base = canonical?.getAttribute("href") ?? location.origin;
   const url = new URL(page.path, base).href;
@@ -60,11 +60,11 @@ export function syncLocaleMetadata() {
   for (const language of ["en", "zh"] satisfies Locale[]) {
     document
       .querySelector(`link[hreflang="${language === "zh" ? "zh-CN" : "en"}"]`)
-      ?.setAttribute("href", new URL(pagePath(language, documentId, section), base).href);
+      ?.setAttribute("href", new URL(pagePath(language, documentId), base).href);
   }
   document
     .querySelector('link[hreflang="x-default"]')
-    ?.setAttribute("href", new URL(pagePath("en", documentId, section), base).href);
+    ?.setAttribute("href", new URL(pagePath("en", documentId), base).href);
   const address = new URL(location.href);
   address.pathname = page.path;
   address.searchParams.delete("document");

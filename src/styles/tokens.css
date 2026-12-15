@@ -1,21 +1,17 @@
 @import "./palette.css";
 
 :root {
-  --color-loading-background: var(--palette-black);
-  --color-loading-foreground: var(--palette-white);
-  --color-artwork-paper: var(--palette-artwork-paper);
-  --color-sticker-field: var(--palette-sticker-field);
-  --color-background: var(--palette-light-silver);
-  --color-muted: var(--palette-light-cloud);
+  --color-background: var(--palette-light-paper);
+  --color-muted: var(--palette-light-panel);
   --color-foreground: var(--palette-light-ink);
-  --color-muted-foreground: var(--palette-light-fog);
-  --color-border: var(--palette-light-edge);
+  --color-muted-foreground: var(--palette-light-dim);
+  --color-border: var(--palette-light-line);
   --color-border-strong: var(--palette-light-outline);
-  --color-divider: var(--palette-light-edge);
-  --color-accent: var(--palette-blue-light);
-  --color-secondary: var(--palette-amber-light);
+  --color-divider: var(--palette-light-line);
+  --color-accent: var(--palette-ice-light);
+  --color-secondary: var(--palette-gold-light);
   --color-subtle-accent: var(--palette-matcha-light);
-  --color-accent-foreground: var(--palette-light-silver);
+  --color-accent-foreground: var(--palette-light-paper);
   --color-success: var(--palette-success-light);
   --color-warning: var(--palette-warning-light);
   --color-error: var(--palette-error-light);
@@ -25,40 +21,40 @@
   --font-serif: "Lora", "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
   --font-mono: "Geist Mono", "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
 
-  --text-display: 4.5rem;
-  --text-section: 1.875rem;
-  --text-heading: 1.25rem;
+  --text-display: 3.5rem;
+  --text-section: 1.5rem;
+  --text-heading: 1rem;
   --text-body: 0.875rem;
-  --text-reading: 1.125rem;
+  --text-reading: 1rem;
   --text-small: 0.8125rem;
   --text-code: 0.8125rem;
   --text-caption: 0.75rem;
-  --leading-display: 1.15;
-  --leading-heading: 1.35;
+  --leading-display: 1.05;
+  --leading-heading: 1.3;
   --leading-body: 1.6;
-  --leading-reading: 1.8;
+  --leading-reading: 1.75;
   --leading-small: 1.5;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-strong: 600;
 
-  --radius-xs: 2px;
-  --radius-sm: 3px;
-  --radius-md: 5px;
-  --radius-lg: 7px;
-  --radius-xl: 10px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
   --radius-full: 9999px;
 
-  --shadow-xs: 0 1px 2px 0 color-mix(in srgb, #000 4%, transparent);
+  --shadow-xs: 0 1px 2px 0 color-mix(in srgb, #000 6%, transparent);
   --shadow-sm:
-    0 1px 3px 0 color-mix(in srgb, #000 5%, transparent),
-    0 1px 2px -1px color-mix(in srgb, #000 5%, transparent);
+    0 0 0 1px color-mix(in srgb, #000 4%, transparent),
+    0 1px 3px 0 color-mix(in srgb, #000 8%, transparent);
   --shadow-md:
-    0 4px 8px -2px color-mix(in srgb, #000 6%, transparent),
-    0 2px 4px -2px color-mix(in srgb, #000 4%, transparent);
+    0 0 0 1px color-mix(in srgb, #000 5%, transparent),
+    0 6px 16px -4px color-mix(in srgb, #000 14%, transparent);
   --shadow-lg:
-    0 10px 20px -4px color-mix(in srgb, #000 8%, transparent),
-    0 4px 6px -4px color-mix(in srgb, #000 5%, transparent);
+    0 0 0 1px color-mix(in srgb, #000 6%, transparent),
+    0 24px 48px -12px color-mix(in srgb, #000 28%, transparent);
 
   --duration-fast: 100ms;
   --duration-base: 180ms;
@@ -72,9 +68,9 @@
   --color-muted-foreground: var(--palette-dark-text-dim);
   --color-border: var(--palette-dark-2);
   --color-border-strong: var(--palette-dark-3);
-  --color-divider: var(--palette-dark-1);
-  --color-accent: var(--palette-blue-dark);
-  --color-secondary: var(--palette-amber-dark);
+  --color-divider: var(--palette-dark-2);
+  --color-accent: var(--palette-ice-dark);
+  --color-secondary: var(--palette-gold-dark);
   --color-subtle-accent: var(--palette-matcha-dark);
   --color-accent-foreground: var(--palette-dark-0);
   --color-success: var(--palette-success-dark);
@@ -84,25 +80,25 @@
 
 @media (max-width: 720px) {
   :root {
-    --text-display: 2.75rem;
-    --text-section: 1.625rem;
-    --text-heading: 1.125rem;
-    --text-reading: 1.0625rem;
+    --text-display: 2.5rem;
+    --text-section: 1.375rem;
+    --text-heading: 1rem;
+    --text-reading: 1rem;
   }
 }
 @media print {
   :root,
   :root.dark {
     color-scheme: light;
-    --color-background: var(--palette-light-silver);
-    --color-muted: var(--palette-light-cloud);
+    --color-background: var(--palette-light-paper);
+    --color-muted: var(--palette-light-panel);
     --color-foreground: var(--palette-light-ink);
-    --color-muted-foreground: var(--palette-light-fog);
-    --color-border: var(--palette-light-edge);
+    --color-muted-foreground: var(--palette-light-dim);
+    --color-border: var(--palette-light-line);
     --color-border-strong: var(--palette-light-outline);
-    --color-divider: var(--palette-light-edge);
-    --color-accent: var(--palette-blue-light);
-    --color-secondary: var(--palette-amber-light);
+    --color-divider: var(--palette-light-line);
+    --color-accent: var(--palette-ice-light);
+    --color-secondary: var(--palette-gold-light);
     --color-subtle-accent: var(--palette-matcha-light);
   }
 }

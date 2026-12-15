@@ -8,8 +8,6 @@ import english from "../src/content/showcase.json";
 import chinese from "../src/content/showcase.zh.json";
 import englishDocuments from "../src/content/documents.json";
 import chineseDocuments from "../src/content/documents.zh.json";
-import englishLoading from "../src/content/loading.json";
-import chineseLoading from "../src/content/loading.zh.json";
 import { sharingPages, pageMetadata } from "../src/lib/metadata";
 
 const tokens = await readFile("src/styles/tokens.css", "utf8");
@@ -27,7 +25,7 @@ it("ships crawler-readable metadata and valid linked image assets without JavaSc
     const doc = parsed.window.document;
     expect(doc.documentElement.lang).toBe(page.locale === "zh" ? "zh-CN" : "en");
     expect(doc.title).toBe(page.title);
-    const origin = `https://${(await readFile("public/CNAME", "utf8")).trim()}`;
+    const origin = "https://design.kawa.ee";
     expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
       `${origin}${page.path}`,
     );
@@ -48,34 +46,11 @@ it("ships crawler-readable metadata and valid linked image assets without JavaSc
   }
   const html = result.output.find((file) => file.fileName === "index.html");
   assert.ok(html && html.type === "asset" && typeof html.source === "string");
-  expect(html.source).not.toMatch(/%[A-Z_]+%|__THEME_KEY__|__LOADING_HOST__/);
-  for (const hostname of [
-    "l0ad.ing",
-    "design.kawa.ee",
-    "localhost",
-    "example.pages.dev",
-    "l0ad.ing.example.com",
-  ]) {
-    const bootstrap = new JSDOM(html.source, {
-      url: `https://${hostname}/`,
-      runScripts: "dangerously",
-      beforeParse(window) {
-        Object.defineProperty(window, "matchMedia", { value: () => ({ matches: false }) });
-        window.localStorage.setItem(english.site.themeKey, "light");
-      },
-    });
-    expect(bootstrap.window.document.documentElement.classList.contains("loading-domain")).toBe(
-      hostname === "l0ad.ing",
-    );
-    expect(
-      bootstrap.window.document.querySelector('meta[name="theme-color"]')?.getAttribute("content"),
-    ).toBe(hostname === "l0ad.ing" ? "#000000" : "#f7f6f2");
-    bootstrap.window.close();
-  }
+  expect(html.source).not.toMatch(/%[A-Z_]+%|__THEME_KEY__/);
   const dom = new JSDOM(html.source);
   const head = dom.window.document.head;
   const metadata = (selector: string) => head.querySelector(selector)?.getAttribute("content");
-  const origin = `https://${(await readFile("public/CNAME", "utf8")).trim()}/`;
+  const origin = "https://design.kawa.ee/";
   expect(head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(origin);
   expect(metadata('meta[property="og:url"]')).toBe(origin);
   expect(metadata('meta[property="og:title"]')).toBe(dom.window.document.title);
@@ -153,7 +128,6 @@ function shape(value: unknown): unknown {
 it("keeps both locale structures and navigation identities aligned", () => {
   expect(shape(chinese)).toEqual(shape(english));
   expect(shape(chineseDocuments)).toEqual(shape(englishDocuments));
-  expect(shape(chineseLoading)).toEqual(shape(englishLoading));
   expect(chinese.sections.map((section) => section.id)).toEqual(
     english.sections.map((section) => section.id),
   );
@@ -161,12 +135,6 @@ it("keeps both locale structures and navigation identities aligned", () => {
     englishDocuments.documents.map((document) => document.id),
   );
   expect(chinese.usage.exampleCode).toBe(english.usage.exampleCode);
-  expect(chinese.oc.chapters.map(({ id, code }) => ({ id, code }))).toEqual(
-    english.oc.chapters.map(({ id, code }) => ({ id, code })),
-  );
-  expect(chinese.oc.referenceViews.map(({ id, src }) => ({ id, src }))).toEqual(
-    english.oc.referenceViews.map(({ id, src }) => ({ id, src })),
-  );
 });
 
 function luminance(hex: string) {
@@ -217,62 +185,5 @@ it("keeps designated text roles at AA contrast on both page surfaces", () => {
       const contrast = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
       expect(contrast, `${mode} ${role} on the page surface`).toBeGreaterThanOrEqual(4.5);
     }
-  }
-});
-
-it("keeps OC asset references, dimensions and sticker crops consistent", async () => {
-  const oc = english.oc;
-  const translated = chinese.oc;
-  const artwork = [
-    oc.portrait,
-    oc.wardrobe.current.artwork,
-    ...oc.wardrobe.alternates,
-    ...oc.referenceViews,
-    ...oc.gallery.scenes,
-    oc.gallery.details,
-    oc.stickers,
-  ];
-  const localized = [
-    translated.portrait,
-    translated.wardrobe.current.artwork,
-    ...translated.wardrobe.alternates,
-    ...translated.referenceViews,
-    ...translated.gallery.scenes,
-    translated.gallery.details,
-    translated.stickers,
-  ];
-  expect(localized.map(({ src, width, height }) => ({ src, width, height }))).toEqual(
-    artwork.map(({ src, width, height }) => ({ src, width, height })),
-  );
-  const collections = [
-    [oc.wardrobe.current.artwork, ...oc.wardrobe.alternates],
-    [...oc.referenceViews, ...oc.gallery.scenes, oc.gallery.details],
-  ];
-  const translatedCollections = [
-    [translated.wardrobe.current.artwork, ...translated.wardrobe.alternates],
-    [...translated.referenceViews, ...translated.gallery.scenes, translated.gallery.details],
-  ];
-  expect(translatedCollections.map((items) => items.map(({ id }) => id))).toEqual(
-    collections.map((items) => items.map(({ id }) => id)),
-  );
-  for (const items of collections) {
-    expect(new Set(items.map(({ id }) => id)).size).toBe(items.length);
-  }
-  for (const item of artwork) {
-    expect(item.src).toMatch(/^\/oc\/[\w-]+\.png$/);
-    const image = await readFile(`public${item.src}`);
-    expect([image.readUInt32BE(16), image.readUInt32BE(20)]).toEqual([item.width, item.height]);
-  }
-  expect(translated.stickers.items.map(({ id, crop }) => ({ id, crop }))).toEqual(
-    oc.stickers.items.map(({ id, crop }) => ({ id, crop })),
-  );
-  expect(new Set(oc.stickers.items.map(({ id }) => id)).size).toBe(oc.stickers.items.length);
-  for (const { crop } of oc.stickers.items) {
-    expect(crop.x).toBeGreaterThanOrEqual(0);
-    expect(crop.y).toBeGreaterThanOrEqual(0);
-    expect(crop.width).toBeGreaterThan(0);
-    expect(crop.height).toBeGreaterThan(0);
-    expect(crop.x + crop.width).toBeLessThanOrEqual(oc.stickers.width);
-    expect(crop.y + crop.height).toBeLessThanOrEqual(oc.stickers.height);
   }
 });
