@@ -98,7 +98,12 @@ export function renderMetadata(html: string, locale: Locale, documentId?: string
     url,
     image,
     inLanguage: locale === "zh" ? "zh-CN" : "en",
-    author: { "@type": "Person", name: "Pleasure1234", url: "https://kawa.ee/" },
+    author: {
+      "@type": "Person",
+      "@id": "https://kawa.ee/#person",
+      name: "Pleasure1234",
+      url: "https://kawa.ee/",
+    },
   };
   const tags = [
     `<title>${escapeHtml(page.title)}</title>`,
