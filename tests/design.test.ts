@@ -36,6 +36,10 @@ it("ships crawler-readable metadata and valid linked image assets without JavaSc
       page.description,
     );
     expect(doc.querySelectorAll('link[rel="alternate"][hreflang]').length).toBe(3);
+    expect(doc.querySelectorAll('script[type="application/ld+json"]').length).toBe(1);
+    const readable = [...doc.querySelectorAll("noscript")].map((node) => node.textContent);
+    expect(readable).toHaveLength(1);
+    expect(readable[0]).toContain(page.subtitle);
     expect(file.source).not.toMatch(/%[A-Z_]+%|__THEME_KEY__/);
     const image = await readFile(`public${page.imagePath}`);
     expect([image.readUInt32BE(16), image.readUInt32BE(20)]).toEqual([1200, 630]);

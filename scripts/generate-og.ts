@@ -88,7 +88,7 @@ try {
 }
 await writeFile(
   new URL("public/robots.txt", root),
-  `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`,
+  `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes\n\nSitemap: ${siteUrl}sitemap.xml\n`,
 );
 await writeFile(
   new URL("public/sitemap.xml", root),

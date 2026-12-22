@@ -1,4 +1,5 @@
 import content from "../src/content/showcase.json" with { type: "json" };
+import chinese from "../src/content/showcase.zh.json" with { type: "json" };
 import { pageMetadata, pagePath } from "../src/lib/metadata.ts";
 import type { Locale } from "../src/lib/metadata.ts";
 import { readFileSync } from "node:fs";
@@ -30,10 +31,43 @@ function themeColor(theme: "light" | "dark" = "light") {
   return value;
 }
 
+function readableText(locale: Locale, page: ReturnType<typeof pageMetadata>) {
+  const { sections, principles, colors, typography } = locale === "zh" ? chinese : content;
+  const blocks = [
+    `<h1>${escapeHtml(page.heading)}</h1>`,
+    `<p>${escapeHtml(page.subtitle)}</p>`,
+    ...(page.documentId
+      ? []
+      : [
+          ...[
+            ...sections,
+            ...principles.map(({ title, text }) => ({ title, description: text })),
+          ].map(
+            ({ title, description }) =>
+              `<h2>${escapeHtml(title)}</h2><p>${escapeHtml(description)}</p>`,
+          ),
+          `<ul>${[...colors, ...typography]
+            .map(({ token, name, role }) => `<li>${escapeHtml(`${token}: ${name}, ${role}`)}</li>`)
+            .join("")}</ul>`,
+        ]),
+  ];
+  return `<noscript><main>${blocks.join("")}</main></noscript>`;
+}
+
 export function renderMetadata(html: string, locale: Locale, documentId?: string) {
   const page = pageMetadata(locale, documentId);
   const url = new URL(page.path, siteUrl).href;
   const image = new URL(page.imagePath, siteUrl).href;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": page.documentId ? "CreativeWork" : "WebSite",
+    name: page.title,
+    description: page.description,
+    url,
+    image,
+    inLanguage: locale === "zh" ? "zh-CN" : "en",
+    author: { "@type": "Person", name: "Pleasure1234", url: "https://kawa.ee/" },
+  };
   const tags = [
     `<title>${escapeHtml(page.title)}</title>`,
     `<link rel="canonical" href="${escapeHtml(url)}" />`,
@@ -65,12 +99,17 @@ export function renderMetadata(html: string, locale: Locale, documentId?: string
       "og:image:height": "630",
       "og:image:alt": page.imageAlt,
     }).map(([property, value]) => `<meta property="${property}" content="${escapeHtml(value)}" />`),
+    `<script type="application/ld+json">${JSON.stringify(structuredData).replaceAll("<", "\\u003c")}</script>`,
   ];
   return html
     .replace(/<html lang="[^"]*"/, `<html lang="${locale === "zh" ? "zh-CN" : "en"}"`)
     .replace(
       /<!-- site-metadata:start -->[\s\S]*?<!-- site-metadata:end -->/,
       `<!-- site-metadata:start -->\n${tags.join("\n")}\n<!-- site-metadata:end -->`,
+    )
+    .replace(
+      /(?:<noscript>[\s\S]*?<\/noscript>)?<div id="root">/,
+      () => `${readableText(locale, page)}<div id="root">`,
     )
     .replaceAll("%THEME_LIGHT%", themeColor())
     .replaceAll("%THEME_DARK%", themeColor("dark"))

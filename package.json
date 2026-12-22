@@ -13,7 +13,8 @@
     "lint": "vp lint",
     "test": "vp test --run",
     "test:coverage": "vp test --run --coverage",
-    "og": "node scripts/generate-og.ts"
+    "og": "node scripts/generate-og.ts",
+    "perf": "lhci autorun"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1",

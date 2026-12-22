@@ -13,16 +13,17 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-| Command                  | Purpose                          |
-| ------------------------ | -------------------------------- |
-| `pnpm run format`        | Format source                    |
-| `pnpm run check`         | Check formatting, lint and types |
-| `pnpm test`              | Run tests                        |
-| `pnpm run test:coverage` | Report application coverage      |
-| `pnpm run build`         | Check, test and build `dist/`    |
-| `pnpm run preview`       | Preview the production build     |
+| Command                  | Purpose                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| `pnpm run format`        | Format source                                                                  |
+| `pnpm run check`         | Check formatting, lint and types                                               |
+| `pnpm test`              | Run tests                                                                      |
+| `pnpm run test:coverage` | Report application coverage                                                    |
+| `pnpm run build`         | Check, test and build `dist/`                                                  |
+| `pnpm run perf`          | Lighthouse budgets on the live site; needs the global `lhci` (`npm:@lhci/cli`) |
+| `pnpm run preview`       | Preview the production build                                                   |
 
-Host routing starts in `src/main.tsx`; content, styles and tests live in `src/content/`, `src/styles/` and `tests/`. See [AGENTS.md](AGENTS.md) for contribution rules and [docs/DESIGN.md](docs/DESIGN.md) for the design contract. The `commit-ci` workflow checks commit messages on pushes and pull requests.
+Host routing starts in `src/main.tsx`; content, styles and tests live in `src/content/`, `src/styles/` and `tests/`. See [AGENTS.md](AGENTS.md) for contribution rules and [docs/DESIGN.md](docs/DESIGN.md) for the design contract. The `commit-ci` workflow checks, tests and builds pull requests.
 
 ## Sharing assets
 
