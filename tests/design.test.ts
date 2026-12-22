@@ -37,6 +37,12 @@ it("ships crawler-readable metadata and valid linked image assets without JavaSc
     );
     expect(doc.querySelectorAll('link[rel="alternate"][hreflang]').length).toBe(3);
     expect(doc.querySelectorAll('script[type="application/ld+json"]').length).toBe(1);
+    const markdown = assets.get(`${page.path.slice(1)}index.md`);
+    assert.ok(markdown && markdown.type === "asset" && typeof markdown.source === "string");
+    expect(markdown.source).toContain(`> ${page.subtitle}`);
+    expect(doc.querySelector('link[type="text/markdown"]')?.getAttribute("href")).toBe(
+      `${origin}/${markdown.fileName}`,
+    );
     const readable = [...doc.querySelectorAll("noscript")].map((node) => node.textContent);
     expect(readable).toHaveLength(1);
     expect(readable[0]).toContain(page.subtitle);

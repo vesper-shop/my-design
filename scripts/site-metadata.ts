@@ -1,5 +1,7 @@
 import content from "../src/content/showcase.json" with { type: "json" };
 import chinese from "../src/content/showcase.zh.json" with { type: "json" };
+import englishDocuments from "../src/content/documents.json" with { type: "json" };
+import chineseDocuments from "../src/content/documents.zh.json" with { type: "json" };
 import { pageMetadata, pagePath } from "../src/lib/metadata.ts";
 import type { Locale } from "../src/lib/metadata.ts";
 import { readFileSync } from "node:fs";
@@ -54,6 +56,36 @@ function readableText(locale: Locale, page: ReturnType<typeof pageMetadata>) {
   return `<noscript><main>${blocks.join("")}</main></noscript>`;
 }
 
+export function renderMarkdown(locale: Locale, documentId?: string) {
+  const page = pageMetadata(locale, documentId);
+  const { sections, principles, colors, typography } = locale === "zh" ? chinese : content;
+  const { documents } = locale === "zh" ? chineseDocuments : englishDocuments;
+  const blocks = documents
+    .filter(({ id }) => id === documentId)
+    .flatMap(({ metrics, blocks }) => [
+      ...metrics.map(({ value, label }) => `${label}: ${value}`),
+      ...blocks.map(({ kind, text, items }) => {
+        if (kind === "heading") return `## ${text}`;
+        if (kind === "quote") return `> ${text}`;
+        if (kind === "code") return `\`\`\`\n${text}\n\`\`\``;
+        if (kind === "list") return items.map((item) => `- ${item}`).join("\n");
+        return text;
+      }),
+    ]);
+  const guide = [
+    ...sections.map(({ title, description }) => `## ${title}\n\n${description}`),
+    ...principles.map(({ title, text }) => `## ${title}\n\n${text}`),
+    [...colors, ...typography]
+      .map(({ token, name, role }) => `- \`${token}\`: ${name}, ${role}`)
+      .join("\n"),
+  ];
+  return `${[
+    `# ${page.heading.replaceAll("\n", " ")}`,
+    `> ${page.subtitle}`,
+    ...(page.documentId ? blocks : guide),
+  ].join("\n\n")}\n`;
+}
+
 export function renderMetadata(html: string, locale: Locale, documentId?: string) {
   const page = pageMetadata(locale, documentId);
   const url = new URL(page.path, siteUrl).href;
@@ -76,6 +108,7 @@ export function renderMetadata(html: string, locale: Locale, documentId?: string
         `<link rel="alternate" hreflang="${language === "zh" ? "zh-CN" : "en"}" href="${new URL(pagePath(language, page.documentId), siteUrl).href}" />`,
     ),
     `<link rel="alternate" hreflang="x-default" href="${new URL(pagePath("en", page.documentId), siteUrl).href}" />`,
+    `<link rel="alternate" type="text/markdown" href="${escapeHtml(url)}index.md" />`,
     ...Object.entries({
       description: page.description,
       "application-name": page.siteName,

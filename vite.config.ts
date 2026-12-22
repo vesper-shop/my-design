@@ -2,7 +2,7 @@ import { defineConfig } from "vite-plus";
 import react from "@vitejs/plugin-react";
 import { pageMetadata, sharingPages, resolvePage } from "./src/lib/metadata";
 
-import { renderMetadata, siteUrl } from "./scripts/site-metadata";
+import { renderMarkdown, renderMetadata, siteUrl } from "./scripts/site-metadata";
 
 export default defineConfig({
   lint: {
@@ -44,6 +44,13 @@ export default defineConfig({
               type: "asset",
               fileName: `${page.path.slice(1)}index.html`,
               source: renderMetadata(index.source, page.locale, page.documentId),
+            });
+          }
+          for (const page of sharingPages) {
+            this.emitFile({
+              type: "asset",
+              fileName: `${page.path.slice(1)}index.md`,
+              source: renderMarkdown(page.locale, page.documentId),
             });
           }
           this.emitFile({

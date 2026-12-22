@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "apply-my-design",
+      "type": "skill-md",
+      "description": "Apply the My Design visual language to a page or component. Use when asked to build or restyle UI in this style.",
+      "url": "/.well-known/agent-skills/apply-my-design/SKILL.md",
+      "digest": "sha256:645589523a2066d42e783b4cf12a7703bbdce6a704fb40d5a6b93a5357f4a024"
+    }
+  ]
+}
