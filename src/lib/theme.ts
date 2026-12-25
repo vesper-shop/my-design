@@ -8,7 +8,7 @@ export function applyTheme(dark: boolean) {
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute("content", getComputedStyle(root).getPropertyValue("--color-background").trim());
-  void root.offsetWidth;
+  root.getBoundingClientRect();
   requestAnimationFrame(() => root.classList.remove("theme-switching"));
 }
 

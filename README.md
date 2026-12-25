@@ -6,7 +6,7 @@ A bilingual design guide built with React, TypeScript and Vite+.
 
 ## Development
 
-Use Node.js 22.22.2+, 24.15+ or 26+, and pnpm 12.29.0.
+Use Node.js 22.22.2+, 24.15+ or 26+, and pnpm 12.30.1.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -19,6 +19,7 @@ pnpm run dev
 | `pnpm run check`         | Check formatting, lint and types                                               |
 | `pnpm test`              | Run tests                                                                      |
 | `pnpm run test:coverage` | Report application coverage                                                    |
+| `pnpm test:e2e`          | Build, then smoke-test the site in Chromium                                    |
 | `pnpm run build`         | Check, test and build `dist/`                                                  |
 | `pnpm run perf`          | Lighthouse budgets on the live site; needs the global `lhci` (`npm:@lhci/cli`) |
 | `pnpm run preview`       | Preview the production build                                                   |

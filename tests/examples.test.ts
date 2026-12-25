@@ -1,12 +1,26 @@
 // @vitest-environment jsdom
 import { act, createElement } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vite-plus/test";
 import { setLocale } from "../src/lib/i18n";
 import content from "../src/content/showcase.json";
 import assert from "node:assert/strict";
 import { validateComment, downloadText } from "../src/lib/examples";
 import { InteractionExamples } from "../src/components/InteractionExamples";
+import { Specimens } from "../src/components/Specimens";
+
+beforeAll(() => {
+  // jsdom does not implement modal dialogs yet.
+  Object.assign(HTMLDialogElement.prototype, {
+    showModal(this: HTMLDialogElement) {
+      this.open = true;
+    },
+    close(this: HTMLDialogElement) {
+      this.open = false;
+      this.dispatchEvent(new Event("close"));
+    },
+  });
+});
 
 beforeEach(() => {
   setLocale("en");
@@ -110,4 +124,70 @@ it("downloads a Markdown file and releases its temporary URL after the click", (
   expect(revokeObjectURL).not.toHaveBeenCalled();
   vi.advanceTimersByTime(1000);
   expect(revokeObjectURL).toHaveBeenCalledWith("blob:conversation");
+});
+
+it("asks before deleting a comment and gives focus and scrolling back afterwards", () => {
+  const c = content.interactions;
+  render(createElement(InteractionExamples));
+  fireEvent.click(screen.getByText(c.summary));
+  const thread = () => screen.getAllByRole("button", { name: new RegExp(`^${c.reply}: `) }).length;
+  const before = thread();
+  const trigger = screen.getByRole("button", { name: c.delete });
+  trigger.focus();
+  fireEvent.click(trigger);
+  expect(document.body.style.overflow).toBe("hidden");
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: c.cancel }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(document.body.style.overflow).toBe("");
+  act(() => {
+    vi.advanceTimersToNextFrame();
+  });
+  expect(document.activeElement).toBe(trigger);
+  expect(thread()).toBe(before);
+
+  fireEvent.click(trigger);
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: c.confirm }));
+  expect(thread()).toBe(before - 1);
+  expect(screen.getByText(c.removed)).toBeDefined();
+});
+
+it("shows the address to copy by hand when the clipboard is blocked", async () => {
+  const c = content.interactions;
+  const writeText = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("Denied"))
+    .mockResolvedValueOnce(undefined);
+  vi.stubGlobal("navigator", { clipboard: { writeText } });
+  render(createElement(InteractionExamples));
+  fireEvent.click(screen.getByText(c.summary));
+  fireEvent.click(screen.getByRole("button", { name: c.share }));
+  const sheet = within(screen.getByRole("dialog", { name: c.shareTitle }));
+  const copy = () =>
+    act(async () => fireEvent.click(sheet.getByRole("button", { name: c.copyLink })));
+  await copy();
+  expect(sheet.getByRole("status").textContent).toBe(c.copyError);
+  expect(sheet.getByText(/#components$/)).toBeDefined();
+  await copy();
+  expect(sheet.getByRole("status").textContent).toBe(c.copied);
+  expect(sheet.queryByText(/#components$/)).toBeNull();
+  fireEvent.click(sheet.getByRole("button", { name: c.close }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+it("opens a specimen in full and closes it from the backdrop", () => {
+  render(createElement(Specimens));
+  const sample = content.samples[0]!;
+  const last = sample.paragraphs.at(-1)!;
+  expect(screen.queryByText(last)).toBeNull();
+  fireEvent.click(
+    screen.getByRole("button", { name: `${content.labels.preview}: ${sample.title}` }),
+  );
+  const dialog = screen.getByRole("dialog", { name: sample.title });
+  expect(within(dialog).getByText(last)).toBeDefined();
+  expect(document.body.style.overflow).toBe("hidden");
+  fireEvent.click(within(dialog).getByText(last));
+  expect(screen.queryByRole("dialog")).not.toBeNull();
+  fireEvent.click(dialog);
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(document.body.style.overflow).toBe("");
 });

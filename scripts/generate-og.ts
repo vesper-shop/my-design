@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Cat } from "lucide-react";
-import { chromium } from "playwright";
+import { chromium } from "@playwright/test";
 import { sharingPages } from "../src/lib/metadata.ts";
 import { escapeHtml, siteUrl } from "./site-metadata.ts";
 
