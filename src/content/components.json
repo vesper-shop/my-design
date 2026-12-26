@@ -1,0 +1,616 @@
+{
+  "labels": {
+    "title": "Components",
+    "description": "Built on UI SDK, named after shadcn/ui, and styled with this design system's tokens. To use one, copy its file, global.css, components.css and the files they import.",
+    "imageAlt": "My Design sharing card with the author's avatar and the title:",
+    "usage": "Usage",
+    "props": "Props",
+    "noProps": "No props of its own. It takes the attributes of the element it renders.",
+    "prop": "Prop",
+    "type": "Type",
+    "default": "Default",
+    "about": "Description",
+    "source": "Source",
+    "docs": "UI SDK docs",
+    "more": "Other components"
+  },
+  "groups": {
+    "actions": "Actions",
+    "forms": "Forms",
+    "feedback": "Feedback",
+    "display": "Display",
+    "navigation": "Navigation"
+  },
+  "components": {
+    "button": {
+      "description": "Runs an action. One solid button per view, outlined buttons beside it.",
+      "examples": ["Variants", "Sizes", "With an icon", "Disabled and pending"],
+      "props": [
+        "How much the button stands out.",
+        "Height and padding. The icon sizes are square.",
+        "Runs when it is pressed. While a returned promise is pending, the button ignores presses.",
+        "Renders another element with the look of a button, such as a link."
+      ],
+      "demo": {
+        "save": "Save",
+        "preview": "Preview",
+        "cancel": "Cancel",
+        "skip": "Skip",
+        "delete": "Delete",
+        "more": "Read more",
+        "download": "Download",
+        "next": "Next",
+        "locked": "Locked",
+        "publish": "Publish",
+        "publishing": "Publishing"
+      }
+    },
+    "icon-button": {
+      "description": "A button with only an icon. Its name shows in a tooltip and is read by screen readers.",
+      "examples": ["Variants", "Small and disabled"],
+      "props": [
+        "The icon to draw.",
+        "The name of the action.",
+        "The same variants as Button.",
+        "36 or 30 px square."
+      ],
+      "demo": {
+        "share": "Share",
+        "copy": "Copy",
+        "add": "New note",
+        "close": "Close",
+        "undo": "Undo"
+      }
+    },
+    "dropdown-menu": {
+      "description": "A list of actions or settings that opens from a button.",
+      "examples": ["Actions", "Checkboxes and choices"],
+      "props": [
+        "Runs with the value of the chosen item.",
+        "The side it opens on. It flips when there is no room.",
+        "Marks an action that deletes something.",
+        "The keys that run the item, such as mod+d."
+      ],
+      "demo": {
+        "trigger": "Actions",
+        "rename": "Rename",
+        "duplicate": "Duplicate",
+        "move": "Move to",
+        "archive": "Archive",
+        "drafts": "Drafts",
+        "delete": "Delete",
+        "view": "View",
+        "hidden": "Hidden files",
+        "extensions": "File extensions",
+        "sort": "Sort by",
+        "name": "Name",
+        "date": "Date edited"
+      }
+    },
+    "context-menu": {
+      "description": "A menu for the thing under the pointer. Every action in it also needs a visible way in.",
+      "examples": ["On a file"],
+      "props": [
+        "Runs with the value of the chosen item.",
+        "Set it to 0 so Shift+F10 opens the menu from the keyboard.",
+        "Leaves the browser's own menu in place."
+      ],
+      "demo": {
+        "hint": "Right-click or long-press",
+        "open": "Open",
+        "copy": "Copy link",
+        "delete": "Delete"
+      }
+    },
+    "command": {
+      "description": "Type to find a page or an action, then run it with Enter.",
+      "examples": ["Inline", "In a dialog"],
+      "props": [
+        "Runs with the value of the chosen item.",
+        "How typing narrows the list.",
+        "The name of the group.",
+        "More words that find the item."
+      ],
+      "demo": {
+        "placeholder": "Search pages and actions",
+        "empty": "Nothing found.",
+        "pages": "Pages",
+        "color": "Color",
+        "typography": "Typography",
+        "motion": "Motion",
+        "actions": "Actions",
+        "create": "New note",
+        "export": "Export as Markdown",
+        "open": "Open search",
+        "title": "Search",
+        "close": "Close"
+      }
+    },
+    "field": {
+      "description": "Joins a label, a control, a hint and an error, and connects them for screen readers.",
+      "examples": ["Hint and error", "Beside a checkbox", "A group of fields"],
+      "props": [
+        "Label above the control, or beside it.",
+        "Shows an error found by your own code.",
+        "The control's name in the form.",
+        "Which failed check shows this message. true follows invalid."
+      ],
+      "demo": {
+        "collection": "Collection name",
+        "hint": "Shown in the sidebar.",
+        "email": "Email",
+        "invalid": "Enter an address like you@example.com.",
+        "notify": "Email me about replies",
+        "notifyHint": "At most one a day.",
+        "address": "Site",
+        "name": "Name",
+        "url": "Address"
+      }
+    },
+    "input": {
+      "description": "One line of text. Put it in a Field so it has a label.",
+      "examples": ["States", "Search"],
+      "props": [
+        "Runs with the text after each change.",
+        "The name of the clear button. It appears once there is text."
+      ],
+      "demo": {
+        "label": "Note title",
+        "placeholder": "Untitled",
+        "disabled": "Locked by the author",
+        "search": "Search notes",
+        "query": "line height",
+        "clear": "Clear"
+      }
+    },
+    "textarea": {
+      "description": "Several lines of text.",
+      "examples": ["Fixed height", "Grows with the text"],
+      "props": [
+        "Grows and shrinks with the text, up to max-height.",
+        "Runs with the text after each change."
+      ],
+      "demo": {
+        "label": "Note",
+        "placeholder": "Write something",
+        "text": "Read the release notes first.\nThen update the lockfile."
+      }
+    },
+    "select": {
+      "description": "Picks one option from a list. For two to four short options, use a Segmented Control.",
+      "examples": ["Basic", "Groups", "Disabled"],
+      "props": [
+        "The chosen value.",
+        "Runs when another option is chosen.",
+        "Shown while nothing is chosen.",
+        "Keeps the option visible but not available."
+      ],
+      "demo": {
+        "period": "Period",
+        "week": "This week",
+        "month": "This month",
+        "year": "This year",
+        "font": "Font",
+        "choose": "Choose a font",
+        "sans": "Sans serif",
+        "serif": "Serif"
+      }
+    },
+    "checkbox": {
+      "description": "Turns options on one by one, or all at once. It takes effect when the form is submitted.",
+      "examples": ["Basic", "Select all"],
+      "props": [
+        "Whether it is checked, or indeterminate when only some are.",
+        "Runs when it is checked or cleared."
+      ],
+      "demo": {
+        "drafts": "Include drafts",
+        "locked": "Include locked notes",
+        "all": "All folders",
+        "folders": ["Inbox", "Archive", "Reading list"]
+      }
+    },
+    "switch": {
+      "description": "A setting that applies at once, with no save button.",
+      "examples": ["In a settings row", "Disabled"],
+      "props": ["Whether it is on.", "Runs when it is turned on or off."],
+      "demo": {
+        "reading": "Reading mode",
+        "readingHint": "Larger text and looser lines.",
+        "sync": "Sync",
+        "syncHint": "Sign in to turn it on."
+      }
+    },
+    "segmented-control": {
+      "description": "Switches between two to four views or values. The slider moves to the chosen one.",
+      "examples": ["Text", "Icons"],
+      "props": [
+        "What the choice is about.",
+        "The chosen value.",
+        "Runs when another item is chosen."
+      ],
+      "demo": {
+        "range": "Range",
+        "day": "Day",
+        "week": "Week",
+        "month": "Month",
+        "view": "View",
+        "list": "List",
+        "grid": "Grid"
+      }
+    },
+    "calendar": {
+      "description": "Picks a day or a range. Weeks start on Monday, and arrow keys move between days.",
+      "examples": ["One day", "A range"],
+      "props": [
+        "How many days can be chosen.",
+        "ISO dates such as 2026-09-12. A range is a start and an end.",
+        "Runs when the choice changes.",
+        "Days that cannot be chosen.",
+        "Names of the month buttons."
+      ],
+      "demo": {
+        "previous": "Previous month",
+        "next": "Next month"
+      }
+    },
+    "date-picker": {
+      "description": "Type a date or pick it from a calendar.",
+      "examples": ["Basic", "Within a period"],
+      "props": [
+        "The name of the field.",
+        "The name of the button that opens the calendar.",
+        "An ISO date such as 2026-09-12.",
+        "The first and last day that can be chosen."
+      ],
+      "demo": {
+        "label": "Due date",
+        "open": "Open calendar",
+        "previous": "Previous month",
+        "next": "Next month"
+      }
+    },
+    "status": {
+      "description": "One line on how something went. Only the icon has a color.",
+      "examples": ["Tones"],
+      "props": ["Chooses the icon and its color."],
+      "demo": {
+        "info": "Editing offline",
+        "success": "Changes saved",
+        "warning": "2 links need checking",
+        "error": "Upload failed, the file is over 10 MB"
+      }
+    },
+    "alert": {
+      "description": "A message that stays on the page until its cause is gone.",
+      "examples": ["Tones"],
+      "props": ["Sets the icon and the color. Errors are announced right away."],
+      "demo": {
+        "info": "You are viewing version 3",
+        "infoText": "Newer edits are not shown here.",
+        "success": "Backup finished",
+        "successText": "128 files were saved.",
+        "warning": "Storage is almost full",
+        "warningText": "9.4 of 10 GB used.",
+        "error": "Could not sync",
+        "errorText": "The server did not respond. Your changes are kept on this device."
+      }
+    },
+    "toast": {
+      "description": "Reports the result of an action, then leaves. Point at the stack to spread it out.",
+      "examples": ["Types", "With undo"],
+      "props": [
+        "Shows a toast. toast.success, .warning, .error and .loading add an icon.",
+        "A second line of text.",
+        "A button, for example to undo.",
+        "The names of the region and of the close button."
+      ],
+      "demo": {
+        "plain": "Plain",
+        "plainText": "Link copied",
+        "success": "Success",
+        "successText": "Note published",
+        "error": "Error",
+        "errorText": "Could not publish",
+        "errorDetail": "Check your connection and try again.",
+        "archive": "Archive note",
+        "archived": "Note archived",
+        "undo": "Undo",
+        "restored": "Note restored"
+      }
+    },
+    "dialog": {
+      "description": "Asks for something before the page goes on. Escape and a press outside close it.",
+      "examples": ["A short form", "Reading", "Sheet"],
+      "props": [
+        "Whether it is open.",
+        "Runs when it opens or closes.",
+        "A sheet slides up from the bottom and can be dragged away. auto uses it on phones.",
+        "reading sets the width and type of long text.",
+        "The name of the close button."
+      ],
+      "demo": {
+        "rename": "Rename",
+        "renameTitle": "Rename note",
+        "renameHint": "Links to this note keep working.",
+        "name": "Name",
+        "value": "Line height",
+        "save": "Save",
+        "cancel": "Cancel",
+        "close": "Close",
+        "read": "Read note",
+        "readTitle": "Set line height last",
+        "readText": [
+          "Choose the typeface and size first, then the line length. Line height depends on all three.",
+          "Test with a real paragraph. A single line shows the letters, not the space between lines."
+        ],
+        "sheet": "Open sheet",
+        "sheetTitle": "Export note",
+        "sheetText": "The file is saved to your downloads folder.",
+        "export": "Export"
+      }
+    },
+    "alert-dialog": {
+      "description": "Asks before something is deleted. Only its buttons close it.",
+      "examples": ["Before deleting"],
+      "props": [
+        "Whether it is open.",
+        "Runs when it opens or closes.",
+        "Runs the action, then closes the dialog."
+      ],
+      "demo": {
+        "trigger": "Delete note",
+        "title": "Delete “Line height”?",
+        "text": "The note and its 2 images are removed from every device.",
+        "keep": "Keep",
+        "delete": "Delete",
+        "deleted": "Note deleted"
+      }
+    },
+    "popover": {
+      "description": "A small panel beside the button that opened it.",
+      "examples": ["Basic"],
+      "props": [
+        "The side it opens on. It flips when there is no room.",
+        "How it lines up with the button.",
+        "Runs when it opens or closes."
+      ],
+      "demo": {
+        "trigger": "Share",
+        "title": "Share this note",
+        "text": "Anyone with the link can read it.",
+        "copy": "Copy link"
+      }
+    },
+    "tooltip": {
+      "description": "Names an icon or adds a short hint. Touch screens have no hover, so nothing important goes here.",
+      "examples": ["Hint and shortcut", "Sides"],
+      "props": [
+        "How long the pointer rests before it opens, in milliseconds.",
+        "Also opens on a press, for info buttons.",
+        "The side it opens on. It flips when there is no room."
+      ],
+      "demo": {
+        "publish": "Publish",
+        "publishHint": "Visible to anyone with the link",
+        "search": "Search",
+        "top": "Top",
+        "right": "Right",
+        "bottom": "Bottom",
+        "left": "Left"
+      }
+    },
+    "progress": {
+      "description": "How far a task has come. Without a value, it shows that the task is running.",
+      "examples": ["With a value", "Unknown length"],
+      "props": ["What is in progress.", "From 0 to 100, or null while unknown."],
+      "demo": {
+        "upload": "Uploading photos",
+        "add": "Add 20%",
+        "index": "Building the search index"
+      }
+    },
+    "spinner": {
+      "description": "Shows that a short wait has started. Always beside words that say what for.",
+      "examples": ["Beside text", "In a button"],
+      "props": [],
+      "demo": {
+        "loading": "Loading notes",
+        "saving": "Saving"
+      }
+    },
+    "skeleton": {
+      "description": "Holds the place of content whose shape is known.",
+      "examples": ["A list item"],
+      "props": ["Width and height of the block."],
+      "demo": {
+        "loading": "Loading notes"
+      }
+    },
+    "avatar": {
+      "description": "A picture of a person, or the first letter of the name until it loads.",
+      "examples": ["Image and letter", "Sizes"],
+      "props": ["28, 36 or 48 px."],
+      "demo": {
+        "name": "Mira"
+      }
+    },
+    "badge": {
+      "description": "A short label for a kind or a state. It cannot be pressed.",
+      "examples": ["Variants", "With an icon"],
+      "props": ["How much the label stands out, or the state it names."],
+      "demo": {
+        "new": "New",
+        "draft": "Draft",
+        "archived": "Archived",
+        "published": "Published",
+        "pending": "Needs review",
+        "failed": "Failed",
+        "locked": "Locked"
+      }
+    },
+    "card": {
+      "description": "Groups one subject: a title, its content and its actions.",
+      "examples": ["With an action and a footer", "Title and text only"],
+      "props": [],
+      "demo": {
+        "title": "Weekly backup",
+        "description": "Last run on Sunday at 03:00",
+        "more": "More",
+        "content": "128 files, 2.4 GB. The three latest copies are kept.",
+        "run": "Run now",
+        "history": "History",
+        "plainTitle": "Reading list",
+        "plain": "12 articles, the oldest from June."
+      }
+    },
+    "code-block": {
+      "description": "Code with a title and a copy button. Lines can be highlighted.",
+      "examples": ["Basic", "Highlighted lines"],
+      "props": [
+        "A file name or a short description.",
+        "The code to show and copy.",
+        "Line numbers to highlight, counted from 1.",
+        "Names and messages of the copy button."
+      ],
+      "demo": {
+        "terminal": "Terminal"
+      }
+    },
+    "collapsible": {
+      "description": "Hides details that few people need.",
+      "examples": ["Basic"],
+      "props": ["Whether it starts open.", "Runs when it opens or closes."],
+      "demo": {
+        "trigger": "3 changed files"
+      }
+    },
+    "kbd": {
+      "description": "A key on the keyboard.",
+      "examples": ["Shortcuts"],
+      "props": [],
+      "demo": {
+        "search": "Search",
+        "save": "Save",
+        "close": "Close"
+      }
+    },
+    "separator": {
+      "description": "A line between groups. Try spacing first.",
+      "examples": ["Horizontal", "Vertical"],
+      "props": ["The direction of the line."],
+      "demo": {
+        "first": "Edited today",
+        "second": "Created in June",
+        "words": "1,204 words",
+        "minutes": "4 minutes"
+      }
+    },
+    "table": {
+      "description": "Rows that share the same columns. A wide table scrolls inside its own area.",
+      "examples": ["Deploys"],
+      "props": [],
+      "demo": {
+        "columns": ["Commit", "Result", "Duration"],
+        "rows": [
+          ["Update icons", "Deployed", "48 s"],
+          ["Fix table width", "Deployed", "51 s"],
+          ["Add calendar", "Failed", "12 s"]
+        ]
+      }
+    },
+    "timeline": {
+      "description": "Events in order, each with a time.",
+      "examples": ["A process", "Without status"],
+      "props": [
+        "Where the event stands in a process.",
+        "The same time in a form machines can read."
+      ],
+      "demo": {
+        "process": "Deploy",
+        "steps": [
+          ["Checks passed", "14:30", "41 tests in 6 seconds."],
+          ["Building", "14:31", "Compiling 34 files."],
+          ["Deploy", "", "Starts when the build is done."]
+        ],
+        "history": "History",
+        "events": [
+          ["Published", "September 12"],
+          ["Second draft", "September 10"],
+          ["Created", "September 8"]
+        ]
+      }
+    },
+    "file-tree": {
+      "description": "Folders and files from a list of paths. Arrow keys open and close folders.",
+      "examples": ["Basic"],
+      "props": [
+        "File paths. One that ends in a slash is an empty folder.",
+        "The file selected at first.",
+        "Folders open at first.",
+        "Runs when a file is opened."
+      ],
+      "demo": {
+        "label": "Project files"
+      }
+    },
+    "heatmap": {
+      "description": "One square per day. The darker it is, the more happened.",
+      "examples": ["Half a year"],
+      "props": [
+        "What is counted, for screen readers.",
+        "ISO dates and counts, in order.",
+        "The language of the dates."
+      ],
+      "demo": {
+        "label": "Notes written in half a year"
+      }
+    },
+    "message": {
+      "description": "A conversation. The list follows new messages until you scroll up.",
+      "examples": ["Conversation"],
+      "props": [
+        "The side the message is on.",
+        "Runs on Enter or the send button. Shift+Enter adds a line.",
+        "Stops sending while a reply is on its way."
+      ],
+      "demo": {
+        "label": "Conversation",
+        "question": "How wide should a line of Chinese text be?",
+        "answer": "35 to 40 characters. Set max-width to 40ic and it follows the font size.",
+        "reply": "This is a demo, so nobody is answering.",
+        "thinking": "Writing",
+        "placeholder": "Write a message",
+        "send": "Send"
+      }
+    },
+    "breadcrumb": {
+      "description": "Where this page sits, with links to the levels above.",
+      "examples": ["Basic"],
+      "props": ["The name of the navigation."],
+      "demo": {
+        "label": "Breadcrumb",
+        "home": "Notes",
+        "folder": "Typography",
+        "page": "Line height"
+      }
+    },
+    "tabs": {
+      "description": "Switches between parts of one page.",
+      "examples": ["Basic"],
+      "props": [
+        "The open tab.",
+        "Runs when another tab opens.",
+        "Keeps the tab visible but not available."
+      ],
+      "demo": {
+        "label": "Note",
+        "preview": "Preview",
+        "previewText": "Line height depends on the typeface, its size and the line length.",
+        "history": "History",
+        "historyText": "Edited 3 times, last on September 12.",
+        "comments": "Comments"
+      }
+    }
+  }
+}

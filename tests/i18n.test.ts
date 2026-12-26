@@ -1,23 +1,18 @@
 // @vitest-environment jsdom
 import { act, createElement } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { setLocale } from "../src/lib/i18n";
-import content from "../src/content/showcase.json";
 import App from "../src/App";
-import { useTheme } from "../src/lib/theme";
+import { localeKey, themeKey } from "../src/lib/storage";
 import english from "../src/content/showcase.json";
 import chinese from "../src/content/showcase.zh.json";
 import documents from "../src/content/documents.zh.json";
-import { pageMetadata, resolvePage } from "../src/lib/metadata";
-
-function ThemeControl() {
-  const { dark, toggle } = useTheme();
-  return createElement("button", { onClick: toggle }, dark ? "Dark" : "Light");
-}
+import englishComponents from "../src/content/components.json";
+import { library } from "../src/content/library";
+import { pageMetadata, pagePath, resolvePage, sharingPages } from "../src/lib/metadata";
 
 beforeEach(() => {
-  vi.stubGlobal("matchMedia", () => Object.assign(new EventTarget(), { matches: false }));
   document.documentElement.style.setProperty("--color-accent", "#526682");
   document.documentElement.className = "";
   localStorage.clear();
@@ -44,9 +39,8 @@ it("changes live copy and metadata without discarding a comment draft", () => {
   for (const section of english.sections) {
     expect(screen.getByRole("region", { name: section.title })).toBeDefined();
   }
-  fireEvent.click(screen.getByText(english.interactions.summary));
-  fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Mira" } });
-  fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Keep my draft." } });
+  fireEvent.input(screen.getByLabelText("Name"), { target: { value: "Mira" } });
+  fireEvent.input(screen.getByLabelText("Message"), { target: { value: "Keep my draft." } });
   fireEvent.click(screen.getByRole("button", { name: english.toolbar.switchLanguage }));
   expect(screen.getByLabelText(chinese.interactions.fields[0].label)).toBe(
     screen.getByDisplayValue("Mira"),
@@ -62,7 +56,7 @@ it("changes live copy and metadata without discarding a comment draft", () => {
   expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
     chinese.site.metadata,
   );
-  expect(localStorage.getItem("my-design:locale")).toBe("zh");
+  expect(localStorage.getItem(localeKey)).toBe("zh");
   expect(document.title).toBe(`${chinese.site.name} — ${chinese.site.title.replaceAll("\n", " ")}`);
   expect(document.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe(
     document.title,
@@ -98,7 +92,7 @@ it.each([
   "selects the initial language from the URL, saved choice and system preferences: $languages / $saved / $path",
   async ({ languages, saved, path, expected, address }) => {
     localStorage.clear();
-    if (saved) localStorage.setItem("my-design:locale", saved);
+    if (saved) localStorage.setItem(localeKey, saved);
     history.replaceState(null, "", path);
     vi.spyOn(window.navigator, "languages", "get").mockReturnValue(languages);
     vi.resetModules();
@@ -106,78 +100,79 @@ it.each([
     restored.syncLocaleMetadata();
     expect(document.documentElement.lang).toBe(expected);
     expect(location.pathname).toBe(address);
-    expect(localStorage.getItem("my-design:locale")).toBe(saved);
+    expect(localStorage.getItem(localeKey)).toBe(saved);
     act(() => restored.setLocale("en"));
   },
 );
 
-it("follows system changes until the user explicitly chooses a theme", () => {
-  const query = Object.assign(new EventTarget(), { matches: false });
-  vi.stubGlobal("matchMedia", () => query);
-  const removeListener = vi.spyOn(query, "removeEventListener");
-  const { unmount } = render(createElement(ThemeControl));
-  act(() => {
-    document.documentElement.style.setProperty("--color-background", "#1c201f");
-    query.matches = true;
-    query.dispatchEvent(new Event("change"));
-  });
-  expect(screen.getByRole("button").textContent).toBe("Dark");
+it("switches and saves the theme", () => {
+  render(createElement(App));
+  document.documentElement.style.setProperty("--color-background", "#151412");
+  const themes = within(screen.getByRole("radiogroup", { name: english.toolbar.theme }));
+  const light = themes.getByRole("radio", { name: english.toolbar.light });
+  const dark = themes.getByRole("radio", { name: english.toolbar.dark });
+  expect(light.getAttribute("aria-checked")).toBe("true");
+  fireEvent.click(dark);
+  expect(dark.getAttribute("aria-checked")).toBe("true");
   expect(document.documentElement.classList.contains("dark")).toBe(true);
   expect(document.querySelector('meta[name="theme-color"]')?.getAttribute("content")).toBe(
-    "#1c201f",
+    "#151412",
   );
-  document.documentElement.style.setProperty("--color-background", "#f6f6f2");
-  fireEvent.click(screen.getByRole("button"));
-  expect(document.querySelector('meta[name="theme-color"]')?.getAttribute("content")).toBe(
-    "#f6f6f2",
-  );
-  expect(localStorage.getItem(content.site.themeKey)).toBe("light");
+  expect(localStorage.getItem(themeKey)).toBe("dark");
   act(() => {
-    query.dispatchEvent(new Event("change"));
-  });
-  expect(screen.getByRole("button").textContent).toBe("Light");
-  act(() => {
-    vi.runAllTimers();
+    vi.advanceTimersToNextFrame();
   });
   expect(document.documentElement.classList.contains("theme-switching")).toBe(false);
-  unmount();
-  expect(removeListener).toHaveBeenCalledWith("change", expect.any(Function));
+  fireEvent.click(light);
+  expect(document.documentElement.classList.contains("dark")).toBe(false);
+  expect(localStorage.getItem(themeKey)).toBe("light");
 });
 
-it("keeps manual switching usable when theme storage is unavailable", () => {
-  const query = Object.assign(new EventTarget(), { matches: false });
-  vi.stubGlobal("matchMedia", () => query);
-  document.documentElement.classList.add("dark");
+it("switches the theme when browser storage is blocked", () => {
+  render(createElement(App));
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw new DOMException("Blocked", "SecurityError");
   });
-  render(createElement(ThemeControl));
-  fireEvent.click(screen.getByRole("button", { name: "Dark" }));
-  expect(screen.getByRole("button").textContent).toBe("Light");
-  expect(document.documentElement.classList.contains("dark")).toBe(false);
+  const dark = screen.getByRole("radio", { name: english.toolbar.dark });
+  fireEvent.click(dark);
+  expect(document.documentElement.classList.contains("dark")).toBe(true);
+  expect(dark.getAttribute("aria-checked")).toBe("true");
 });
 
-it("links the sidebar to the design page and its chapters", () => {
+it("links the sidebar to every chapter", () => {
   render(createElement(App));
-  expect(screen.getByRole("navigation", { name: english.navigation.label })).toBeDefined();
-  expect(
-    screen.getByRole("link", { name: english.navigation.design }).getAttribute("aria-current"),
-  ).toBe("page");
+  expect(screen.getByRole("navigation", { name: english.navigation.areas.design })).toBeDefined();
   for (const chapter of english.sections) {
-    expect(screen.getByRole("link", { name: chapter.label }).getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: chapter.title }).getAttribute("href")).toBe(
       `#${chapter.id}`,
     );
   }
   fireEvent.click(screen.getByRole("button", { name: english.toolbar.switchLanguage }));
-  expect(screen.getByRole("link", { name: chinese.navigation.design }).getAttribute("href")).toBe(
-    "/zh/",
-  );
+  expect(screen.getByRole("link", { name: chinese.site.name }).getAttribute("href")).toBe("/zh/");
 });
 
-it("resolves localized sharing routes and preserves legacy document links", () => {
-  expect(resolvePage("/zh/documents/essay/")).toEqual({ locale: "zh", documentId: "essay" });
-  expect(resolvePage("/", "?document=report")).toEqual({ locale: "en", documentId: "report" });
-  expect(resolvePage("/documents/unknown/").documentId).toBeUndefined();
+it("resolves every published page to its own route", () => {
+  expect(sharingPages).toHaveLength(2 * (1 + 1 + library.length + documents.documents.length));
+  for (const { locale, route, path } of sharingPages) {
+    expect(pagePath(locale, route)).toBe(path);
+    expect(resolvePage(path)).toEqual({ locale, route });
+  }
+  expect(resolvePage("/zh/components/dialog/")).toEqual({
+    locale: "zh",
+    route: "components/dialog",
+  });
+  expect(pageMetadata("en", "components/dialog")).toMatchObject({
+    title: `Dialog — ${english.site.name}`,
+    description: englishComponents.components.dialog.description,
+    imagePath: "/og/en-components.png",
+  });
+});
+
+it("preserves legacy document links and sends unknown addresses to the guide", () => {
+  expect(resolvePage("/", "?document=report")).toEqual({ locale: "en", route: "documents/report" });
+  for (const path of ["/documents/unknown/", "/components/unknown/", "/zh/other/"]) {
+    expect(resolvePage(path).route).toBe("");
+  }
 });
 
 it("updates the share URL and metadata while retaining query parameters and hash", () => {
@@ -191,13 +186,17 @@ it("updates the share URL and metadata while retaining query parameters and hash
   expect(document.querySelector('meta[property="og:image"]')?.getAttribute("content")).toBe(
     "https://design.kawa.ee/og/zh-essay.png",
   );
-  expect(document.title).toBe(pageMetadata("zh", "essay").title);
+  expect(document.title).toBe(pageMetadata("zh", "documents/essay").title);
   history.replaceState(null, "", "/");
 });
 
 it("ignores document queries away from the page root", () => {
-  expect(resolvePage("/other/documents/essay/").documentId).toBeUndefined();
-  expect(resolvePage("/zh/", "?document=essay")).toEqual({ locale: "zh", documentId: "essay" });
+  expect(resolvePage("/other/documents/essay/").route).toBe("");
+  expect(resolvePage("/components/", "?document=essay").route).toBe("components");
+  expect(resolvePage("/zh/", "?document=essay")).toEqual({
+    locale: "zh",
+    route: "documents/essay",
+  });
 });
 
 it("loads and switches locale when browser storage is blocked", async () => {

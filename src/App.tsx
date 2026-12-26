@@ -1,36 +1,30 @@
-import { useContent } from "./lib/i18n";
+import { useContent, useRoute } from "./lib/i18n";
+import { pages } from "./lib/pages";
 import { useTheme } from "./lib/theme";
-import { Sidebar } from "./components/Sidebar";
 import { DesignPage } from "./components/DesignPage";
-import { ArrowUp } from "lucide-react";
+import { Sidebar } from "./components/Sidebar";
+import { Toaster } from "./components/ui/toast";
 
 export default function App() {
   const content = useContent();
-  const { dark, toggle } = useTheme();
+  const route = useRoute();
+  const { dark, changeTheme } = useTheme();
   return (
     <>
       <a className="skip-link" href="#main">
         {content.labels.skip}
       </a>
-      <Sidebar dark={dark} toggle={toggle} />
+      <Sidebar route={route} dark={dark} changeTheme={changeTheme} />
       <div className="page" id="top">
         <main id="main" tabIndex={-1}>
-          <DesignPage dark={dark} />
+          {route ? pages.library && <pages.library route={route} /> : <DesignPage dark={dark} />}
         </main>
-        <footer>
-          <span>
-            {content.site.name} · {content.site.footer}
-          </span>
-          <a
-            className="icon-link"
-            href="#top"
-            aria-label={content.labels.back}
-            title={content.labels.back}
-          >
-            <ArrowUp size={19} strokeWidth={1.6} aria-hidden="true" />
-          </a>
+        <footer className="split-row small muted">
+          <span lang="en">{content.site.name}</span>
+          <a href="#top">{content.labels.back}</a>
         </footer>
       </div>
+      <Toaster label={content.labels.notifications} closeLabel={content.labels.close} />
     </>
   );
 }

@@ -1,26 +1,15 @@
 // @vitest-environment jsdom
 import { act, createElement } from "react";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vite-plus/test";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { setLocale } from "../src/lib/i18n";
 import content from "../src/content/showcase.json";
+import components from "../src/content/components.json";
+import { library } from "../src/content/library";
 import assert from "node:assert/strict";
-import { validateComment, downloadText } from "../src/lib/examples";
-import { InteractionExamples } from "../src/components/InteractionExamples";
-import { Specimens } from "../src/components/Specimens";
-
-beforeAll(() => {
-  // jsdom does not implement modal dialogs yet.
-  Object.assign(HTMLDialogElement.prototype, {
-    showModal(this: HTMLDialogElement) {
-      this.open = true;
-    },
-    close(this: HTMLDialogElement) {
-      this.open = false;
-      this.dispatchEvent(new Event("close"));
-    },
-  });
-});
+import { downloadText } from "../src/lib/download";
+import { Comments } from "../src/components/Comments";
+import { ContentStates } from "../src/components/ContentStates";
 
 beforeEach(() => {
   setLocale("en");
@@ -34,43 +23,30 @@ afterEach(() => {
   setLocale("en");
 });
 
-it("rejects whitespace-only fields before adding a comment", () => {
-  expect(validateComment({ name: "  ", email: "\t", message: "\n" })).toEqual({
-    name: "required",
-    email: "required",
-    message: "required",
-  });
-});
+function write(field: HTMLElement, value: string) {
+  return act(async () => fireEvent.input(field, { target: { value } }));
+}
 
-it("distinguishes malformed email from missing content", () => {
-  expect(validateComment({ name: "Mira", email: "mira@", message: "A quiet note." })).toEqual({
-    name: "",
-    email: "email",
-    message: "",
-  });
-});
-
-it("accepts surrounding whitespace without changing the draft", () => {
-  const draft = { name: " Mira ", email: " mira+notes@example.com ", message: " A quiet note. " };
-  const original = { ...draft };
-  expect(Object.values(validateComment(draft)).every((error) => !error)).toBe(true);
-  expect(draft).toEqual(original);
-});
-
-it("validates a comment, focuses the first error and submits one reply while pending", () => {
+it("validates a comment, focuses the first error and submits one reply while pending", async () => {
   const c = content.interactions;
-  render(createElement(InteractionExamples));
-  fireEvent.click(screen.getByText(c.summary));
+  render(createElement(Comments));
   fireEvent.click(screen.getByRole("button", { name: c.submit }));
   const name = screen.getByLabelText("Name");
   expect(document.activeElement).toBe(name);
   expect(name.getAttribute("aria-invalid")).toBe("true");
-  fireEvent.change(name, { target: { value: "Mira" } });
-  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "mira@example.com" } });
+  await write(name, "   ");
+  expect(name.getAttribute("aria-invalid")).toBe("true");
+  await write(name, " Mira ");
+  expect(name.getAttribute("aria-invalid")).toBeNull();
+  const email = screen.getByLabelText("Email");
+  await write(email, "mira@");
+  expect(screen.getByText(c.invalidEmail)).toBeDefined();
+  await write(email, "mira@example.com");
+  expect(screen.queryByText(c.invalidEmail)).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Reply: Ren" }));
   const message = screen.getByLabelText("Message");
   expect(document.activeElement).toBe(message);
-  fireEvent.change(message, { target: { value: "A new reply." } });
+  await write(message, "A new reply.");
   const form = message.closest("form");
   assert.ok(form);
   fireEvent.submit(form);
@@ -80,24 +56,22 @@ it("validates a comment, focuses the first error and submits one reply while pen
     vi.advanceTimersByTime(500);
   });
   expect(screen.getAllByText("A new reply.")).toHaveLength(1);
-  assert.ok(message instanceof HTMLTextAreaElement);
-  expect(message.value).toBe("");
+  expect(screen.getByLabelText("Message")).toHaveProperty("value", "");
   expect(screen.getByText(c.success)).toBeDefined();
   expect(screen.queryByText("mira@example.com")).toBeNull();
 });
 
 it("does not let a stale retry overwrite a subsequently selected empty state", () => {
-  render(createElement(InteractionExamples));
-  fireEvent.click(screen.getByText(content.interactions.summary));
-  fireEvent.click(screen.getByRole("button", { name: "Show error state" }));
+  render(createElement(ContentStates));
+  fireEvent.click(screen.getByRole("radio", { name: "Error" }));
   fireEvent.click(screen.getByRole("button", { name: content.stateDemo.retry }));
   expect(screen.getByText(content.stateDemo.loading)).toBeDefined();
-  fireEvent.click(screen.getByRole("button", { name: "Show empty state" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Empty" }));
   act(() => {
     vi.advanceTimersByTime(500);
   });
   expect(screen.getByText(content.stateDemo.empty)).toBeDefined();
-  fireEvent.click(screen.getByRole("button", { name: "Show error state" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Error" }));
   fireEvent.click(screen.getByRole("button", { name: content.stateDemo.retry }));
   act(() => {
     vi.advanceTimersByTime(500);
@@ -126,68 +100,40 @@ it("downloads a Markdown file and releases its temporary URL after the click", (
   expect(revokeObjectURL).toHaveBeenCalledWith("blob:conversation");
 });
 
-it("asks before deleting a comment and gives focus and scrolling back afterwards", () => {
-  const c = content.interactions;
-  render(createElement(InteractionExamples));
-  fireEvent.click(screen.getByText(c.summary));
-  const thread = () => screen.getAllByRole("button", { name: new RegExp(`^${c.reply}: `) }).length;
-  const before = thread();
-  const trigger = screen.getByRole("button", { name: c.delete });
-  trigger.focus();
-  fireEvent.click(trigger);
-  expect(document.body.style.overflow).toBe("hidden");
-  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: c.cancel }));
-  expect(screen.queryByRole("dialog")).toBeNull();
-  expect(document.body.style.overflow).toBe("");
-  act(() => {
-    vi.advanceTimersToNextFrame();
+it("gives every component a file, a text in both languages and a demo for each example", () => {
+  const parts = import.meta.glob<Record<string, unknown>>("../src/components/ui/*.tsx", {
+    eager: true,
   });
-  expect(document.activeElement).toBe(trigger);
-  expect(thread()).toBe(before);
-
-  fireEvent.click(trigger);
-  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: c.confirm }));
-  expect(thread()).toBe(before - 1);
-  expect(screen.getByText(c.removed)).toBeDefined();
-});
-
-it("shows the address to copy by hand when the clipboard is blocked", async () => {
-  const c = content.interactions;
-  const writeText = vi
-    .fn()
-    .mockRejectedValueOnce(new Error("Denied"))
-    .mockResolvedValueOnce(undefined);
-  vi.stubGlobal("navigator", { clipboard: { writeText } });
-  render(createElement(InteractionExamples));
-  fireEvent.click(screen.getByText(c.summary));
-  fireEvent.click(screen.getByRole("button", { name: c.share }));
-  const sheet = within(screen.getByRole("dialog", { name: c.shareTitle }));
-  const copy = () =>
-    act(async () => fireEvent.click(sheet.getByRole("button", { name: c.copyLink })));
-  await copy();
-  expect(sheet.getByRole("status").textContent).toBe(c.copyError);
-  expect(sheet.getByText(/#components$/)).toBeDefined();
-  await copy();
-  expect(sheet.getByRole("status").textContent).toBe(c.copied);
-  expect(sheet.queryByText(/#components$/)).toBeNull();
-  fireEvent.click(sheet.getByRole("button", { name: c.close }));
-  expect(screen.queryByRole("dialog")).toBeNull();
-});
-
-it("opens a specimen in full and closes it from the backdrop", () => {
-  render(createElement(Specimens));
-  const sample = content.samples[0]!;
-  const last = sample.paragraphs.at(-1)!;
-  expect(screen.queryByText(last)).toBeNull();
-  fireEvent.click(
-    screen.getByRole("button", { name: `${content.labels.preview}: ${sample.title}` }),
-  );
-  const dialog = screen.getByRole("dialog", { name: sample.title });
-  expect(within(dialog).getByText(last)).toBeDefined();
-  expect(document.body.style.overflow).toBe("hidden");
-  fireEvent.click(within(dialog).getByText(last));
-  expect(screen.queryByRole("dialog")).not.toBeNull();
-  fireEvent.click(dialog);
-  expect(screen.queryByRole("dialog")).toBeNull();
-  expect(document.body.style.overflow).toBe("");
+  const demos = import.meta.glob<unknown[]>("../src/demos/*.tsx", {
+    eager: true,
+    import: "default",
+  });
+  const ids = library.map(({ id }) => id);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(Object.keys(components.components)).toEqual(ids);
+  for (const [folder, files] of [
+    ["components/ui", parts],
+    ["demos", demos],
+  ] as const) {
+    expect(new Set(Object.keys(files))).toEqual(
+      new Set(ids.map((id) => `../src/${folder}/${id}.tsx`)),
+    );
+  }
+  expect([...new Set(library.map(({ group }) => group))]).toEqual(Object.keys(components.groups));
+  for (const { id, props, usage } of library) {
+    expect(components.components[id].examples, `Examples of ${id}`).toHaveLength(
+      demos[`../src/demos/${id}.tsx`].length,
+    );
+    expect(components.components[id].props, `Props of ${id}`).toHaveLength(props.length);
+    const imports = [...usage.matchAll(/import \{([^}]+)\} from "@\/components\/ui\/([\w-]+)"/g)];
+    expect(imports.map(([, , file]) => file)).toContain(id);
+    for (const [, names, file] of imports) {
+      for (const name of names
+        .split(",")
+        .map((part) => part.trim())
+        .filter(Boolean)) {
+        expect(parts[`../src/components/ui/${file}.tsx`], `Usage of ${id}`).toHaveProperty(name);
+      }
+    }
+  }
 });

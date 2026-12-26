@@ -1,5 +1,6 @@
+import { localeKey } from "./storage";
+
 export type Locale = "en" | "zh";
-export const localeKey = "my-design:locale";
 
 export function getInitialLocale(): Locale {
   if (window.location.pathname.split("/").filter(Boolean)[0] === "zh") return "zh";

@@ -1,42 +1,38 @@
-import { useEffect, useState } from "react";
-import content from "../content/showcase.json";
-
-export function applyTheme(dark: boolean) {
-  const root = document.documentElement;
-  root.classList.add("theme-switching");
-  root.classList.toggle("dark", dark);
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", getComputedStyle(root).getPropertyValue("--color-background").trim());
-  root.getBoundingClientRect();
-  requestAnimationFrame(() => root.classList.remove("theme-switching"));
-}
+import { useState } from "react";
+import { flushSync } from "react-dom";
+import { savePreference, themeKey } from "./storage";
 
 export function useTheme() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
-  useEffect(() => {
-    const query = matchMedia("(prefers-color-scheme: dark)");
-    const syncSystem = () => {
-      try {
-        const saved = localStorage.getItem(content.site.themeKey);
-        if (saved === "light" || saved === "dark") return;
-      } catch {
-        /* Storage is optional. */
-      }
-      applyTheme(query.matches);
-      setDark(query.matches);
+  /** The new theme spreads out from the pressed item. */
+  function changeTheme(next: boolean, item: Element | null) {
+    const root = document.documentElement;
+    const update = () => {
+      root.classList.add("theme-switching");
+      root.classList.toggle("dark", next);
+      flushSync(() => setDark(next));
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute(
+          "content",
+          getComputedStyle(root).getPropertyValue("--color-background").trim(),
+        );
     };
-    query.addEventListener("change", syncSystem);
-    return () => query.removeEventListener("change", syncSystem);
-  }, []);
-  function toggle() {
-    applyTheme(!dark);
-    setDark(!dark);
-    try {
-      localStorage.setItem(content.site.themeKey, dark ? "light" : "dark");
-    } catch {
-      /* Storage is optional. */
+    const settle = () => root.classList.remove("theme-switching");
+    savePreference(themeKey, next ? "dark" : "light");
+    if (
+      item &&
+      "startViewTransition" in document &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const { left, top, width, height } = item.getBoundingClientRect();
+      root.style.setProperty("--reveal-x", `${left + width / 2}px`);
+      root.style.setProperty("--reveal-y", `${top + height / 2}px`);
+      void document.startViewTransition(update).finished.finally(settle);
+    } else {
+      update();
+      requestAnimationFrame(settle);
     }
   }
-  return { dark, toggle };
+  return { dark, changeTheme };
 }

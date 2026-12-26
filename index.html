@@ -6,24 +6,19 @@
     <!-- site-metadata:start -->
     <!-- site-metadata:end -->
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="%THEME_LIGHT%" />
     <script>
-      (() => {
-        let dark = matchMedia("(prefers-color-scheme: dark)").matches;
-        try {
-          const saved = localStorage.getItem("__THEME_KEY__");
-          if (saved === "light" || saved === "dark") dark = saved === "dark";
-        } catch {
-          /* Storage is optional. */
+      try {
+        if (localStorage.getItem("__THEME_KEY__") === "dark") {
+          document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').content = "%THEME_DARK%";
         }
-        document.documentElement.classList.toggle("dark", dark);
-        document.querySelector('meta[name="theme-color"]').content = dark
-          ? "%THEME_DARK%"
-          : "%THEME_LIGHT%";
-      })();
+      } catch {
+        /* Storage is optional. */
+      }
     </script>
   </head>
   <body>

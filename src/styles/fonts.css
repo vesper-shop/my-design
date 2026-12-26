@@ -27,3 +27,21 @@
   font-style: italic;
   font-display: swap;
 }
+
+/* Local fallbacks measured against the web fonts, so text does not reflow when they load. */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  size-adjust: 102.19%;
+  ascent-override: 98.35%;
+  descent-override: 28.87%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Lora Fallback";
+  src: local("Georgia");
+  size-adjust: 105.93%;
+  ascent-override: 94.97%;
+  descent-override: 25.87%;
+  line-gap-override: 0%;
+}

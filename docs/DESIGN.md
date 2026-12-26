@@ -2,96 +2,89 @@
 
 ## Identity
 
-A personal design system with a compact, tool-like interface: near-black and paper-white neutrals, fine lines, tonal surfaces, an ice-blue action color and a small gold feline mark. The mark is also the browser and home-screen icon. Social cards show the mark, the site name and the page heading on warm paper.
+A personal design system with a quiet, tool-like interface: warm neutrals, small corners, one solid button, and ice blue for focus and selection. Shapes, density and page layout match the component library in the author's `my-memos`; the colors are this site's own. The author's avatar is the brand mark, the browser icon and the picture on social cards, as on the author's other sites.
 
-The tone is precise, curious and slightly playful. The interface reads like a well-made tool: dense but uncrowded, sans-led headings, hairline dividers and grouped token grids. Avoid ornamental motifs, pink-led palettes, heavy shadows and decorative gradients beyond the hero's faint grid and accent wash.
+The site has two areas, and content belongs to one of them:
 
-Use continuous chapters to organize the examples. Keep the palette, typography and sidebar controls consistent with this system’s identity.
+- The design guide at `/` holds values and the rules for using them. A working example belongs there only when it shows a rule. Do not list components, variants or props in it.
+- The component library at `/components/` shows every component with its examples, usage and props. It follows the guide and adds no rules of its own.
+
+Every element has to carry information. Do not add eyebrow labels, chapter numbers, slogans, gradients, glows or decorative panels. Say a thing once: a title names the object, a button names the action, and a description adds what the title does not say.
 
 ## Sources of truth
 
-| Concern                                      | File                                                      |
-| -------------------------------------------- | --------------------------------------------------------- |
-| Physical colors                              | `src/styles/palette.css`                                  |
-| Semantic roles, type scale, shape and motion | `src/styles/tokens.css`                                   |
-| Bundled fonts                                | `src/styles/fonts.css`                                    |
-| Shared components                            | `src/styles/global.css`                                   |
-| Showcase layout and controls                 | `src/styles/showcase.css`                                 |
-| Comparison, interaction and print layouts    | `src/styles/examples.css`                                 |
-| English showcase and document copy           | `src/content/showcase.json`, `src/content/documents.json` |
-| Chinese translations                         | Matching `*.zh.json` files                                |
+| Concern                                     | File                                                                   |
+| ------------------------------------------- | ---------------------------------------------------------------------- |
+| Physical colors                             | `src/styles/palette.css`                                               |
+| Semantic roles, type, shape and motion      | `src/styles/tokens.css`                                                |
+| Bundled fonts and their fallback metrics    | `src/styles/fonts.css`                                                 |
+| Base elements, shared classes, theme reveal | `src/styles/global.css`                                                |
+| Components                                  | `src/components/ui/`, `src/styles/components.css`                      |
+| Component list, usage code and prop types   | `src/content/library.ts`                                               |
+| Component examples                          | `src/demos/`                                                           |
+| Sidebar and page layout                     | `src/styles/showcase.css`                                              |
+| Comparison, comments, printable documents   | `src/styles/examples.css`                                              |
+| English copy                                | `showcase.json`, `components.json`, `documents.json` in `src/content/` |
+| Chinese copy                                | Matching `*.zh.json` files                                             |
 
-Read computed token values for displayed swatches and specifications. Do not maintain a separate numeric table in components.
+The site reads displayed values from computed tokens. Do not keep a second table of numbers in components or in this file.
 
 ## Color
 
-| Role              | Light     | Dark      | Use                                    |
-| ----------------- | --------- | --------- | -------------------------------------- |
-| Primary: ice blue | `#2D5BD0` | `#8DB3FF` | Primary actions, links, keyboard focus |
-| Secondary: gold   | `#8A5A00` | `#F0B54A` | Occasional secondary emphasis          |
-| Detail: matcha    | `#46702A` | `#9FD07C` | Occasional everyday accents            |
-| Page              | `#FCFCFD` | `#0B0C0F` | Paper white / near-black               |
-| Muted surface     | `#F3F4F6` | `#15171B` | Panels, cards and sidebar tint         |
-| Border            | `#E3E5E9` | `#24272D` | Hairlines and outlines                 |
-| Strong border     | `#B9BDC6` | `#3C4049` | Defined boundaries                     |
-| Secondary text    | `#5F6470` | `#8D939E` | Supporting text                        |
-| Primary text      | `#15171C` | `#ECEEF2` | Body and headings                      |
-
-The neutral system has **six roles in three tiers: surfaces, boundaries and text**. It is a neutral gray family from paper white to near-black, not an invented ten-step neutral scale. Dark mode is the reference appearance; light mode mirrors its structure. Status colors retain their own success, warning and error roles; always accompany them with words or recognizable symbols.
-
-Keep most surfaces neutral. Gold and matcha support ice blue rather than acting as competing primary colors. Light and dark modes share component structure and semantic names.
+- Light is the default and does not follow the system. The sidebar control switches to dark and the choice is saved. Documents always print light.
+- Neutrals are warm in both themes. Avoid blue-tinted grays and deep blue.
+- Cards, fields and popups use the surface color inside a border. Muted fills tracks, hovered rows and code.
+- The main button, switched-on controls, the current tab and sent messages use the text color as a solid fill or line.
+- Ice blue marks keyboard focus, selected text and highlighted code lines. It is not a button or link color.
+- Green, ochre and red name a status. Beside a status icon the message stays in the text color; an alert or a status badge tints the whole shape. A destructive button has red text and a red outline.
+- Text meets 4.5:1 on background, surface, muted and the status tints. The focus ring meets 3:1.
 
 ## Typography
 
-| Role  | Family     | Usage                                    |
-| ----- | ---------- | ---------------------------------------- |
-| Sans  | Geist      | Headings, interface and everyday text    |
-| Serif | Lora       | Long-form reading, essays and quotations |
-| Mono  | Geist Mono | Code, values, labels and metadata        |
+| Role  | Family     | Use                               |
+| ----- | ---------- | --------------------------------- |
+| Sans  | Geist      | Headings, interface and body text |
+| Serif | Lora       | Articles and quotations           |
+| Mono  | Geist Mono | Code, tokens and values           |
 
-These three Latin fonts are bundled locally. Chinese sans text uses the system fallback chain; serif text falls back to Songti SC, Noto Serif SC and Source Han Serif SC. JetBrains Mono is a mono fallback, not a bundled font. Do not describe fallback fonts as guaranteed to be installed.
+The three Latin fonts are bundled. Chinese uses system fonts, so do not promise a specific one. `Geist Fallback` and `Lora Fallback` adjust local fonts to the metrics of the web fonts; measure them again when a font changes.
 
-| Size role              | Desktop | Up to 720px |
-| ---------------------- | ------- | ----------- |
-| Display                | 56px    | 40px        |
-| Section heading        | 24px    | 22px        |
-| Card heading           | 16px    | 16px        |
-| Interface/body         | 14px    | 14px        |
-| Reading                | 16px    | 16px        |
-| Supporting text / code | 13px    | 13px        |
-| Caption                | 12px    | 12px        |
+- Spacing sets the hierarchy: 4–8px inside a group, 20–24px between groups, more above a heading than below it. If that is not enough, change one of size, weight, color or a line.
+- Choose the typeface and size, then the line length, then the line height.
+- `--measure` limits running text: `65ch` for English and `40ic` for Chinese. Set it on one container so that a title and its text share an edge.
+- Larger type is set tighter. English titles also tighten their tracking; Chinese titles do not.
+- Weights are 400, 500 and 600.
+- Titles use `text-wrap: balance` and paragraphs use `pretty`. Join a number and its unit with a non-breaking space.
+- Inline code is `0.92em`. Numbers that change or line up use tabular figures.
+- Chinese pages turn on `text-autospace`; code turns it off. Quotations are italic in English and upright in Chinese.
 
-Values above describe the default root size; use rem tokens so browser font preferences can scale them. Body line height is 1.6 (1.7 for Chinese), reading 1.75, headings 1.3 and display 1.05. Headings use Geist at weight 600 with slight negative tracking. Use weights 400, 500 and 600. Avoid heavy or synthetic bold and negative tracking on Chinese headings. Eyebrows and labels use Geist Mono in sentence case.
+## Layout
 
-The A/B study uses identical content and palette: A is serif-led and spacious; B is sans-led and compact. These are contextual layouts, not separate themes.
+- The guide has two groups of chapters. Foundations hold the values: principles, color, typography, spacing and shape, motion. In use shows them applied: patterns, specimens, usage.
+- The library has five groups of components: actions, forms, feedback, display, navigation. Its overview frames the first example of each. A component page sets its examples directly on the page, aligned left under small gray labels, then a line, the props and the usage.
+- The sidebar is 216px wide: the brand, a switch between the two areas, the links of the current area and a footer. The links scroll on their own between two lines, without a scroll bar, so they keep the width of the controls above and below, and the page stays still when they reach an end. The footer holds a sun and moon segmented control and a language button, both without text, on the same gray track. At widths up to 960px or heights up to 640px the sidebar becomes a top bar with both controls beside the brand, and the guide's chapters scroll in one line.
+- A pattern is one row: the rule and what to avoid on the left, one working example on the right. Typefaces use the same row.
+- The content column is at most 1040px. Chapters are separated by space, not rules.
+- Specimens show three across and stack from 1100px down. Other grids stack from 720px down. Wide tables scroll on their own; the page never scrolls sideways.
+- Nested corners are concentric: the inner radius is the outer radius minus the padding.
+- Cards have a border and the lightest shadow. The stronger ones are for the selected segment, hovered cards, popovers and dialogs.
 
-## Layout and density
+## Controls
 
-- Use a fixed 248px tinted sidebar and a continuous content column with a maximum width of 1120px. The current page link is a raised surface; chapter links hang from a hairline rail. The sidebar links to the design system and its chapter index. Fit the sidebar within the viewport without an independent scroll area or clipped controls. Tighten spacing at heights from 641px to 800px. At widths up to 960px or heights up to 640px use compact top navigation.
-- Chapter headers show a code, title and introduction without implementation-status badges. Render only populated chapters. Use gold for the feline mark; chapter codes and actions use ice blue.
-- Keep nine numbered chapters: specimens, principles, color, typography, structure, motion, components, usage and decisions.
-- The opening is a bordered panel with a faint grid and accent wash, containing the name, a concise description and a hairline-divided grid of primary, neutral and font definitions.
-- Show three specimen previews across on desktop and stack them on narrow screens. Use compact padding; do not inflate preview heights to create empty space.
-- Present principles as a two-column numbered grid divided by hairlines, collapsing to one column on narrow screens.
-- Separate chapters with a fine rule and a deliberate pause. Avoid stacking large top padding, bottom padding and margins around the same boundary.
-- Keep forms, replies and extra states in the component chapter's disclosure. Document samples open from compact links.
-- Use consistent radii: 4/6/8/10/14px for progressively larger surfaces. Full rounding is reserved for pills, circular controls and badges.
-- Prefer hairlines and tonal steps to shadows. Shadow tokens combine a faint ring with a soft drop; use them for raised controls, popovers and dialogs.
+- One solid button per view. Other actions are outlined, or ghost when they are icons. A control that is not available is shown at half opacity.
+- Controls are 36px high, and 44px on touch screens, where fields use 16px text so iOS does not zoom.
+- A button with a leading icon has 4px less padding on that side.
+- Icon buttons have a tooltip that is also their accessible name. Escape dismisses it.
+- An error replaces the hint below its field, and focus moves to the first one.
+- Popups open in the browser's top layer beside their trigger. Escape or a press outside closes them and focus returns to the trigger. A delete confirmation needs a choice.
+- Dialog titles say what will happen, and both buttons name their action.
+- Durations are 100, 180 and 320ms on one ease-out curve. Motion answers an action and runs once; only loading indicators repeat. All of it stops with the system's reduced-motion setting.
+- Switching the theme reveals the new one in a circle from the pressed icon for 500ms. With reduced motion, or in browsers without view transitions, it changes at once.
 
-## Controls and accessibility
+## Languages
 
-The sidebar footer contains a language button and one theme action, both with medium radii. On narrow screens they sit beside the brand above the two page links. Desktop targets are 34px, touch targets 36px; general example actions remain 44px.
+English is the base and the fallback. The first visit uses the browser language, a saved choice takes priority, and `/zh/` addresses are always Chinese. Write each language naturally instead of translating word for word, and mark Latin names on Chinese pages with `lang="en"`. Component names, code and prop types stay the same in every language.
 
-Use Lucide icons with readable localized names, hover/focus hints and visible keyboard focus. Language is shown as a short text label beside its icon. Keep labels, validation and outcomes in visible text. Content links may use text.
+## Examples to keep
 
-Respect the system reduced-motion setting. Provide skip navigation, a localized navigation landmark and an explicit current-page state. Use thin semantic-colored scrollbars, with system colors in forced-colors mode.
-
-Theme and locale preferences persist locally. Use the first supported browser language on first visit, falling back to English. Saved manual choices take priority over browser preferences; explicit `/zh/` routes remain Chinese. Keep document language metadata synchronized with locale. Demonstration comments are session-local; form examples do not send data to a backend.
-
-Motion tokens are 100/180/320ms. Use short feedback, ease out on entry and ease in on exit. Theme changes suppress intermediate color transitions.
-
-## Required examples and validation
-
-Preserve notes, essays, collections, A/B typography, named code blocks, validated fields, replies, deletion confirmation, share sheet, loading, empty, error/retry and long-title states. Provide essay, resume and report documents with A4 print styles; final pagination depends on browser settings.
-
-Automated tests check semantic token boundaries, token references, locale structure and selected text contrast pairs in both themes. They do not prove complete accessibility or visual fidelity. Review keyboard use, both languages, narrow layouts and print pagination separately when the relevant browser tooling is available.
+Patterns for actions, fields, settings, status, content states and dialogs, including replies, validation and the share sheet; note, article and collection specimens; the reading and interface comparison; code blocks; and the essay, resume and report documents with A4 print styles.

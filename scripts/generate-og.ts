@@ -1,22 +1,22 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { Cat } from "lucide-react";
 import { chromium } from "@playwright/test";
 import { sharingPages } from "../src/lib/metadata.ts";
 import { escapeHtml, siteUrl } from "./site-metadata.ts";
 
 const root = new URL("../", import.meta.url);
-const font = async (path: string) =>
-  `data:font/woff2;base64,${(await readFile(new URL(`node_modules/${path}`, root))).toString("base64")}`;
-const geist = await font("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2");
+const dataUrl = async (type: string, path: string) =>
+  `data:${type};base64,${await readFile(new URL(path, root), "base64")}`;
+const geist = await dataUrl(
+  "font/woff2",
+  "node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+);
 const palette = await readFile(new URL("src/styles/palette.css", root), "utf8");
 const tokens = (await readFile(new URL("src/styles/tokens.css", root), "utf8")).replace(
   '@import "./palette.css";',
   "",
 );
-// The feline mark from the sidebar is the site's icon and the mark on every sharing card.
-const mark = renderToStaticMarkup(createElement(Cat, { strokeWidth: 1.75, "aria-hidden": true }));
+// icon-512.png is the source of the smaller icons and of the avatar on the sharing cards.
+const avatar = `<img src="${await dataUrl("image/png", "public/icon-512.png")}" alt="">`;
 await mkdir(new URL("public/og/", root), { recursive: true });
 const browser = await chromium.launch();
 try {
@@ -25,19 +25,27 @@ try {
     deviceScaleFactor: 1,
   });
   await page.setContent(`<!doctype html><html><head><style>
-    ${palette}
-    html,body { margin:0; width:100%; height:100%; }
-    body { display:grid; place-items:center; background:var(--palette-dark-0); color:var(--palette-gold-dark); }
-    svg { width:64%; height:64%; }
-    </style></head><body>${mark}</body></html>`);
+    body { margin:0; }
+    img { display:block; width:100vw; height:100vh; }
+    </style></head><body>${avatar}</body></html>`);
   for (const icon of [
     { size: 180, name: "apple-touch-icon.png" },
     { size: 192, name: "icon-192.png" },
-    { size: 512, name: "icon-512.png" },
   ]) {
     await page.setViewportSize({ width: icon.size, height: icon.size });
     await page.screenshot({ path: new URL(`public/${icon.name}`, root).pathname });
   }
+  const webp = await page.evaluate(() => {
+    const image = document.querySelector("img");
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 96;
+    const context = canvas.getContext("2d");
+    if (!image || !context) throw new Error("Missing avatar");
+    context.imageSmoothingQuality = "high";
+    context.drawImage(image, 0, 0, 96, 96);
+    return canvas.toDataURL("image/webp", 0.9).replace("data:image/webp;base64,", "");
+  });
+  await writeFile(new URL("public/avatar.webp", root), webp, "base64");
   const iconSizes = [16, 32, 48];
   const iconHeader = Buffer.alloc(6 + 16 * iconSizes.length);
   iconHeader.writeUInt16LE(1, 2);
@@ -66,19 +74,20 @@ try {
   body { box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:20px;
     padding:0 96px; background:var(--color-background); color:var(--color-foreground);
     font-family:Geist,"PingFang SC","Noto Sans SC",sans-serif; }
-  svg { width:72px; height:72px; color:var(--color-secondary); }
-  strong { font-size:72px; font-weight:650; letter-spacing:-0.02em; }
+  img { width:128px; height:128px; border-radius:50%; }
+  strong { margin-top:12px; font-size:72px; font-weight:600; line-height:1.1; letter-spacing:-0.03em; }
   h1 { margin:0; max-width:1000px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-    font-size:36px; font-weight:450; }
+    font-size:36px; font-weight:400; }
   p { margin:0; font-size:22px; color:var(--color-muted-foreground); }
-  </style></head><body>${mark}<strong>My Design</strong><h1></h1>
+  </style></head><body>${avatar}<strong>My Design</strong><h1></h1>
   <p>${escapeHtml(new URL(siteUrl).hostname)}</p></body></html>`);
-  for (const item of sharingPages) {
+  const images = new Map(sharingPages.map((item) => [item.imagePath, item]));
+  for (const item of images.values()) {
     await page.evaluate((item) => {
       document.documentElement.lang = item.locale === "zh" ? "zh-CN" : "en";
       const heading = document.querySelector("h1");
       if (!heading) throw new Error("Missing Open Graph template element");
-      heading.textContent = item.heading.replaceAll("\n", " ");
+      heading.textContent = item.imageHeading;
     }, item);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: new URL(`public${item.imagePath}`, root).pathname, type: "png" });

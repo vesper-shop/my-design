@@ -1,270 +1,190 @@
 {
   "site": {
     "name": "My Design",
-    "title": "A little quiet.\nA mind of its own.",
-    "description": "Near-black and paper white keep the work in focus, ice blue marks what you can act on, and a trace of gold adds warmth.",
-    "metadata": "My Design — a personal design system. Near-black, paper white, ice blue and gold, with compact typography and precise interactions.",
-    "signature": "Less convention. More character.",
-    "footer": "Follow what catches your eye.",
-    "themeKey": "my-design:theme",
-    "imageAlt": "My Design sharing card with a gold feline mark on warm paper:"
+    "title": "A personal design system",
+    "description": "Values for color, type, spacing and motion, the rules for using them, and the components built from them.",
+    "metadata": "My Design is a personal design system: values for color, type, spacing and motion, the rules for using them, and a set of React components in the style of shadcn/ui.",
+    "imageAlt": "My Design sharing card with the author's avatar and the title:"
   },
   "labels": {
     "skip": "Skip to content",
-    "theme": "Color mode",
-    "light": "Light",
-    "dark": "Dark",
     "back": "Back to top",
     "copy": "Copy",
     "copied": "Copied",
-    "copyFailed": "Could not copy. Select the code to copy it manually.",
-    "preview": "Open specimen",
-    "close": "Close specimen",
+    "copyFailed": "Could not copy. Select the code and copy it by hand.",
+    "preview": "Open",
+    "close": "Close",
+    "notifications": "Notifications",
     "token": "Token",
     "value": "Value",
-    "role": "Role",
-    "lightValue": "Light",
-    "darkValue": "Dark",
-    "sample": "Specimen",
-    "recommended": "Use",
-    "avoid": "Avoid",
-    "replay": "Replay motion",
-    "reduced": "Motion follows your reduced-motion preference.",
-    "switchLight": "Use light theme",
-    "switchDark": "Use dark theme"
+    "role": "Used for",
+    "replay": "Play"
   },
   "sections": [
     {
-      "id": "specimens",
-      "label": "Specimens",
-      "title": "Small things. A shared identity.",
-      "description": "Three formats to try. Open a specimen and see how the system moves from a passing note to a longer thought."
-    },
-    {
       "id": "principles",
-      "label": "Principles",
-      "title": "Leave room for instinct.",
-      "description": "A little structure, a little freedom. Let the useful things settle into place."
+      "group": "foundations",
+      "title": "Principles",
+      "description": "Six rules to check a page against."
     },
     {
       "id": "color",
-      "label": "Color",
-      "title": "Ice blue. A trace of gold.",
-      "description": "Near-black echoes her dark hair, paper white her everyday top, ice blue her left eye and gold her right eye and hair tips. Matcha stays a small everyday detail."
+      "group": "foundations",
+      "title": "Color",
+      "description": "Pages are neutral, and ice blue only marks focus and selection. Values follow the current theme."
     },
     {
       "id": "typography",
-      "label": "Typography",
-      "title": "One clear voice. Room for a longer thought.",
-      "description": "Geist leads headings and interface text with compact, confident weights. Lora is kept for long-form reading, and mono carries values and details."
+      "group": "foundations",
+      "title": "Typography",
+      "description": "Choose the typeface and size first, then the line length, and the line height last. Chinese uses the system fonts."
     },
     {
       "id": "structure",
-      "label": "Space & shape",
-      "title": "Dense, but never crowded.",
-      "description": "Fine lines, tight corners and tonal surfaces. Hierarchy comes from alignment and contrast rather than empty space."
+      "group": "foundations",
+      "title": "Spacing and shape",
+      "description": "Spacing does the grouping. Radius and shadow follow the size and height of a surface."
     },
     {
       "id": "motion",
-      "label": "Motion",
-      "title": "A response, not a performance.",
-      "description": "Fast feedback for small actions. A little more time when a surface enters or leaves."
+      "group": "foundations",
+      "title": "Motion",
+      "description": "Three durations on one curve. All of it turns off with the system's reduced-motion setting."
     },
     {
-      "id": "components",
-      "label": "Components",
-      "title": "Quiet, until you need them.",
-      "description": "Small, familiar icons keep actions light. Focus, hints and written feedback make their meaning clear."
+      "id": "patterns",
+      "group": "practice",
+      "title": "Patterns",
+      "description": "Each rule comes with a working example. Nothing is sent or stored."
+    },
+    {
+      "id": "specimens",
+      "group": "practice",
+      "title": "Specimens",
+      "description": "Three kinds of content set with the same styles. Open one to read it in full."
     },
     {
       "id": "usage",
-      "label": "Usage",
-      "title": "The same language, everywhere.",
-      "description": "Use roles rather than raw values. Surfaces, text and interactions then move together between modes."
-    },
-    {
-      "id": "decisions",
-      "label": "Decisions",
-      "title": "Make the next choice easier.",
-      "description": "A short reference for the decisions that come up again and again."
+      "group": "practice",
+      "title": "Usage",
+      "description": "Import tokens.css and use semantic tokens in components."
     }
   ],
   "principles": [
     {
-      "title": "Quiet surfaces.",
-      "text": "Near-black and paper white carry the page. Separate layers with fine lines and tonal steps before adding shadows."
+      "title": "One main button per view",
+      "text": "The main button is solid. Other actions are outlined or icon-only."
     },
     {
-      "title": "A small trace of color.",
-      "text": "Ice blue marks primary actions and focus. Gold and matcha remain occasional details, never competing backgrounds."
+      "title": "Every color has a job",
+      "text": "Ice blue is for focus and selection. Green, ochre and red name a status. Running text keeps the text color."
     },
     {
-      "title": "Three voices.",
-      "text": "Sans for headings and interface, serif for long-form reading, mono for values. Keep each role consistent."
+      "title": "Spacing sets the hierarchy",
+      "text": "Keep 4–8 px inside a group and 20–24 px between groups. If that is not enough, change one more thing: size, weight, color or a line."
     },
     {
-      "title": "Space follows meaning.",
-      "text": "Keep related content close. Separate new thoughts with space, without wrapping every idea in a card."
+      "title": "Concentric corners",
+      "text": "Inner radius equals outer radius minus the padding between them."
     },
     {
-      "title": "Personality in the margins.",
-      "text": "A feline mark, blue actions and small gold details add personality. Keep content clear and playfulness in the details."
+      "title": "Write the state out",
+      "text": "Status icons sit next to words. Icon buttons have a name and a tooltip."
     },
     {
-      "title": "Roles before values.",
-      "text": "Choose semantic tokens for text, surfaces and borders. Both themes inherit the same component structure."
+      "title": "Motion answers an action",
+      "text": "Animate a press, a switch or an opening dialog, then stop."
+    }
+  ],
+  "colorGroups": [
+    {
+      "id": "neutral",
+      "label": "Neutral"
     },
     {
-      "title": "An action must be clear.",
-      "text": "Give icons readable names, visible keyboard focus and room to tap. Explain outcomes in text."
+      "id": "accent",
+      "label": "Accent"
     },
     {
-      "title": "Motion stays optional.",
-      "text": "Animate feedback briefly. Respect reduced motion and keep every state understandable without movement."
+      "id": "state",
+      "label": "Status"
     }
   ],
   "colors": [
     {
       "token": "--color-background",
-      "name": "Paper / Near-black",
-      "role": "The page",
+      "role": "Page background",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-surface",
+      "role": "Cards, fields and dialogs",
       "group": "neutral"
     },
     {
       "token": "--color-muted",
-      "name": "Panel / Graphite",
-      "role": "Quiet surfaces",
+      "role": "Tracks, hover and disabled fills",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-raised",
+      "role": "Selected segment",
       "group": "neutral"
     },
     {
       "token": "--color-border",
-      "name": "Soft edge",
-      "role": "Borders and outlines",
+      "role": "Dividers, outlines and fields",
       "group": "neutral"
     },
     {
       "token": "--color-border-strong",
-      "name": "Defined edge",
-      "role": "Active boundaries",
+      "role": "Link underlines and scroll bars",
       "group": "neutral"
     },
     {
       "token": "--color-muted-foreground",
-      "name": "Quiet text",
       "role": "Captions and metadata",
       "group": "neutral"
     },
     {
       "token": "--color-foreground",
-      "name": "Ink / Frost",
-      "role": "Body and headings",
+      "role": "Body text and headings",
       "group": "neutral"
     },
     {
-      "token": "--color-accent",
-      "name": "Ice blue",
-      "role": "Actions, links and focus",
+      "token": "--color-primary",
+      "role": "Main button, switch when on, current tab",
       "group": "accent"
     },
     {
-      "token": "--color-accent-foreground",
-      "name": "On accent",
-      "role": "Text on accent surfaces",
+      "token": "--color-primary-foreground",
+      "role": "Text on the main button",
+      "group": "accent"
+    },
+    {
+      "token": "--color-accent",
+      "role": "Ice blue, for keyboard focus",
+      "group": "accent"
+    },
+    {
+      "token": "--color-accent-soft",
+      "role": "Selected text, highlighted code",
       "group": "accent"
     },
     {
       "token": "--color-success",
-      "name": "Green",
-      "role": "Positive confirmation",
+      "role": "Done",
       "group": "state"
     },
     {
       "token": "--color-warning",
-      "name": "Ochre",
-      "role": "Something to review",
+      "role": "Needs checking",
       "group": "state"
     },
     {
       "token": "--color-error",
-      "name": "Signal red",
-      "role": "An action needs attention",
+      "role": "Failed, or about to delete",
       "group": "state"
-    },
-    {
-      "token": "--color-secondary",
-      "name": "Gold",
-      "role": "Small accents echoing her gold eye and hair tips",
-      "group": "accent"
-    },
-    {
-      "token": "--color-subtle-accent",
-      "name": "Matcha",
-      "role": "A small everyday preference",
-      "group": "accent"
-    }
-  ],
-  "accent": {
-    "title": "Ice and gold, one working identity.",
-    "subtitle": "The character of the palette",
-    "text": "Near-black for structure, paper white for reading, ice blue for actions and gold for selected details. Matcha stays a small accent rather than tinting the whole neutral scale.",
-    "note": "Both themes share the same semantic roles."
-  },
-  "colorTable": [
-    {
-      "token": "--color-background",
-      "role": "Page surface"
-    },
-    {
-      "token": "--color-muted",
-      "role": "Muted or elevated surface"
-    },
-    {
-      "token": "--color-foreground",
-      "role": "Default text"
-    },
-    {
-      "token": "--color-muted-foreground",
-      "role": "Secondary text"
-    },
-    {
-      "token": "--color-border",
-      "role": "Outline"
-    },
-    {
-      "token": "--color-border-strong",
-      "role": "Active boundary"
-    },
-    {
-      "token": "--color-divider",
-      "role": "Soft separator"
-    },
-    {
-      "token": "--color-accent",
-      "role": "Action, link, focus"
-    },
-    {
-      "token": "--color-accent-foreground",
-      "role": "Text on accent"
-    },
-    {
-      "token": "--color-success",
-      "role": "Positive state"
-    },
-    {
-      "token": "--color-warning",
-      "role": "Caution state"
-    },
-    {
-      "token": "--color-error",
-      "role": "Error state"
-    },
-    {
-      "token": "--color-secondary",
-      "role": "Secondary emphasis"
-    },
-    {
-      "token": "--color-subtle-accent",
-      "role": "Low-emphasis identity accent"
     }
   ],
   "typography": [
@@ -272,57 +192,84 @@
       "token": "--font-sans",
       "name": "Geist",
       "kind": "sans",
-      "role": "Interface & body",
-      "sample": "Only what needs to be said.",
-      "detail": "The leading voice for headings and interface: clean, compact and confident. Regular body text; medium and semibold for hierarchy."
+      "role": "Headings, interface and body text",
+      "sample": "Deployed at 14:32 in 48 seconds",
+      "detail": "Digits that change or line up in columns use tabular figures."
     },
     {
       "token": "--font-serif",
       "name": "Lora",
       "kind": "serif",
-      "role": "Long-form reading & quotes",
-      "sample": "Stay a little. Then follow your curiosity.",
-      "detail": "Reserved for essays, documents and quoted passages, where a slower rhythm helps a longer thought."
+      "role": "Articles and quotations",
+      "sample": "Long lines make the next one hard to find",
+      "detail": "Quotations are italic in English and upright in Chinese, which has no true italic."
     },
     {
       "token": "--font-mono",
       "name": "Geist Mono",
       "kind": "mono",
-      "role": "Code & numerics",
-      "sample": "Aa 0123456789 { }",
-      "detail": "A steady rhythm for values, dates and implementation details."
+      "role": "Code, tokens and values",
+      "sample": "0O 1lI 8B {} => !=",
+      "detail": "Not used for labels or dates."
+    }
+  ],
+  "typeRulesTitle": "Setting text",
+  "typeRules": [
+    {
+      "title": "Line length",
+      "text": "`65ch` for English and `40ic` for Chinese, both in `--measure`. The width follows the type size."
+    },
+    {
+      "title": "Line height and tracking",
+      "text": "Larger type is set tighter: 1.6 for body text, 1.3 and −0.02em for section titles, 1.1 and −0.03em for page titles."
+    },
+    {
+      "title": "Line breaks",
+      "text": "Titles use `text-wrap: balance` and paragraphs use `pretty`. A non-breaking space keeps a number with its unit."
+    },
+    {
+      "title": "Mixed fonts",
+      "text": "Inline code is set at `0.92em` so it looks the same size as the text around it. `text-autospace` adds the gap between Chinese and Latin where no space is typed."
+    },
+    {
+      "title": "Titles",
+      "text": "If a title does not stand out, give it a larger size and more space above. Weight stops at 600 and the color stays."
+    },
+    {
+      "title": "Secondary text",
+      "text": "Use the secondary text color at regular weight. Do not lower the opacity of the block."
     }
   ],
   "weights": [
     {
       "value": 400,
-      "label": "Body"
+      "label": "body"
     },
     {
       "value": 500,
-      "label": "Emphasis"
+      "label": "emphasis"
     },
     {
       "value": 600,
-      "label": "Headings"
+      "label": "headings"
     }
   ],
   "radii": [
     {
       "token": "--radius-xs",
-      "label": "Inline tags"
+      "label": "Swatches"
     },
     {
       "token": "--radius-sm",
-      "label": "Compact controls"
+      "label": "Checkboxes, menu rows"
     },
     {
       "token": "--radius-md",
-      "label": "Buttons & inputs"
+      "label": "Buttons, fields, tooltips"
     },
     {
       "token": "--radius-lg",
-      "label": "Cards & panels"
+      "label": "Cards, menus"
     },
     {
       "token": "--radius-xl",
@@ -330,17 +277,17 @@
     },
     {
       "token": "--radius-full",
-      "label": "Pill badges"
+      "label": "Switches, avatars"
     }
   ],
   "shadows": [
     {
       "token": "--shadow-xs",
-      "label": "Input"
+      "label": "Cards"
     },
     {
       "token": "--shadow-sm",
-      "label": "Card"
+      "label": "Selected segment, hovered card"
     },
     {
       "token": "--shadow-md",
@@ -352,278 +299,215 @@
     }
   ],
   "structure": {
-    "spacingTitle": "Let proximity do the grouping.",
-    "spacingText": "Keep a label near its value, related controls together, and a clear rule between sections. These are layout examples, not an additional spacing-token scale.",
-    "compact": "Within a group",
-    "comfortable": "Between groups",
-    "generous": "Between sections",
-    "radiusTitle": "A tight, consistent edge",
-    "shadowTitle": "Depth, barely there"
+    "spacingTitle": "Spacing",
+    "compact": "8 px inside a group",
+    "comfortable": "24 px between groups",
+    "generous": "48 px or more between sections",
+    "radiusTitle": "Radius",
+    "nested": "10 px outside, 6 px padding, 4 px inside.",
+    "shadowTitle": "Shadow"
   },
   "motion": [
     {
       "token": "--duration-fast",
-      "label": "A small response",
-      "description": "Toggles and micro interactions"
+      "label": "Press and hover"
     },
     {
       "token": "--duration-base",
-      "label": "The everyday transition",
-      "description": "Default interface feedback"
+      "label": "Switches and segments"
     },
     {
       "token": "--duration-slow",
-      "label": "A change of scene",
-      "description": "Reveals and complex transitions"
+      "label": "Opening a dialog"
     }
   ],
-  "motionNote": "Ease out on entrance. Ease in on exit. Avoid linear movement. Theme switches happen without intermediate color transitions.",
-  "components": {
-    "buttons": "Small gestures",
+  "motionNote": "The shared curve is `--ease-out`: a fast start and a slow stop. Switching the theme takes 500 ms, and the new theme spreads out from the pressed icon.",
+  "patterns": {
+    "actions": {
+      "title": "Actions",
+      "text": "One solid button per view, with outlined buttons beside it. A button that is not available yet stays in place.",
+      "avoid": "Do not put two solid buttons side by side."
+    },
+    "fields": {
+      "title": "Fields",
+      "text": "Label above, hint below. When something is wrong, the reason replaces the hint.",
+      "avoid": "Do not only turn the border red."
+    },
+    "settings": {
+      "title": "Settings",
+      "text": "Use a switch when the change applies at once, and a button when it has to be submitted.",
+      "avoid": "Do not add a save button next to a switch."
+    },
+    "status": {
+      "title": "Status",
+      "text": "Color the icon only. The words say what happened and, after a failure, why.",
+      "avoid": "Do not rely on color alone."
+    },
+    "loading": {
+      "title": "Loading and empty",
+      "text": "Loading, empty and failed each get one sentence. A failure offers a retry.",
+      "avoid": "Do not show a lone spinner or a blank area."
+    },
+    "dialogs": {
+      "title": "Dialogs",
+      "text": "Ask before deleting. The title says what goes away, and the buttons say Delete and Keep.",
+      "avoid": "Do not ask “Are you sure?” with OK and Cancel."
+    }
+  },
+  "examples": {
     "save": "Save note",
-    "saved": "Saved",
     "reset": "Reset",
-    "disabled": "Unavailable",
-    "savedMessage": "Note saved for this preview.",
-    "idleMessage": "Hover or focus an icon to see its action. Save a note to try the selected state.",
-    "fields": "A considered input",
+    "disabled": "Locked",
+    "savedMessage": "Saved.",
+    "idleMessage": "Not saved yet.",
     "inputLabel": "Collection name",
-    "placeholder": "e.g. Small observations",
-    "hint": "A short name makes a collection easier to find.",
-    "submit": "Create collection",
-    "empty": "Enter a collection name to continue.",
-    "created": "Collection created for this preview:",
-    "states": "Status, in words",
-    "success": "Saved successfully",
-    "warning": "Review before publishing",
-    "error": "A required field is missing",
-    "preferences": "A simple preference",
-    "switchLabel": "Reading mode",
-    "switchHint": "Give the sample below a little more breathing room.",
-    "readingSample": "A small observation can be enough. Write it down, give it space, and return when there is more to say."
+    "placeholder": "Typography",
+    "hint": "Shown in the sidebar. You can change it later.",
+    "submit": "Create",
+    "empty": "Enter a name first.",
+    "created": "Created:",
+    "success": "Changes saved",
+    "warning": "2 links need checking before publishing",
+    "error": "Upload failed, the file is over 10 MB",
+    "switchLabel": "Looser lines",
+    "readingSample": "Line height sets how far the eye travels between lines. Short interface text works at 1.5; a long passage needs more."
   },
   "samples": [
     {
       "id": "note",
       "kind": "note",
-      "title": "A passing thought",
-      "subtitle": "Memo / a moment worth keeping",
-      "kicker": "OFF THE RECORD / 014",
-      "heading": "An unscheduled afternoon.",
+      "title": "Note",
+      "heading": "After upgrading pnpm",
       "paragraphs": [
-        "A cup of matcha, a controller resting nearby, and an afternoon with nowhere in particular to go.",
-        "Something interesting will turn up. It usually does."
+        "Change the version in packageManager and the README together, then regenerate the lockfile.",
+        "The CI actions have major releases too. Read the release notes before moving them."
       ],
-      "meta": "September 12 · 2 min",
-      "tags": ["Field notes", "Unplanned"]
+      "items": [],
+      "meta": "September 12"
     },
     {
       "id": "essay",
       "kind": "essay",
-      "title": "Room for a longer read",
-      "subtitle": "Essay / a slower rhythm",
-      "kicker": "SIDE B / READING",
-      "heading": "A rhythm of your own.",
+      "title": "Article",
+      "heading": "How long should a line be?",
       "paragraphs": [
-        "Some days begin with a plan. Others begin with a sound from the next room, or a turn down a street you have never taken.",
-        "A useful system makes space for both. It gives the familiar things a place, then leaves enough room for an unexpected one.",
-        "The point is not to remove every irregularity. It is to decide which ones make the work feel like yours."
+        "English body text usually runs 45 to 75 characters a line. Chinese characters are wider, so 35 to 40 is enough.",
+        "The longer the line, the harder it is to find the start of the next one, so the line height has to grow with it.",
+        "On a phone the screen sets the width. Adjust the size and line height there and stop counting characters."
       ],
-      "meta": "Reading notes · 4 min",
-      "tags": ["Process", "Attention"]
+      "items": [],
+      "meta": "Typography, 4 min"
     },
     {
       "id": "collection",
       "kind": "collection",
-      "title": "Things to return to",
-      "subtitle": "Collection / familiar order",
-      "kicker": "PERSONAL LIBRARY",
-      "heading": "Small observations",
-      "paragraphs": ["A few fragments from the everyday."],
-      "meta": "3 notes · Recently updated",
-      "tags": ["A sound from the next room", "A phrase between two chords", "The long way home"]
+      "title": "Collection",
+      "heading": "Typography references",
+      "paragraphs": ["W3C documents worth keeping open while setting text."],
+      "items": [
+        "Requirements for Chinese Text Layout",
+        "CSS Text Module Level 4",
+        "Web Content Accessibility Guidelines 2.2"
+      ],
+      "meta": "3 links"
     }
   ],
   "usage": {
-    "title": "Start with the shared styles",
+    "title": "Import",
     "importCode": "@import \"./styles/tokens.css\";",
-    "exampleTitle": "A surface that follows the theme",
-    "exampleCode": ".card {\n  background: var(--color-muted);\n  color: var(--color-foreground);\n  border: 1px solid var(--color-border);\n  border-radius: var(--radius-lg);\n  box-shadow: var(--shadow-sm);\n  font-family: var(--font-sans);\n}\n\n.card:focus-visible {\n  outline: 2px solid var(--color-accent);\n  outline-offset: 2px;\n}",
-    "themeTitle": "Switch the whole system",
-    "themeText": "The dark class on the root element selects the dark palette. Read the saved preference before first paint, fall back to the system preference, and suppress transitions while changing modes.",
-    "boundaries": "Application components use semantic tokens. Standalone images, canvas documents and official brand artwork may define explicit colors within their own rendering boundary.",
-    "filename": "card.css",
-    "language": "CSS",
-    "highlightLines": [2, 3, 4]
+    "exampleTitle": "A card",
+    "exampleCode": ".card {\n  background: var(--color-surface);\n  color: var(--color-foreground);\n  border: 1px solid var(--color-border);\n  border-radius: var(--radius-lg);\n  padding: 24px;\n}\n\n.card:focus-visible {\n  outline: 2px solid var(--color-accent);\n  outline-offset: 2px;\n}",
+    "highlightLines": [2, 3, 4],
+    "notes": [
+      "The light theme is the default and does not follow the system. Add the dark class to the root element to switch. Printing always uses the light theme.",
+      "Standalone images, canvas documents and brand artwork may set their own colors. Everything else uses tokens.",
+      "To add a color, put it in `palette.css` and map its role in `tokens.css`."
+    ]
   },
-  "decisions": [
-    {
-      "task": "A secondary caption",
-      "use": "Muted foreground, regular weight",
-      "avoid": "Lowering the opacity of an entire content block"
-    },
-    {
-      "task": "An important action",
-      "use": "Accent with accent foreground",
-      "avoid": "Giving primary and secondary actions equal emphasis"
-    },
-    {
-      "task": "A new panel",
-      "use": "Muted surface, a fine border, a small radius",
-      "avoid": "Heavy shadows or oversized rounded corners"
-    },
-    {
-      "task": "An error",
-      "use": "Error color and a clear text explanation",
-      "avoid": "Color as the only indication of state"
-    },
-    {
-      "task": "A stronger heading",
-      "use": "Size, spacing and a maximum weight of 600",
-      "avoid": "Heavy or synthetic bold"
-    },
-    {
-      "task": "An avatar without an image",
-      "use": "A meaningful name or role as its fallback",
-      "avoid": "A question mark with no identity context"
-    },
-    {
-      "task": "A new color",
-      "use": "A named palette value mapped to a semantic role",
-      "avoid": "A one-off hex value inside a component"
-    },
-    {
-      "task": "A familiar action",
-      "use": "A recognizable icon, an accessible name and a focus hint",
-      "avoid": "An unexplained symbol or a missing action label"
-    }
-  ],
-  "themeOverview": [
-    {
-      "label": "Primary",
-      "kind": "color",
-      "token": "--color-accent",
-      "detail": "Ice blue",
-      "tokens": []
-    },
-    {
-      "label": "Neutrals",
-      "kind": "neutral",
-      "token": "",
-      "detail": "Paper white to near-black · neutral greys",
-      "tokens": [
-        "--color-background",
-        "--color-muted",
-        "--color-border",
-        "--color-border-strong",
-        "--color-muted-foreground",
-        "--color-foreground"
-      ]
-    },
-    {
-      "label": "Sans",
-      "kind": "font",
-      "token": "--font-sans",
-      "detail": "Interface & everyday text",
-      "tokens": []
-    },
-    {
-      "label": "Serif",
-      "kind": "font",
-      "token": "--font-serif",
-      "detail": "CJK fallback: Songti SC / Noto Serif SC",
-      "tokens": []
-    },
-    {
-      "label": "Mono",
-      "kind": "font",
-      "token": "--font-mono",
-      "detail": "Fallback: JetBrains Mono",
-      "tokens": []
-    }
-  ],
   "typeScale": {
-    "title": "A scale for everyday use",
-    "columns": ["Role", "Current size", "Line height"],
+    "title": "Sizes",
+    "columns": ["Used for", "Size", "Line height"],
     "rows": [
       {
-        "label": "Display",
+        "label": "Page title",
         "size": "--text-display",
-        "line": "--leading-display"
+        "line": "--leading-display",
+        "weight": "--weight-strong"
       },
       {
-        "label": "Section heading",
+        "label": "Section title",
         "size": "--text-section",
-        "line": "--leading-heading"
+        "line": "--leading-heading",
+        "weight": "--weight-strong"
       },
       {
-        "label": "Card heading",
+        "label": "Card title",
         "size": "--text-heading",
-        "line": "--leading-heading"
+        "line": "--leading-heading",
+        "weight": "--weight-medium"
+      },
+      {
+        "label": "Article text",
+        "size": "--text-reading",
+        "line": "--leading-reading",
+        "weight": "--weight-regular"
       },
       {
         "label": "Interface text",
         "size": "--text-body",
-        "line": "--leading-body"
+        "line": "--leading-body",
+        "weight": "--weight-regular"
       },
       {
-        "label": "Long-form reading",
-        "size": "--text-reading",
-        "line": "--leading-reading"
-      },
-      {
-        "label": "Supporting text",
+        "label": "Buttons and descriptions",
         "size": "--text-small",
-        "line": "--leading-small"
+        "line": "--leading-small",
+        "weight": "--weight-regular"
       },
       {
         "label": "Code",
         "size": "--text-code",
-        "line": "--leading-body"
+        "line": "--leading-body",
+        "weight": "--weight-regular"
       },
       {
-        "label": "Caption",
+        "label": "Metadata",
         "size": "--text-caption",
-        "line": "--leading-small"
+        "line": "--leading-small",
+        "weight": "--weight-regular"
       }
     ]
   },
   "comparison": {
-    "title": "One thought, two rhythms",
-    "description": "The same content in two settings. A leaves room for reading; B brings related details closer together. Both share the same theme.",
-    "both": "Compare both layouts",
-    "reading": "Show reading layout",
-    "everyday": "Show everyday layout",
+    "title": "Article and interface settings",
+    "description": "The same text in both.",
+    "both": "Both",
+    "reading": "Article",
+    "everyday": "Interface",
     "variants": [
       {
         "id": "reading",
-        "label": "A / Reading",
-        "description": "Serif prose · generous spacing"
+        "description": "Lora, 16 px, line height 1.75"
       },
       {
         "id": "everyday",
-        "label": "B / Everyday",
-        "description": "Sans prose · compact spacing"
+        "description": "Geist, 14 px, line height 1.6"
       }
     ],
-    "kicker": "FIELD NOTES / 014",
-    "heading": "A quiet corner, a wandering thought.",
+    "heading": "Set the line height last",
     "paragraphs": [
-      "An open window, a guitar within reach, and a thought that has not quite found its words. Some afternoons are better left unplanned.",
-      "Give the idea a place to rest. Return when there is something more to say."
+      "Pick the typeface and size first, then the line length. Line height depends on all three, so changing any of them means checking it again.",
+      "Test with a real paragraph. A single line of sample text shows the letterforms but not the spacing."
     ],
-    "quote": "Leave a little space for the unexpected.",
-    "meta": "September 12 · 2 min read"
+    "quote": "The longer the line, the more line height it needs.",
+    "meta": "September 12, 2 min"
   },
   "interactions": {
-    "summary": "Forms, replies and overlays",
-    "intro": "Local examples. Nothing is sent or stored outside this page.",
-    "formTitle": "Leave a thought",
     "fields": [
       {
         "id": "name",
         "label": "Name",
-        "placeholder": "Your name"
+        "placeholder": ""
       },
       {
         "id": "email",
@@ -633,15 +517,15 @@
       {
         "id": "message",
         "label": "Message",
-        "placeholder": "What caught your attention?"
+        "placeholder": ""
       }
     ],
-    "required": "Please complete this field.",
-    "invalidEmail": "Enter a valid email address.",
+    "required": "This field is required.",
+    "invalidEmail": "Enter an address like you@example.com.",
     "submit": "Post comment",
-    "pending": "Posting your thought…",
-    "success": "Your thought was added to this local thread.",
-    "threadTitle": "A small conversation",
+    "pending": "Posting…",
+    "success": "Comment posted.",
+    "threadTitle": "Comments",
     "reply": "Reply",
     "replying": "Replying to",
     "cancelReply": "Cancel reply",
@@ -651,7 +535,7 @@
       {
         "id": "first",
         "name": "Mira",
-        "body": "The space between the lines makes this feel like a place to stay.",
+        "body": "Does the color table scroll sideways on a phone?",
         "meta": "2 hours ago",
         "replyTo": "",
         "author": false
@@ -659,74 +543,79 @@
       {
         "id": "second",
         "name": "Ren",
-        "body": "That was the idea. Leave enough room for the next thought.",
+        "body": "Yes. Only the table scrolls, the page stays put.",
         "meta": "1 hour ago",
         "replyTo": "Mira",
         "author": true
       }
     ],
+    "noComments": "No comments yet.",
     "delete": "Delete the latest comment",
-    "deleteTitle": "Remove this comment?",
-    "deleteDescription": "This only removes the latest comment from the local example.",
-    "cancel": "Keep comment",
-    "confirm": "Remove comment",
-    "removed": "The comment was removed from this example.",
-    "share": "Open share sheet",
-    "shareTitle": "Keep this thought",
-    "shareDescription": "Copy a link to the guide or save this conversation as Markdown.",
-    "copyLink": "Copy guide link",
-    "download": "Download Markdown",
-    "copied": "Guide link copied.",
-    "copyError": "Could not copy. Use the address shown below.",
-    "close": "Close panel"
+    "deleteTitle": "Delete the latest comment?",
+    "deleteDescription": "It is removed from this example until you reload the page.",
+    "cancel": "Keep",
+    "confirm": "Delete",
+    "removed": "Comment deleted.",
+    "share": "Share comments",
+    "shareTitle": "Share comments",
+    "shareDescription": "Copy a link to this section, or save the comments as a Markdown file.",
+    "copyLink": "Copy link",
+    "download": "Save Markdown",
+    "copied": "Link copied.",
+    "copyError": "Could not copy. Copy the address below by hand."
   },
   "stateDemo": {
-    "title": "Content at the edges",
-    "description": "Inspect the same small surface in each state.",
+    "title": "Content states",
     "states": [
       {
         "id": "ready",
-        "label": "Show content"
+        "label": "Ready"
       },
       {
         "id": "loading",
-        "label": "Show loading state"
+        "label": "Loading"
       },
       {
         "id": "empty",
-        "label": "Show empty state"
+        "label": "Empty"
       },
       {
         "id": "error",
-        "label": "Show error state"
+        "label": "Error"
       },
       {
         "id": "long",
-        "label": "Show long title"
+        "label": "Long title"
       }
     ],
-    "ready": "A place for small observations.",
-    "loading": "Loading observations…",
-    "empty": "No observations yet. A first thought is enough.",
-    "error": "The observations could not be loaded.",
-    "long": "A small observation about taking the long way home and finding something unexpectedly familiar in a place you have never visited before",
-    "retry": "Retry loading",
-    "recovered": "Observations loaded.",
-    "meta": "FIELD NOTE / 014"
+    "ready": "3 notes, last edited on September 12.",
+    "loading": "Loading notes…",
+    "empty": "No notes yet. New ones appear here.",
+    "error": "Could not load the notes. Check your connection and try again.",
+    "long": "Notes on moving a documentation site from one framework to another without breaking any of the links people had already saved",
+    "retry": "Try again"
   },
   "toolbar": {
-    "label": "Showcase controls",
-    "locale": "EN",
-    "switchLanguage": "Switch to Chinese"
-  },
-  "themeDefinition": {
-    "neutralScale": "roles · surface / edge / text",
-    "supporting": "Ice blue guides actions, gold echoes her right eye and hair tips, and matcha stays occasional. Values follow the active theme."
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "switchLanguage": "切换到中文"
   },
   "navigation": {
-    "label": "Main navigation",
-    "design": "Design system",
-    "chapters": "Chapters",
-    "studio": "A personal creative space"
+    "areas": {
+      "label": "Guide and library",
+      "design": "Design",
+      "components": "Components"
+    },
+    "groups": [
+      {
+        "id": "foundations",
+        "label": "Foundations"
+      },
+      {
+        "id": "practice",
+        "label": "In use"
+      }
+    ]
   }
 }

@@ -1,0 +1,583 @@
+{
+  "labels": {
+    "title": "组件",
+    "description": "行为来自 UI SDK，命名照 shadcn/ui，外观用这套设计系统的 token。用的时候复制组件文件、global.css 和 components.css，连同它们引入的文件。",
+    "imageAlt": "My Design 分享卡，印有作者头像和标题：",
+    "usage": "用法",
+    "props": "属性",
+    "noProps": "没有自己的属性，可以传所渲染元素的原生属性。",
+    "prop": "属性",
+    "type": "类型",
+    "default": "默认值",
+    "about": "说明",
+    "source": "源码",
+    "docs": "UI SDK 文档",
+    "more": "其他组件"
+  },
+  "groups": {
+    "actions": "操作",
+    "forms": "表单",
+    "feedback": "反馈",
+    "display": "内容",
+    "navigation": "导航"
+  },
+  "components": {
+    "button": {
+      "description": "执行一个操作。一屏只放一个实心按钮，旁边的用描边。",
+      "examples": ["变体", "尺寸", "带图标", "禁用与等待"],
+      "props": [
+        "按钮的突出程度。",
+        "高度和内边距，icon 两档是正方形。",
+        "按下时执行。返回 Promise 时，完成之前不再响应。",
+        "换成别的元素渲染，比如链接，外观不变。"
+      ],
+      "demo": {
+        "save": "保存",
+        "preview": "预览",
+        "cancel": "取消",
+        "skip": "跳过",
+        "delete": "删除",
+        "more": "了解更多",
+        "download": "下载",
+        "next": "下一步",
+        "locked": "已锁定",
+        "publish": "发布",
+        "publishing": "正在发布"
+      }
+    },
+    "icon-button": {
+      "description": "只有图标的按钮。名称显示在提示里，读屏软件也会读出来。",
+      "examples": ["变体", "小号与禁用"],
+      "props": ["要画的图标。", "操作的名称。", "和 Button 的变体相同。", "边长 36 或 30 px。"],
+      "demo": {
+        "share": "分享",
+        "copy": "复制",
+        "add": "新建笔记",
+        "close": "关闭",
+        "undo": "撤销"
+      }
+    },
+    "dropdown-menu": {
+      "description": "从按钮打开的操作或设置列表。",
+      "examples": ["操作", "勾选与单选"],
+      "props": [
+        "选中一项后执行，参数是那一项的 value。",
+        "打开的方向，放不下时会翻到另一侧。",
+        "标记会删除内容的操作。",
+        "对应的快捷键，写法如 mod+d。"
+      ],
+      "demo": {
+        "trigger": "操作",
+        "rename": "重命名",
+        "duplicate": "创建副本",
+        "move": "移动到",
+        "archive": "归档",
+        "drafts": "草稿",
+        "delete": "删除",
+        "view": "显示",
+        "hidden": "隐藏文件",
+        "extensions": "文件扩展名",
+        "sort": "排序",
+        "name": "名称",
+        "date": "修改日期"
+      }
+    },
+    "context-menu": {
+      "description": "针对所点内容的右键菜单。里面的每个操作，界面上也要有看得见的入口。",
+      "examples": ["文件上的菜单"],
+      "props": [
+        "选中一项后执行，参数是那一项的 value。",
+        "设为 0，键盘按 Shift+F10 也能打开。",
+        "改用浏览器自带的菜单。"
+      ],
+      "demo": {
+        "hint": "右键或长按",
+        "open": "打开",
+        "copy": "复制链接",
+        "delete": "删除"
+      }
+    },
+    "command": {
+      "description": "输入文字找到页面或操作，按回车执行。",
+      "examples": ["直接显示", "放在弹窗里"],
+      "props": [
+        "选中一项后执行，参数是那一项的 value。",
+        "输入时怎样筛选。",
+        "分组名称。",
+        "也能搜到这一项的其他词。"
+      ],
+      "demo": {
+        "placeholder": "搜索页面和操作",
+        "empty": "没有找到。",
+        "pages": "页面",
+        "color": "颜色",
+        "typography": "字体",
+        "motion": "动效",
+        "actions": "操作",
+        "create": "新建笔记",
+        "export": "导出为 Markdown",
+        "open": "打开搜索",
+        "title": "搜索",
+        "close": "关闭"
+      }
+    },
+    "field": {
+      "description": "把标签、控件、说明和错误放在一起，并为读屏软件关联好。",
+      "examples": ["说明与错误", "和复选框同行", "一组字段"],
+      "props": [
+        "标签在控件上方，或在同一行。",
+        "显示由自己的代码判断出的错误。",
+        "控件在表单里的名字。",
+        "哪种校验失败时显示这句话，true 表示跟随 invalid。"
+      ],
+      "demo": {
+        "collection": "收藏夹名称",
+        "hint": "显示在侧栏。",
+        "email": "邮箱",
+        "invalid": "请按 you@example.com 的格式填写。",
+        "notify": "有回复时发邮件",
+        "notifyHint": "每天最多一封。",
+        "address": "站点",
+        "name": "名称",
+        "url": "网址"
+      }
+    },
+    "input": {
+      "description": "填写一行文字。放在 Field 里，标签才会对应。",
+      "examples": ["状态", "搜索"],
+      "props": ["每次修改后执行，参数是当前文字。", "清空按钮的名称，有内容时才出现。"],
+      "demo": {
+        "label": "笔记标题",
+        "placeholder": "未命名",
+        "disabled": "作者已锁定",
+        "search": "搜索笔记",
+        "query": "行高",
+        "clear": "清空"
+      }
+    },
+    "textarea": {
+      "description": "填写多行文字。",
+      "examples": ["固定高度", "随内容变高"],
+      "props": ["高度随内容变化，最高到 max-height。", "每次修改后执行，参数是当前文字。"],
+      "demo": {
+        "label": "笔记",
+        "placeholder": "写点什么",
+        "text": "先看发布说明，\n再更新锁文件。"
+      }
+    },
+    "select": {
+      "description": "从列表里选一项。只有两到四个短选项时用 Segmented Control。",
+      "examples": ["基本", "分组", "禁用"],
+      "props": [
+        "当前选中的值。",
+        "换选其他项时执行。",
+        "没有选中时显示的文字。",
+        "选项仍然显示，但不能选。"
+      ],
+      "demo": {
+        "period": "时间范围",
+        "week": "本周",
+        "month": "本月",
+        "year": "今年",
+        "font": "字体",
+        "choose": "选择字体",
+        "sans": "无衬线",
+        "serif": "衬线"
+      }
+    },
+    "checkbox": {
+      "description": "逐项或全部勾选，提交后生效。",
+      "examples": ["基本", "全选"],
+      "props": ["是否勾选。只选了一部分时传 indeterminate。", "勾选或取消时执行。"],
+      "demo": {
+        "drafts": "包含草稿",
+        "locked": "包含已锁定的笔记",
+        "all": "全部文件夹",
+        "folders": ["收件箱", "归档", "稍后阅读"]
+      }
+    },
+    "switch": {
+      "description": "点了就生效的设置，不需要保存按钮。",
+      "examples": ["设置行", "禁用"],
+      "props": ["是否打开。", "打开或关闭时执行。"],
+      "demo": {
+        "reading": "阅读模式",
+        "readingHint": "字更大，行距更宽。",
+        "sync": "同步",
+        "syncHint": "登录后才能打开。"
+      }
+    },
+    "segmented-control": {
+      "description": "在两到四个视图或取值间切换，滑块会移到选中的一项。",
+      "examples": ["文字", "图标"],
+      "props": ["这组选项的名称。", "当前选中的值。", "换选其他项时执行。"],
+      "demo": {
+        "range": "范围",
+        "day": "日",
+        "week": "周",
+        "month": "月",
+        "view": "视图",
+        "list": "列表",
+        "grid": "网格"
+      }
+    },
+    "calendar": {
+      "description": "选择一天或一段日期。每周从周一开始，方向键可以移动。",
+      "examples": ["单日", "一段日期"],
+      "props": [
+        "能选几天。",
+        "ISO 日期，如 2026-09-12。选一段时传起止两天。",
+        "选择变化时执行。",
+        "不能选的日期。",
+        "翻月按钮的名称。"
+      ],
+      "demo": {
+        "previous": "上个月",
+        "next": "下个月"
+      }
+    },
+    "date-picker": {
+      "description": "可以直接输入日期，也可以从日历里选。",
+      "examples": ["基本", "限定范围"],
+      "props": [
+        "输入框的名称。",
+        "打开日历的按钮名称。",
+        "ISO 日期，如 2026-09-12。",
+        "能选的第一天和最后一天。"
+      ],
+      "demo": {
+        "label": "截止日期",
+        "open": "打开日历",
+        "previous": "上个月",
+        "next": "下个月"
+      }
+    },
+    "status": {
+      "description": "用一行文字说明结果，只有图标带颜色。",
+      "examples": ["四种状态"],
+      "props": ["决定图标和颜色。"],
+      "demo": {
+        "info": "正在离线编辑",
+        "success": "改动已保存",
+        "warning": "还有 2 个链接要检查",
+        "error": "上传失败，文件超过 10 MB"
+      }
+    },
+    "alert": {
+      "description": "留在页面上的提示，问题解决后才消失。",
+      "examples": ["四种状态"],
+      "props": ["决定图标和颜色，出错时会立即播报。"],
+      "demo": {
+        "info": "正在查看第 3 版",
+        "infoText": "之后的修改不会显示在这里。",
+        "success": "备份完成",
+        "successText": "已保存 128 个文件。",
+        "warning": "存储空间快满了",
+        "warningText": "10 GB 已用 9.4 GB。",
+        "error": "同步失败",
+        "errorText": "服务器没有响应，改动保留在本机。"
+      }
+    },
+    "toast": {
+      "description": "告诉用户操作的结果，稍后自动消失。指向叠起的通知可以展开。",
+      "examples": ["类型", "可以撤销"],
+      "props": [
+        "显示一条通知。toast.success、.warning、.error 和 .loading 会带图标。",
+        "第二行文字。",
+        "一个按钮，比如撤销。",
+        "通知区域和关闭按钮的名称。"
+      ],
+      "demo": {
+        "plain": "普通",
+        "plainText": "链接已复制",
+        "success": "成功",
+        "successText": "笔记已发布",
+        "error": "出错",
+        "errorText": "发布失败",
+        "errorDetail": "请检查网络后重试。",
+        "archive": "归档笔记",
+        "archived": "笔记已归档",
+        "undo": "撤销",
+        "restored": "笔记已恢复"
+      }
+    },
+    "dialog": {
+      "description": "需要先处理完才能继续的内容。按 Esc 或点外面可以关闭。",
+      "examples": ["简短表单", "阅读", "底部面板"],
+      "props": [
+        "是否打开。",
+        "打开或关闭时执行。",
+        "sheet 从底部滑出，可以拖走。auto 只在手机上这样显示。",
+        "reading 使用长文的宽度和字号。",
+        "关闭按钮的名称。"
+      ],
+      "demo": {
+        "rename": "重命名",
+        "renameTitle": "重命名笔记",
+        "renameHint": "指向它的链接仍然有效。",
+        "name": "名称",
+        "value": "行高",
+        "save": "保存",
+        "cancel": "取消",
+        "close": "关闭",
+        "read": "阅读笔记",
+        "readTitle": "行高最后再定",
+        "readText": [
+          "先选字体和字号，再定行宽。行高受这三项影响。",
+          "用真实段落来试。只放一行，看得出字形，看不出行距。"
+        ],
+        "sheet": "打开底部面板",
+        "sheetTitle": "导出笔记",
+        "sheetText": "文件会存到下载文件夹。",
+        "export": "导出"
+      }
+    },
+    "alert-dialog": {
+      "description": "删除之前先问一次，只能用按钮关闭。",
+      "examples": ["删除前确认"],
+      "props": ["是否打开。", "打开或关闭时执行。", "执行操作，然后关闭。"],
+      "demo": {
+        "trigger": "删除笔记",
+        "title": "删除“行高”？",
+        "text": "笔记和其中 2 张图片会从所有设备上移除。",
+        "keep": "保留",
+        "delete": "删除",
+        "deleted": "笔记已删除"
+      }
+    },
+    "popover": {
+      "description": "在按钮旁边打开的小面板。",
+      "examples": ["基本"],
+      "props": ["打开的方向，放不下时会翻到另一侧。", "和按钮怎样对齐。", "打开或关闭时执行。"],
+      "demo": {
+        "trigger": "分享",
+        "title": "分享这篇笔记",
+        "text": "拿到链接的人都能看。",
+        "copy": "复制链接"
+      }
+    },
+    "tooltip": {
+      "description": "给图标命名，或补一句说明。触屏没有悬停，重要内容不要放在这里。",
+      "examples": ["说明与快捷键", "方向"],
+      "props": [
+        "指针停留多久后出现，单位毫秒。",
+        "点按也能打开，用于说明按钮。",
+        "打开的方向，放不下时会翻到另一侧。"
+      ],
+      "demo": {
+        "publish": "发布",
+        "publishHint": "拿到链接的人都能看",
+        "search": "搜索",
+        "top": "上",
+        "right": "右",
+        "bottom": "下",
+        "left": "左"
+      }
+    },
+    "progress": {
+      "description": "任务完成了多少。不传数值时只表示正在进行。",
+      "examples": ["有进度", "时长未知"],
+      "props": ["正在做什么。", "0 到 100，未知时传 null。"],
+      "demo": {
+        "upload": "正在上传照片",
+        "add": "增加 20%",
+        "index": "正在建立搜索索引"
+      }
+    },
+    "spinner": {
+      "description": "表示正在等待，旁边一定要写在等什么。",
+      "examples": ["文字旁", "按钮里"],
+      "props": [],
+      "demo": {
+        "loading": "正在加载笔记",
+        "saving": "正在保存"
+      }
+    },
+    "skeleton": {
+      "description": "内容形状已知时，先占住位置。",
+      "examples": ["列表项"],
+      "props": ["色块的宽高。"],
+      "demo": {
+        "loading": "正在加载笔记"
+      }
+    },
+    "avatar": {
+      "description": "人物头像，图片加载出来之前显示名字的第一个字。",
+      "examples": ["图片与文字", "尺寸"],
+      "props": ["28、36 或 48 px。"],
+      "demo": {
+        "name": "Mira"
+      }
+    },
+    "badge": {
+      "description": "标明类别或状态的短标签，不能点击。",
+      "examples": ["变体", "带图标"],
+      "props": ["标签的突出程度，或者它表示的状态。"],
+      "demo": {
+        "new": "新",
+        "draft": "草稿",
+        "archived": "已归档",
+        "published": "已发布",
+        "pending": "待检查",
+        "failed": "失败",
+        "locked": "已锁定"
+      }
+    },
+    "card": {
+      "description": "把同一件事的标题、内容和操作放在一起。",
+      "examples": ["带操作和底栏", "只有标题和文字"],
+      "props": [],
+      "demo": {
+        "title": "每周备份",
+        "description": "上次运行：周日 03:00",
+        "more": "更多",
+        "content": "128 个文件，共 2.4 GB，保留最近三份。",
+        "run": "立即运行",
+        "history": "历史记录",
+        "plainTitle": "稍后阅读",
+        "plain": "12 篇文章，最早的是 6 月存的。"
+      }
+    },
+    "code-block": {
+      "description": "带标题和复制按钮的代码，可以高亮几行。",
+      "examples": ["基本", "高亮行"],
+      "props": [
+        "文件名或简短说明。",
+        "要显示和复制的代码。",
+        "要高亮的行号，从 1 开始。",
+        "复制按钮的名称和提示。"
+      ],
+      "demo": {
+        "terminal": "终端"
+      }
+    },
+    "collapsible": {
+      "description": "收起多数人用不到的细节。",
+      "examples": ["基本"],
+      "props": ["一开始是否展开。", "展开或收起时执行。"],
+      "demo": {
+        "trigger": "3 个改动的文件"
+      }
+    },
+    "kbd": {
+      "description": "键盘上的一个键。",
+      "examples": ["快捷键"],
+      "props": [],
+      "demo": {
+        "search": "搜索",
+        "save": "保存",
+        "close": "关闭"
+      }
+    },
+    "separator": {
+      "description": "两组内容之间的线，先试试只用间距。",
+      "examples": ["水平", "垂直"],
+      "props": ["线的方向。"],
+      "demo": {
+        "first": "今天修改",
+        "second": "6 月创建",
+        "words": "1204 字",
+        "minutes": "4 分钟"
+      }
+    },
+    "table": {
+      "description": "列相同的多行数据。太宽时只在表格内部滚动。",
+      "examples": ["部署记录"],
+      "props": [],
+      "demo": {
+        "columns": ["提交", "结果", "用时"],
+        "rows": [
+          ["更新图标", "已部署", "48 秒"],
+          ["修正表格宽度", "已部署", "51 秒"],
+          ["加入日历", "失败", "12 秒"]
+        ]
+      }
+    },
+    "timeline": {
+      "description": "按时间排列的事件。",
+      "examples": ["流程", "不带状态"],
+      "props": ["事件在流程里的位置。", "机器能读的时间。"],
+      "demo": {
+        "process": "部署",
+        "steps": [
+          ["检查通过", "14:30", "41 项测试，用时 6 秒。"],
+          ["正在构建", "14:31", "编译 34 个文件。"],
+          ["部署", "", "构建完成后开始。"]
+        ],
+        "history": "历史记录",
+        "events": [
+          ["发布", "9 月 12 日"],
+          ["第二稿", "9 月 10 日"],
+          ["创建", "9 月 8 日"]
+        ]
+      }
+    },
+    "file-tree": {
+      "description": "由一组路径生成的文件树，方向键可以展开和收起。",
+      "examples": ["基本"],
+      "props": [
+        "文件路径，以斜杠结尾的是空文件夹。",
+        "一开始选中的文件。",
+        "一开始展开的文件夹。",
+        "打开文件时执行。"
+      ],
+      "demo": {
+        "label": "项目文件"
+      }
+    },
+    "heatmap": {
+      "description": "一天一格，颜色越深，当天越多。",
+      "examples": ["半年"],
+      "props": [
+        "统计的是什么，供读屏软件使用。",
+        "按顺序排列的 ISO 日期和数量。",
+        "日期使用的语言。"
+      ],
+      "demo": {
+        "label": "半年里写的笔记"
+      }
+    },
+    "message": {
+      "description": "对话内容。列表会跟着新消息滚动，往上翻就停住。",
+      "examples": ["对话"],
+      "props": [
+        "消息在哪一侧。",
+        "按回车或发送按钮时执行，Shift+回车换行。",
+        "等待回复时不能发送。"
+      ],
+      "demo": {
+        "label": "对话",
+        "question": "中文正文一行放多少个字？",
+        "answer": "35 到 40 个字。把 max-width 设成 40ic，会跟着字号变。",
+        "reply": "这里是示例，没有人在回复。",
+        "thinking": "正在回复",
+        "placeholder": "写一条消息",
+        "send": "发送"
+      }
+    },
+    "breadcrumb": {
+      "description": "当前页所在的位置，可以回到上面几级。",
+      "examples": ["基本"],
+      "props": ["这组导航的名称。"],
+      "demo": {
+        "label": "路径",
+        "home": "笔记",
+        "folder": "排版",
+        "page": "行高"
+      }
+    },
+    "tabs": {
+      "description": "在同一页的几个部分之间切换。",
+      "examples": ["基本"],
+      "props": ["当前打开的标签。", "换到其他标签时执行。", "标签仍然显示，但不能打开。"],
+      "demo": {
+        "label": "笔记",
+        "preview": "预览",
+        "previewText": "行高由字体、字号和行宽决定。",
+        "history": "历史",
+        "historyText": "改过 3 次，最近一次是 9 月 12 日。",
+        "comments": "评论"
+      }
+    }
+  }
+}

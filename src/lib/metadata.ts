@@ -2,54 +2,91 @@ import english from "../content/showcase.json" with { type: "json" };
 import chinese from "../content/showcase.zh.json" with { type: "json" };
 import englishDocuments from "../content/documents.json" with { type: "json" };
 import chineseDocuments from "../content/documents.zh.json" with { type: "json" };
+import englishComponents from "../content/components.json" with { type: "json" };
+import chineseComponents from "../content/components.zh.json" with { type: "json" };
+import { library } from "../content/library.ts";
 
 import type { Locale } from "./locale";
 export type { Locale } from "./locale";
 
-export function pagePath(locale: Locale, documentId?: string) {
-  return `${locale === "zh" ? "/zh/" : "/"}${documentId ? `documents/${documentId}/` : ""}`;
+const routes = [
+  "",
+  "components",
+  ...library.map(({ id }) => `components/${id}`),
+  ...englishDocuments.documents.map(({ id }) => `documents/${id}`),
+];
+
+export function pagePath(locale: Locale, route = "") {
+  return `${locale === "zh" ? "/zh/" : "/"}${route && `${route}/`}`;
 }
 
 export function resolvePage(pathname: string, search = "") {
   const parts = pathname.split("/").filter(Boolean);
   const locale: Locale = parts[0] === "zh" ? "zh" : "en";
-  const route = locale === "zh" ? parts.slice(1) : parts;
-  const candidate =
-    route.length === 2 && route[0] === "documents"
-      ? route[1]
-      : route.length === 0
-        ? new URLSearchParams(search).get("document")
-        : undefined;
-  const documentId = englishDocuments.documents.find((item) => item.id === candidate)?.id;
-  return { locale, documentId };
+  const path = (locale === "zh" ? parts.slice(1) : parts).join("/");
+  const sharedDocument = path ? null : new URLSearchParams(search).get("document");
+  const route = sharedDocument ? `documents/${sharedDocument}` : path;
+  return { locale, route: routes.includes(route) ? route : "" };
 }
 
-export function pageMetadata(locale: Locale, documentId?: string) {
-  const content = locale === "zh" ? chinese : english;
-  const documents = locale === "zh" ? chineseDocuments : englishDocuments;
-  const sample = documents.documents.find((item) => item.id === documentId);
-  const heading = sample?.title ?? content.site.title;
+export function findComponent(route: string) {
+  return library.find(({ id }) => route === `components/${id}`);
+}
+
+function pageText(locale: Locale, route: string) {
+  const { site } = locale === "zh" ? chinese : english;
+  const { documents } = locale === "zh" ? chineseDocuments : englishDocuments;
+  const { labels, components } = locale === "zh" ? chineseComponents : englishComponents;
+  const component = findComponent(route);
+  if (component) {
+    const { description } = components[component.id];
+    return { heading: component.name, subtitle: description, description, image: "components" };
+  }
+  if (route === "components")
+    return {
+      heading: labels.title,
+      subtitle: labels.description,
+      description: labels.description,
+      image: "components",
+    };
+  const sample = documents.find(({ id }) => route === `documents/${id}`);
+  if (sample)
+    return {
+      heading: sample.title,
+      subtitle: sample.subtitle,
+      description: sample.subtitle,
+      image: sample.id,
+    };
+  return {
+    heading: site.title,
+    subtitle: site.description,
+    description: site.metadata,
+    image: "home",
+  };
+}
+
+export function pageMetadata(locale: Locale, route = "") {
+  const { site } = locale === "zh" ? chinese : english;
+  const { heading, subtitle, description, image } = pageText(locale, route);
+  // The component pages share one image.
+  const imageHeading = image === "components" ? pageText(locale, "components").heading : heading;
   return {
     locale,
-    documentId: sample?.id,
-    path: pagePath(locale, sample?.id),
-    title: sample
-      ? `${heading} — ${content.site.name}`
-      : `${content.site.name} — ${heading.replaceAll("\n", " ")}`,
+    route,
+    path: pagePath(locale, route),
+    title: route ? `${heading} — ${site.name}` : `${site.name} — ${heading}`,
     heading,
-    subtitle: sample?.subtitle ?? content.site.description,
-    description: sample?.subtitle ?? content.site.metadata,
-    siteName: content.site.name,
-    imageAlt: `${content.site.imageAlt} ${heading.replaceAll("\n", " ")}`,
+    subtitle,
+    description,
+    siteName: site.name,
+    imageHeading,
+    imageAlt: `${site.imageAlt} ${imageHeading}`,
     imagePath:
-      locale === "en" && !sample
-        ? "/opengraph-image.png"
-        : `/og/${locale}-${sample?.id ?? "home"}.png`,
+      locale === "en" && image === "home" ? "/opengraph-image.png" : `/og/${locale}-${image}.png`,
     ogLocale: locale === "zh" ? "zh_CN" : "en_US",
   };
 }
 
-export const sharingPages = (["en", "zh"] satisfies Locale[]).flatMap((locale) => [
-  pageMetadata(locale),
-  ...englishDocuments.documents.map((sample) => pageMetadata(locale, sample.id)),
-]);
+export const sharingPages = (["en", "zh"] satisfies Locale[]).flatMap((locale) =>
+  routes.map((route) => pageMetadata(locale, route)),
+);

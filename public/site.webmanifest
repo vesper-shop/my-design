@@ -2,13 +2,13 @@
   "id": "/",
   "name": "My Design",
   "short_name": "My Design",
-  "description": "My Design — a personal design system with silver light, ink-dark surfaces, matcha, blue and amber. Unhurried typography and light, icon-led interactions.",
+  "description": "My Design is a personal design system: values for color, type, spacing and motion, the rules for using them, and a set of React components in the style of shadcn/ui.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#f6f6f2",
-  "theme_color": "#f6f6f2",
+  "background_color": "#fafaf9",
+  "theme_color": "#fafaf9",
   "icons": [
     {
       "src": "/icon-192.png",

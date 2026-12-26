@@ -1,270 +1,190 @@
 {
   "site": {
     "name": "My Design",
-    "title": "安静一点。\n自有主张。",
-    "description": "近黑与纸白让注意力留在内容上，冰蓝标出可以操作的地方，一点金色留下温度。",
-    "metadata": "My Design — 个人设计系统。近黑、纸白、冰蓝与金色，紧凑排版与精确交互。",
-    "signature": "少一点惯例，多一点性格。",
-    "footer": "循着感兴趣的方向。",
-    "themeKey": "my-design:theme",
-    "imageAlt": "My Design 分享卡：暖白底上的金色猫形标记："
+    "title": "个人设计系统",
+    "description": "颜色、字体、间距和动效的取值与用法，以及照此写好的一套组件。",
+    "metadata": "My Design 是一套个人设计系统，包括颜色、字体、间距和动效的取值与用法，以及一套按 shadcn/ui 方式拆分的 React 组件。",
+    "imageAlt": "My Design 分享卡，印有作者头像和标题："
   },
   "labels": {
     "skip": "跳至正文",
-    "theme": "色彩模式",
-    "light": "浅色",
-    "dark": "深色",
     "back": "回到顶部",
     "copy": "复制",
     "copied": "已复制",
     "copyFailed": "复制失败，请选中代码手动复制。",
-    "preview": "打开样例",
-    "close": "关闭样例",
+    "preview": "打开",
+    "close": "关闭",
+    "notifications": "通知",
     "token": "Token",
     "value": "数值",
     "role": "用途",
-    "lightValue": "浅色",
-    "darkValue": "深色",
-    "sample": "样例",
-    "recommended": "建议",
-    "avoid": "避免",
-    "replay": "重播动效",
-    "reduced": "动效遵循你的减少动态效果偏好。",
-    "switchLight": "切换浅色主题",
-    "switchDark": "切换深色主题"
+    "replay": "播放"
   },
   "sections": [
     {
-      "id": "specimens",
-      "label": "样例",
-      "title": "小小日常，共同的气质。",
-      "description": "打开三种样例，看看同一套系统如何容纳随手记下的念头与长一些的思考。"
-    },
-    {
       "id": "principles",
-      "label": "设计理念",
-      "title": "给直觉留些余地。",
-      "description": "一点秩序，一点自由。让有用的东西自然归位。"
+      "group": "foundations",
+      "title": "原则",
+      "description": "做完一页，按这六条检查。"
     },
     {
       "id": "color",
-      "label": "色彩",
-      "title": "冰蓝为主，一点金色。",
-      "description": "近黑呼应黑发，纸白来自日常内搭，冰蓝取自左眼，金色对应右眼和发尾。抹茶只留作少量生活点缀。"
+      "group": "foundations",
+      "title": "颜色",
+      "description": "页面以中性色为主，冰蓝只表示焦点和选中。数值随当前主题变化。"
     },
     {
       "id": "typography",
-      "label": "字体排版",
-      "title": "一个清晰的声音，也给长文留位置。",
-      "description": "Geist 负责标题与界面，字重紧凑有力；Lora 只用于长文阅读；等宽字体承载数值与细节。"
+      "group": "foundations",
+      "title": "字体",
+      "description": "先定字体和字号，再定行宽，最后调行高。中文跟随系统字体。"
     },
     {
       "id": "structure",
-      "label": "空间与形状",
-      "title": "紧凑，但不拥挤。",
-      "description": "细线、利落的圆角与明暗分层。层级来自对齐与对比，而不是大片留白。"
+      "group": "foundations",
+      "title": "间距与形状",
+      "description": "用间距分组，圆角和阴影随表面的大小与高低变化。"
     },
     {
       "id": "motion",
-      "label": "动效",
-      "title": "回应，而非表演。",
-      "description": "小动作及时反馈，表面进入或离开时稍慢一些。"
+      "group": "foundations",
+      "title": "动效",
+      "description": "三档时长共用一条曲线，系统开启“减少动态效果”后全部关闭。"
     },
     {
-      "id": "components",
-      "label": "组件",
-      "title": "安静，直到你需要。",
-      "description": "熟悉的小图标让操作保持轻巧。焦点、提示和文字反馈传达明确含义。"
+      "id": "patterns",
+      "group": "practice",
+      "title": "常见场景",
+      "description": "每条规则配一个可以操作的例子，内容不会发送或保存。"
+    },
+    {
+      "id": "specimens",
+      "group": "practice",
+      "title": "样例",
+      "description": "三种内容用同一套样式排出来的效果，点开看全文。"
     },
     {
       "id": "usage",
-      "label": "使用",
-      "title": "在各处说同一种语言。",
-      "description": "按角色而非原始数值使用样式，让表面、文字和交互一起切换主题。"
-    },
-    {
-      "id": "decisions",
-      "label": "决策",
-      "title": "让下一次选择更容易。",
-      "description": "为反复出现的设计问题留一份简短参考。"
+      "group": "practice",
+      "title": "用法",
+      "description": "引入 tokens.css，组件里只写语义 token。"
     }
   ],
   "principles": [
     {
-      "title": "安静的表面。",
-      "text": "近黑与纸白承载页面。先用细线和明暗台阶区分层次，再考虑阴影。"
+      "title": "每屏一个主按钮",
+      "text": "主按钮用实心，其余操作用描边按钮或图标按钮。"
     },
     {
-      "title": "少量的色彩。",
-      "text": "冰蓝标记主要操作与焦点。金色与抹茶偶尔出现，不争夺背景。"
+      "title": "颜色有固定用途",
+      "text": "冰蓝给焦点和选中，绿、赭、红表示状态，正文不用彩色。"
     },
     {
-      "title": "三种声音。",
-      "text": "无衬线用于标题与界面，衬线用于长文阅读，等宽用于数值。各司其职。"
+      "title": "层级先靠间距",
+      "text": "组内 4–8 px，组间 20–24 px。还分不清时，字号、字重、颜色和线条里再加一样。"
     },
     {
-      "title": "空间跟随含义。",
-      "text": "相关内容靠近，新思绪之间留白，不必给每个想法套上卡片。"
+      "title": "圆角同心",
+      "text": "内层圆角等于外层圆角减去两者之间的内边距。"
     },
     {
-      "title": "性格留在边角。",
-      "text": "猫形标记、蓝色操作与少量金色细节，带来一点个性。内容始终清晰，趣味留在细节。"
+      "title": "状态要写出来",
+      "text": "状态图标旁边有文字，图标按钮有名称和提示。"
     },
     {
-      "title": "角色先于数值。",
-      "text": "文字、表面和边框使用语义 token。两套主题共用相同的组件结构。"
+      "title": "动效只回应操作",
+      "text": "按下、切换、打开弹窗时播放一次，然后停住。"
+    }
+  ],
+  "colorGroups": [
+    {
+      "id": "neutral",
+      "label": "中性色"
     },
     {
-      "title": "操作必须清晰。",
-      "text": "图标需要可读名称、可见的键盘焦点与充足的点击区域。结果用文字说明。"
+      "id": "accent",
+      "label": "强调色"
     },
     {
-      "title": "动效可以关闭。",
-      "text": "反馈动画保持简短。尊重减少动态效果偏好，静止时也能理解所有状态。"
+      "id": "state",
+      "label": "状态色"
     }
   ],
   "colors": [
     {
       "token": "--color-background",
-      "name": "纸白 / 近黑",
       "role": "页面底色",
       "group": "neutral"
     },
     {
+      "token": "--color-surface",
+      "role": "卡片、输入框、弹窗",
+      "group": "neutral"
+    },
+    {
       "token": "--color-muted",
-      "name": "面板灰 / 石墨",
-      "role": "安静的表面",
+      "role": "控件底槽、悬停和禁用",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-raised",
+      "role": "选中的分段",
       "group": "neutral"
     },
     {
       "token": "--color-border",
-      "name": "柔和边缘",
-      "role": "边框与轮廓",
+      "role": "分隔线、描边、输入框",
       "group": "neutral"
     },
     {
       "token": "--color-border-strong",
-      "name": "清晰边缘",
-      "role": "活动边界",
+      "role": "链接下划线、滚动条",
       "group": "neutral"
     },
     {
       "token": "--color-muted-foreground",
-      "name": "次要文字",
-      "role": "说明与元信息",
+      "role": "说明、元信息",
       "group": "neutral"
     },
     {
       "token": "--color-foreground",
-      "name": "墨色 / 霜白",
-      "role": "正文与标题",
+      "role": "正文、标题",
       "group": "neutral"
     },
     {
-      "token": "--color-accent",
-      "name": "冰蓝",
-      "role": "操作、链接与焦点",
+      "token": "--color-primary",
+      "role": "主按钮、打开的开关、当前标签",
       "group": "accent"
     },
     {
-      "token": "--color-accent-foreground",
-      "name": "强调色上的文字",
-      "role": "强调色表面上的文字",
+      "token": "--color-primary-foreground",
+      "role": "主按钮上的文字",
+      "group": "accent"
+    },
+    {
+      "token": "--color-accent",
+      "role": "冰蓝，键盘焦点",
+      "group": "accent"
+    },
+    {
+      "token": "--color-accent-soft",
+      "role": "选中的文字、高亮的代码行",
       "group": "accent"
     },
     {
       "token": "--color-success",
-      "name": "绿",
-      "role": "成功确认",
+      "role": "完成",
       "group": "state"
     },
     {
       "token": "--color-warning",
-      "name": "赭色",
       "role": "需要检查",
       "group": "state"
     },
     {
       "token": "--color-error",
-      "name": "信号红",
-      "role": "需要注意的操作",
+      "role": "失败、删除",
       "group": "state"
-    },
-    {
-      "token": "--color-secondary",
-      "name": "金色",
-      "role": "金眼与发尾对应的少量强调",
-      "group": "accent"
-    },
-    {
-      "token": "--color-subtle-accent",
-      "name": "抹茶",
-      "role": "日常偏好的少量点缀",
-      "group": "accent"
-    }
-  ],
-  "accent": {
-    "title": "冰蓝与金，同一种工作气质。",
-    "subtitle": "色盘的性格",
-    "text": "近黑负责结构，纸白让阅读轻松，冰蓝引导操作，金色点出值得留意的细节。抹茶绿只做少量点缀，不主导整套中性色。",
-    "note": "两套主题共用相同语义。"
-  },
-  "colorTable": [
-    {
-      "token": "--color-background",
-      "role": "页面表面"
-    },
-    {
-      "token": "--color-muted",
-      "role": "弱化或抬升的表面"
-    },
-    {
-      "token": "--color-foreground",
-      "role": "默认文字"
-    },
-    {
-      "token": "--color-muted-foreground",
-      "role": "次要文字"
-    },
-    {
-      "token": "--color-border",
-      "role": "轮廓"
-    },
-    {
-      "token": "--color-border-strong",
-      "role": "活动边界"
-    },
-    {
-      "token": "--color-divider",
-      "role": "柔和分隔"
-    },
-    {
-      "token": "--color-accent",
-      "role": "操作、链接、焦点"
-    },
-    {
-      "token": "--color-accent-foreground",
-      "role": "强调色上的文字"
-    },
-    {
-      "token": "--color-success",
-      "role": "成功状态"
-    },
-    {
-      "token": "--color-warning",
-      "role": "警示状态"
-    },
-    {
-      "token": "--color-error",
-      "role": "错误状态"
-    },
-    {
-      "token": "--color-secondary",
-      "role": "次要强调"
-    },
-    {
-      "token": "--color-subtle-accent",
-      "role": "低强调的个性色"
     }
   ],
   "typography": [
@@ -272,25 +192,52 @@
       "token": "--font-sans",
       "name": "Geist",
       "kind": "sans",
-      "role": "界面与正文",
-      "sample": "只说需要说的话。",
-      "detail": "标题与界面的主声部：清晰、紧凑、从容。正文常规字重，中等与半粗字重建立层级。"
+      "role": "标题、界面和正文",
+      "sample": "14:32 部署完成，用时 48 秒",
+      "detail": "会变化或需要上下对齐的数字用等宽数字。"
     },
     {
       "token": "--font-serif",
       "name": "Lora",
       "kind": "serif",
-      "role": "长文阅读与引语",
-      "sample": "待一会儿，再跟着好奇心走。",
-      "detail": "只留给随笔、文档与引用段落，让长一点的思绪有更慢的节奏。"
+      "role": "长文和引文",
+      "sample": "行太长，眼睛会找不到下一行",
+      "detail": "英文引文用斜体。中文没有真正的斜体，保持正体。"
     },
     {
       "token": "--font-mono",
       "name": "Geist Mono",
       "kind": "mono",
-      "role": "代码与数值",
-      "sample": "Aa 0123456789 { }",
-      "detail": "为数值、日期与实现细节提供稳定节奏。"
+      "role": "代码、token 和数值",
+      "sample": "0O 1lI 8B {} => !=",
+      "detail": "标签和日期不用它。"
+    }
+  ],
+  "typeRulesTitle": "排版规则",
+  "typeRules": [
+    {
+      "title": "行宽",
+      "text": "英文 `65ch`，中文 `40ic`，写在 `--measure` 里，字号变了行宽跟着变。"
+    },
+    {
+      "title": "行高与字距",
+      "text": "字越大排得越紧：正文 1.7，章节标题 1.3，页面标题 1.1。英文标题收紧字距，中文不收。"
+    },
+    {
+      "title": "断行",
+      "text": "标题用 `text-wrap: balance`，正文用 `pretty`。数值和单位之间放不换行空格。"
+    },
+    {
+      "title": "中英与代码混排",
+      "text": "行内代码缩到 `0.92em`，看起来才和正文一样大。汉字和英文之间漏了空格，由 `text-autospace` 补上间隙。"
+    },
+    {
+      "title": "标题",
+      "text": "不够突出时，先加大字号和上方间距。字重最高 600，不换颜色。"
+    },
+    {
+      "title": "次要文字",
+      "text": "用次要文字色和常规字重，不给整块内容降低透明度。"
     }
   ],
   "weights": [
@@ -310,37 +257,37 @@
   "radii": [
     {
       "token": "--radius-xs",
-      "label": "行内标签"
+      "label": "色块"
     },
     {
       "token": "--radius-sm",
-      "label": "紧凑控件"
+      "label": "复选框、菜单行"
     },
     {
       "token": "--radius-md",
-      "label": "按钮与输入框"
+      "label": "按钮、输入框、提示"
     },
     {
       "token": "--radius-lg",
-      "label": "卡片与面板"
+      "label": "卡片、菜单"
     },
     {
       "token": "--radius-xl",
-      "label": "对话框"
+      "label": "弹窗"
     },
     {
       "token": "--radius-full",
-      "label": "胶囊标签"
+      "label": "开关、头像"
     }
   ],
   "shadows": [
     {
       "token": "--shadow-xs",
-      "label": "输入框"
+      "label": "卡片"
     },
     {
       "token": "--shadow-sm",
-      "label": "卡片"
+      "label": "选中的分段、悬停的卡片"
     },
     {
       "token": "--shadow-md",
@@ -348,282 +295,215 @@
     },
     {
       "token": "--shadow-lg",
-      "label": "对话框"
+      "label": "弹窗"
     }
   ],
   "structure": {
-    "spacingTitle": "用距离表达分组。",
-    "spacingText": "标签靠近数值，相关控件放在一起，章节之间用清晰的分隔线。这是布局示例，不是额外的间距 token 标尺。",
-    "compact": "组内",
-    "comfortable": "组间",
-    "generous": "章节间",
-    "radiusTitle": "利落一致的边缘",
-    "shadowTitle": "若有似无的深度"
+    "spacingTitle": "间距",
+    "compact": "组内 8 px",
+    "comfortable": "组间 24 px",
+    "generous": "章节间 48 px 以上",
+    "radiusTitle": "圆角",
+    "nested": "外层 10 px，内边距 6 px，内层 4 px。",
+    "shadowTitle": "阴影"
   },
   "motion": [
     {
       "token": "--duration-fast",
-      "label": "小小回应",
-      "description": "开关与微交互"
+      "label": "按下、悬停"
     },
     {
       "token": "--duration-base",
-      "label": "日常过渡",
-      "description": "默认界面反馈"
+      "label": "开关、分段控件"
     },
     {
       "token": "--duration-slow",
-      "label": "场景切换",
-      "description": "内容展开与复杂过渡"
+      "label": "打开弹窗"
     }
   ],
-  "motionNote": "进入时减速，离开时加速。避免匀速运动。主题切换不经过中间色。",
-  "components": {
-    "buttons": "轻巧的动作",
-    "save": "收藏笔记",
-    "saved": "已收藏",
+  "motionNote": "共用的曲线是 `--ease-out`，起步快，收尾慢。切换主题用时 500 ms，新主题从按下的图标向外扩散。",
+  "patterns": {
+    "actions": {
+      "title": "操作",
+      "text": "一屏只放一个实心按钮，旁边的用描边。暂时不能用的按钮留在原位。",
+      "avoid": "不要并排放两个实心按钮。"
+    },
+    "fields": {
+      "title": "填写",
+      "text": "标签在上，说明在下。出错时，原因写在说明的位置。",
+      "avoid": "不要只把边框变红。"
+    },
+    "settings": {
+      "title": "设置",
+      "text": "点了就生效的用开关，要提交的用按钮。",
+      "avoid": "不要在开关旁边再放保存按钮。"
+    },
+    "status": {
+      "title": "状态",
+      "text": "只给图标上色，文字写清结果，失败时写出原因。",
+      "avoid": "不要只靠颜色区分。"
+    },
+    "loading": {
+      "title": "加载与空白",
+      "text": "加载、空、出错各写一句话，出错时给重试。",
+      "avoid": "不要只放一个转圈，或者留一片空白。"
+    },
+    "dialogs": {
+      "title": "弹窗",
+      "text": "删除前先问。标题写清删什么，按钮写“删除”和“保留”。",
+      "avoid": "不要只问“确定吗”，再配“确定”和“取消”。"
+    }
+  },
+  "examples": {
+    "save": "保存笔记",
     "reset": "重置",
-    "disabled": "暂不可用",
-    "savedMessage": "笔记已在此预览中收藏。",
-    "idleMessage": "悬停或聚焦图标查看操作。收藏笔记以体验选中状态。",
-    "fields": "有分寸的输入",
-    "inputLabel": "收藏集名称",
-    "placeholder": "例如：日常观察",
-    "hint": "简短的名称便于查找收藏集。",
-    "submit": "创建收藏集",
-    "empty": "请先输入收藏集名称。",
-    "created": "已在此预览中创建收藏集：",
-    "states": "用文字说明状态",
-    "success": "保存成功",
-    "warning": "发布前请检查",
-    "error": "缺少必填内容",
-    "preferences": "一个简单的偏好",
-    "switchLabel": "阅读模式",
-    "switchHint": "为下面的样例多留一点呼吸空间。",
-    "readingSample": "一个小小的观察就足够了。记下来，给它一点空间，等有更多话要说时再回来。"
+    "disabled": "已锁定",
+    "savedMessage": "已保存。",
+    "idleMessage": "尚未保存。",
+    "inputLabel": "收藏夹名称",
+    "placeholder": "例如：排版参考",
+    "hint": "显示在侧栏，之后可以修改。",
+    "submit": "创建",
+    "empty": "请先填写名称。",
+    "created": "已创建：",
+    "success": "改动已保存",
+    "warning": "发布前还有 2 个链接要检查",
+    "error": "上传失败，文件超过 10 MB",
+    "switchLabel": "加大行高",
+    "readingSample": "行高决定两行之间的距离。界面里的短句用 1.5 就够，连续读一大段时要再大一些。"
   },
   "samples": [
     {
       "id": "note",
       "kind": "note",
-      "title": "一闪而过的念头",
-      "subtitle": "随记 / 值得留下的片刻",
-      "kicker": "随手记 / 014",
-      "heading": "一个没有安排的下午。",
+      "title": "随记",
+      "heading": "升级 pnpm 之后",
       "paragraphs": [
-        "一杯抹茶，一只放在旁边的手柄，一个不必赶去哪里的下午。",
-        "有趣的东西总会出现。通常如此。"
+        "packageManager 和 README 里的版本号要一起改，再重新生成锁文件。",
+        "CI 用的 action 也有大版本更新，先看发布说明再升。"
       ],
-      "meta": "9 月 12 日 · 2 分钟",
-      "tags": ["日常笔记", "随兴"]
+      "items": [],
+      "meta": "9 月 12 日"
     },
     {
       "id": "essay",
       "kind": "essay",
-      "title": "容纳更长的阅读",
-      "subtitle": "文章 / 慢一点的节奏",
-      "kicker": "B 面 / 阅读",
-      "heading": "自己的节奏。",
+      "title": "文章",
+      "heading": "一行放多少个字合适",
       "paragraphs": [
-        "有些日子从计划开始，有些则从隔壁房间的声音，或一条从未走过的街道开始。",
-        "有用的系统容得下两者。它安放熟悉的事物，也为意外留一点余地。",
-        "重点不是消除每个不规则之处，而是决定哪些细节让作品像你自己。"
+        "英文正文一般每行 45 到 75 个字符。中文每个字更宽，一行 35 到 40 个字就够了。",
+        "行越长，读完一行越难找到下一行的开头，行高也要跟着加大。",
+        "手机上行宽由屏幕决定，这时只调字号和行高，不用再数字数。"
       ],
-      "meta": "阅读笔记 · 4 分钟",
-      "tags": ["过程", "专注"]
+      "items": [],
+      "meta": "排版，4 分钟"
     },
     {
       "id": "collection",
       "kind": "collection",
-      "title": "值得再回来的地方",
-      "subtitle": "收藏集 / 熟悉的秩序",
-      "kicker": "私人书架",
-      "heading": "日常观察",
-      "paragraphs": ["从每天收集的几个片段。"],
-      "meta": "3 篇笔记 · 最近更新",
-      "tags": ["隔壁房间的声音", "两个和弦之间的一句话", "绕远的归途"]
+      "title": "收藏夹",
+      "heading": "排版参考",
+      "paragraphs": ["排版时常要查的几份 W3C 文档。"],
+      "items": ["中文排版需求", "CSS Text Module Level 4", "Web 内容无障碍指南 2.2"],
+      "meta": "3 个链接"
     }
   ],
   "usage": {
-    "title": "从共享样式开始",
+    "title": "引入",
     "importCode": "@import \"./styles/tokens.css\";",
-    "exampleTitle": "跟随主题的表面",
-    "exampleCode": ".card {\n  background: var(--color-muted);\n  color: var(--color-foreground);\n  border: 1px solid var(--color-border);\n  border-radius: var(--radius-lg);\n  box-shadow: var(--shadow-sm);\n  font-family: var(--font-sans);\n}\n\n.card:focus-visible {\n  outline: 2px solid var(--color-accent);\n  outline-offset: 2px;\n}",
-    "themeTitle": "让整个系统一起切换",
-    "themeText": "根元素的 dark 类选择深色调色板。首次绘制前读取保存的偏好，否则跟随系统；切换时关闭过渡。",
-    "boundaries": "应用组件使用语义 token。独立图片、画布文档与官方品牌素材可在自身渲染边界内定义明确颜色。",
-    "filename": "card.css",
-    "language": "CSS",
-    "highlightLines": [2, 3, 4]
+    "exampleTitle": "卡片",
+    "exampleCode": ".card {\n  background: var(--color-surface);\n  color: var(--color-foreground);\n  border: 1px solid var(--color-border);\n  border-radius: var(--radius-lg);\n  padding: 24px;\n}\n\n.card:focus-visible {\n  outline: 2px solid var(--color-accent);\n  outline-offset: 2px;\n}",
+    "highlightLines": [2, 3, 4],
+    "notes": [
+      "默认浅色，不跟随系统。给根元素加上 dark 类就切到深色，打印时始终用浅色。",
+      "独立图片、画布文档和品牌素材可以写死颜色，其余都用 token。",
+      "需要新颜色时，先加进 `palette.css`，再到 `tokens.css` 映射用途。"
+    ]
   },
-  "decisions": [
-    {
-      "task": "次要说明",
-      "use": "次要文字色，常规字重",
-      "avoid": "降低整个内容块的透明度"
-    },
-    {
-      "task": "重要操作",
-      "use": "强调色搭配强调色上的文字",
-      "avoid": "让主次操作具有相同视觉权重"
-    },
-    {
-      "task": "新增面板",
-      "use": "柔和表面、细边框、小圆角",
-      "avoid": "厚重阴影或过大的圆角"
-    },
-    {
-      "task": "错误提示",
-      "use": "错误色与清楚的文字解释",
-      "avoid": "仅用颜色表达状态"
-    },
-    {
-      "task": "更突出的标题",
-      "use": "字号、间距与最高 600 的字重",
-      "avoid": "厚重或合成粗体"
-    },
-    {
-      "task": "没有图片的头像",
-      "use": "以有意义的名称或角色作为回退",
-      "avoid": "没有身份信息的问号"
-    },
-    {
-      "task": "新增颜色",
-      "use": "命名的色盘值映射到语义角色",
-      "avoid": "在组件里临时写一个十六进制颜色"
-    },
-    {
-      "task": "熟悉的操作",
-      "use": "可辨认图标、无障碍名称和焦点提示",
-      "avoid": "没有说明的符号或缺失的操作标签"
-    }
-  ],
-  "themeOverview": [
-    {
-      "label": "主色",
-      "kind": "color",
-      "token": "--color-accent",
-      "detail": "冰蓝 · Ice blue",
-      "tokens": []
-    },
-    {
-      "label": "中性",
-      "kind": "neutral",
-      "token": "",
-      "detail": "纸白至近黑 · 中性灰",
-      "tokens": [
-        "--color-background",
-        "--color-muted",
-        "--color-border",
-        "--color-border-strong",
-        "--color-muted-foreground",
-        "--color-foreground"
-      ]
-    },
-    {
-      "label": "无衬线",
-      "kind": "font",
-      "token": "--font-sans",
-      "detail": "界面与日常正文",
-      "tokens": []
-    },
-    {
-      "label": "衬线",
-      "kind": "font",
-      "token": "--font-serif",
-      "detail": "中文回退：宋体 SC / Noto Serif SC",
-      "tokens": []
-    },
-    {
-      "label": "等宽",
-      "kind": "font",
-      "token": "--font-mono",
-      "detail": "回退：JetBrains Mono",
-      "tokens": []
-    }
-  ],
   "typeScale": {
-    "title": "日常使用的字号层级",
-    "columns": ["用途", "当前字号", "行高"],
+    "title": "字号",
+    "columns": ["用途", "字号", "行高"],
     "rows": [
       {
-        "label": "展示标题",
+        "label": "页面标题",
         "size": "--text-display",
-        "line": "--leading-display"
+        "line": "--leading-display",
+        "weight": "--weight-strong"
       },
       {
         "label": "章节标题",
         "size": "--text-section",
-        "line": "--leading-heading"
+        "line": "--leading-heading",
+        "weight": "--weight-strong"
       },
       {
         "label": "卡片标题",
         "size": "--text-heading",
-        "line": "--leading-heading"
+        "line": "--leading-heading",
+        "weight": "--weight-medium"
+      },
+      {
+        "label": "长文正文",
+        "size": "--text-reading",
+        "line": "--leading-reading",
+        "weight": "--weight-regular"
       },
       {
         "label": "界面文字",
         "size": "--text-body",
-        "line": "--leading-body"
+        "line": "--leading-body",
+        "weight": "--weight-regular"
       },
       {
-        "label": "长文阅读",
-        "size": "--text-reading",
-        "line": "--leading-reading"
-      },
-      {
-        "label": "辅助文字",
+        "label": "按钮、说明",
         "size": "--text-small",
-        "line": "--leading-small"
+        "line": "--leading-small",
+        "weight": "--weight-regular"
       },
       {
         "label": "代码",
         "size": "--text-code",
-        "line": "--leading-body"
+        "line": "--leading-body",
+        "weight": "--weight-regular"
       },
       {
-        "label": "注释",
+        "label": "元信息",
         "size": "--text-caption",
-        "line": "--leading-small"
+        "line": "--leading-small",
+        "weight": "--weight-regular"
       }
     ]
   },
   "comparison": {
-    "title": "同一个念头，两种节奏",
-    "description": "同样的内容，两种场景。A 为阅读留白，B 拉近相关细节。两者使用相同主题。",
-    "both": "对照两种排版",
-    "reading": "显示阅读版",
-    "everyday": "显示日常版",
+    "title": "长文与界面两种排法",
+    "description": "两边是同一段文字。",
+    "both": "并排",
+    "reading": "长文",
+    "everyday": "界面",
     "variants": [
       {
         "id": "reading",
-        "label": "A / 阅读",
-        "description": "衬线正文 · 舒展间距"
+        "description": "宋体，16 px，行高 1.75"
       },
       {
         "id": "everyday",
-        "label": "B / 日常",
-        "description": "无衬线正文 · 紧凑间距"
+        "description": "系统黑体，14 px，行高 1.7"
       }
     ],
-    "kicker": "日常笔记 / 014",
-    "heading": "安静的角落，游走的思绪。",
+    "heading": "行高最后再定",
     "paragraphs": [
-      "一扇开着的窗，一把触手可及的吉他，一个还没找到措辞的念头。有些下午，最好不作安排。",
-      "给想法一个歇脚的地方。等有更多话要说时再回来。"
+      "先选字体和字号，再定行宽。行高受这三项影响，改了其中一项就要重新看一遍。",
+      "用真实段落来试。只放一行示例，看得出字形，看不出行距。"
     ],
-    "quote": "为意外留一点空间。",
-    "meta": "9 月 12 日 · 阅读约 2 分钟"
+    "quote": "行越长，需要的行高越大。",
+    "meta": "9 月 12 日，2 分钟"
   },
   "interactions": {
-    "summary": "表单、回复与浮层",
-    "intro": "本地示例，不向页面以外发送或存储任何内容。",
-    "formTitle": "留个念头",
     "fields": [
       {
         "id": "name",
         "label": "姓名",
-        "placeholder": "你的名字"
+        "placeholder": ""
       },
       {
         "id": "email",
@@ -632,18 +512,18 @@
       },
       {
         "id": "message",
-        "label": "留言",
-        "placeholder": "什么引起了你的注意？"
+        "label": "内容",
+        "placeholder": ""
       }
     ],
-    "required": "请填写此项。",
-    "invalidEmail": "请输入有效的邮箱地址。",
-    "submit": "发布评论",
-    "pending": "正在发布你的想法…",
-    "success": "你的想法已加入本地讨论。",
-    "threadTitle": "一小段对话",
+    "required": "这一项必填。",
+    "invalidEmail": "请按 you@example.com 的格式填写。",
+    "submit": "发表",
+    "pending": "正在发表…",
+    "success": "评论已发表。",
+    "threadTitle": "评论",
     "reply": "回复",
-    "replying": "回复给",
+    "replying": "回复",
     "cancelReply": "取消回复",
     "author": "作者",
     "you": "刚刚",
@@ -651,7 +531,7 @@
       {
         "id": "first",
         "name": "Mira",
-        "body": "行间的空白让这里成为一个愿意停留的地方。",
+        "body": "颜色表格在手机上会横向滚动吗？",
         "meta": "2 小时前",
         "replyTo": "",
         "author": false
@@ -659,74 +539,79 @@
       {
         "id": "second",
         "name": "Ren",
-        "body": "正是这个想法。给下一个念头留足空间。",
+        "body": "会，只有表格滚动，页面不动。",
         "meta": "1 小时前",
         "replyTo": "Mira",
         "author": true
       }
     ],
-    "delete": "删除最新评论",
-    "deleteTitle": "移除这条评论？",
-    "deleteDescription": "仅移除本地示例中的最新评论。",
-    "cancel": "保留评论",
-    "confirm": "移除评论",
-    "removed": "评论已从此示例中移除。",
-    "share": "打开分享面板",
-    "shareTitle": "留下这个念头",
-    "shareDescription": "复制指南链接，或将这段对话保存为 Markdown。",
-    "copyLink": "复制指南链接",
-    "download": "下载 Markdown",
-    "copied": "指南链接已复制。",
-    "copyError": "复制失败，请使用下方地址。",
-    "close": "关闭面板"
+    "noComments": "还没有评论。",
+    "delete": "删除最新一条评论",
+    "deleteTitle": "删除最新一条评论？",
+    "deleteDescription": "只从这个示例里移除，刷新页面后恢复。",
+    "cancel": "保留",
+    "confirm": "删除",
+    "removed": "评论已删除。",
+    "share": "分享评论",
+    "shareTitle": "分享评论",
+    "shareDescription": "复制本节链接，或把评论存成 Markdown 文件。",
+    "copyLink": "复制链接",
+    "download": "保存 Markdown",
+    "copied": "链接已复制。",
+    "copyError": "复制失败，请手动复制下面的地址。"
   },
   "stateDemo": {
-    "title": "内容的边界状态",
-    "description": "查看同一块表面在不同状态下的样子。",
+    "title": "内容状态",
     "states": [
       {
         "id": "ready",
-        "label": "显示内容"
+        "label": "正常"
       },
       {
         "id": "loading",
-        "label": "显示加载状态"
+        "label": "加载中"
       },
       {
         "id": "empty",
-        "label": "显示空状态"
+        "label": "空"
       },
       {
         "id": "error",
-        "label": "显示错误状态"
+        "label": "出错"
       },
       {
         "id": "long",
-        "label": "显示长标题"
+        "label": "长标题"
       }
     ],
-    "ready": "安放日常观察的地方。",
-    "loading": "正在载入观察…",
-    "empty": "还没有观察。第一个念头就足够了。",
-    "error": "无法载入观察。",
-    "long": "一个关于绕远路回家时，在从未到访的地方意外发现熟悉事物的、小小的日常观察",
-    "retry": "重新载入",
-    "recovered": "观察已载入。",
-    "meta": "日常笔记 / 014"
+    "ready": "3 篇笔记，9 月 12 日更新。",
+    "loading": "正在加载笔记…",
+    "empty": "还没有笔记，新建后会显示在这里。",
+    "error": "笔记加载失败，请检查网络后重试。",
+    "long": "把一个文档站从旧框架迁到新框架，同时保证读者以前收藏过的每一个链接都还能打开的过程记录",
+    "retry": "重试"
   },
   "toolbar": {
-    "label": "展示页控件",
-    "locale": "中",
+    "theme": "主题",
+    "light": "浅色",
+    "dark": "深色",
     "switchLanguage": "Switch to English"
   },
-  "themeDefinition": {
-    "neutralScale": "个角色 · 表面 / 边界 / 文字",
-    "supporting": "冰蓝用于操作，金色呼应右眼与发尾，抹茶少量点缀。色值随当前主题显示。"
-  },
   "navigation": {
-    "label": "主导航",
-    "design": "设计系统",
-    "chapters": "章节索引",
-    "studio": "个人创作空间"
+    "areas": {
+      "label": "设计与组件",
+      "design": "设计",
+      "components": "组件"
+    },
+    "groups": [
+      {
+        "id": "foundations",
+        "label": "基础"
+      },
+      {
+        "id": "practice",
+        "label": "应用"
+      }
+    ]
   }
 }

@@ -1,45 +1,111 @@
-import { Cat, Layers } from "lucide-react";
-import { useContent, useLocale } from "../lib/i18n";
+import { useEffect, useRef } from "react";
+import { Languages, Moon, Sun } from "lucide-react";
+import { library } from "../content/library";
+import { setLocale, useComponents, useContent, useLocale } from "../lib/i18n";
 import { pagePath } from "../lib/metadata";
-import { ShowcaseToolbar } from "./ShowcaseToolbar";
+import type { useTheme } from "../lib/theme";
+import { IconButton } from "./ui/icon-button";
+import { SegmentedControl, SegmentedControlItem } from "./ui/segmented-control";
+import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 
-export function Sidebar({ dark, toggle }: { dark: boolean; toggle: () => void }) {
-  const content = useContent();
+const themes = [
+  { id: "light", icon: Sun },
+  { id: "dark", icon: Moon },
+] as const;
+
+export function Sidebar({
+  route,
+  dark,
+  changeTheme,
+}: { route: string } & ReturnType<typeof useTheme>) {
+  const { site, navigation, sections, toolbar } = useContent();
+  const { groups } = useComponents();
   const locale = useLocale();
+  const list = useRef<HTMLElement>(null);
+  const area = route ? "components" : "design";
+  const linkGroups = route
+    ? Object.entries(groups).map(([id, label]) => ({
+        id,
+        label,
+        links: library
+          .filter((component) => component.group === id)
+          .map((component) => ({
+            title: component.name,
+            href: pagePath(locale, `components/${component.id}`),
+            current: route === `components/${component.id}`,
+          })),
+      }))
+    : navigation.groups.map(({ id, label }) => ({
+        id,
+        label,
+        links: sections
+          .filter((section) => section.group === id)
+          .map((section) => ({ title: section.title, href: `#${section.id}`, current: false })),
+      }));
+  useEffect(() => {
+    list.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
+  }, [route]);
   return (
     <aside className="sidebar">
       <a className="sidebar-brand" href={pagePath(locale)}>
-        <Cat className="brand-mark" size={24} strokeWidth={1.35} aria-hidden="true" />
-        <span>
-          {content.site.name}
-          <small>{content.navigation.studio}</small>
-        </span>
+        <img src="/avatar.webp" width={32} height={32} alt="" />
+        {site.name}
       </a>
-      <nav className="sidebar-navigation" aria-label={content.navigation.label}>
-        <a className="sidebar-link" href={pagePath(locale)} aria-current="page">
-          <Layers size={18} strokeWidth={1.5} aria-hidden="true" />
-          {content.navigation.design}
-          <span className="sidebar-code" aria-hidden="true">
-            01
-          </span>
+      <nav className="segments sidebar-areas" aria-label={navigation.areas.label}>
+        <a href={pagePath(locale)} aria-current={area === "design" ? "page" : undefined}>
+          {navigation.areas.design}
         </a>
-        <div className="sidebar-chapters">
-          <p className="eyebrow">{content.navigation.chapters}</p>
-          <ol>
-            {content.sections.map((chapter, index) => (
-              <li key={chapter.id}>
-                <a href={`#${chapter.id}`}>
-                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                  {chapter.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <a
+          href={pagePath(locale, "components")}
+          aria-current={area === "components" ? "page" : undefined}
+        >
+          {navigation.areas.components}
+        </a>
+      </nav>
+      <nav
+        className="sidebar-navigation"
+        data-area={area}
+        aria-label={navigation.areas[area]}
+        ref={list}
+      >
+        {linkGroups.map((group) => (
+          <div key={group.id}>
+            <p className="muted">{group.label}</p>
+            <ol className="plain-list" aria-label={group.label}>
+              {group.links.map(({ title, href, current }) => (
+                <li key={href}>
+                  <a href={href} aria-current={current ? "page" : undefined}>
+                    {title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </nav>
       <div className="sidebar-footer">
-        <p>{content.site.signature}</p>
-        <ShowcaseToolbar dark={dark} toggle={toggle} />
+        <SegmentedControl
+          aria-label={toolbar.theme}
+          value={dark ? "dark" : "light"}
+          onValueChange={(value) =>
+            changeTheme(value === "dark", document.getElementById(`theme-${value}`))
+          }
+        >
+          {themes.map(({ id, icon: Icon }) => (
+            <Tooltip key={id} type="label">
+              <TooltipTrigger render={<SegmentedControlItem value={id} id={`theme-${id}`} />}>
+                <Icon aria-hidden="true" />
+              </TooltipTrigger>
+              <TooltipContent>{toolbar[id]}</TooltipContent>
+            </Tooltip>
+          ))}
+        </SegmentedControl>
+        <IconButton
+          icon={Languages}
+          label={toolbar.switchLanguage}
+          variant="secondary"
+          onClick={() => setLocale(locale === "en" ? "zh" : "en")}
+        />
       </div>
     </aside>
   );

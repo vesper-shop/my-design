@@ -20,7 +20,17 @@
 - Keep display copy in the locale JSON files. English is the base and fallback locale; maintain Chinese translations with the same structure. Select the initial interface language from browser preferences unless a saved manual choice or explicit Chinese URL takes priority. Keep code, identifiers and font names stable across languages.
 - Do not embed developer filesystem paths or external project contents in application code.
 - Use semantic tokens in components. Add physical color values to `palette.css`, then map them in `tokens.css`.
+- Write each style once. Compose the shared classes (`panel`, `card-grid`, `split-row`, `button-row`, `stack`, `plain-list`, `measure`, `card-title`, `small`, `muted`, `meta`) in the markup, and add a class only for what differs. Remove classes that no component uses.
+- Build pages from the parts in `src/components/ui/` through their props instead of overriding their styles.
 - Use the existing Lucide icons and accessible controls. Preserve form input when changing locale or theme.
+
+## Components
+
+- `src/components/ui/` follows shadcn/ui names and wraps `@ui-sdk/react`, which supplies behavior, focus and ARIA. Read `node_modules/@ui-sdk/react/docs/` for the installed version before changing a part.
+- Re-export a part that needs no change. Wrap it only to add a variant, an icon or a fixed composition.
+- Style parts by `data-slot` and the state attributes UI SDK sets, in `src/styles/components.css`. They rest on tokens and the base styles in `global.css`, never on `showcase.css` or `examples.css`, so the parts can be copied to another project.
+- Parts take their text as props. They do not read the locale files.
+- A component has the same id in five places: `src/components/ui/<id>.tsx`, an entry in `src/content/library.ts`, its text in `components.json` and `components.zh.json`, and `src/demos/<id>.tsx`, which exports one demo per example title. Tests compare them. Run `pnpm run og` afterwards to update the sitemap.
 
 ## Verification
 

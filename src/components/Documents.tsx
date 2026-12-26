@@ -1,29 +1,19 @@
-import { useEffect } from "react";
-import { ArrowLeft, ArrowUpRight, Printer } from "lucide-react";
-import data from "../content/documents.json";
-import { useContent, useDocuments, useLocale } from "../lib/i18n";
+import { ArrowLeft, Printer } from "lucide-react";
+import { useDocuments, useLocale } from "../lib/i18n";
 import { pagePath } from "../lib/metadata";
-import { IconButton } from "./IconButton";
-
-export function getDocument(id: string | null) {
-  return data.documents.find((document) => document.id === id);
-}
+import { Button } from "./ui/button";
 
 export function DocumentLinks() {
   const data = useDocuments();
   const locale = useLocale();
   return (
-    <div className="document-links">
-      <div>
-        <h3>{data.labels.title}</h3>
-        <p className="small muted">{data.labels.description}</p>
-      </div>
-      <ul>
+    <div className="document-links small">
+      <h3>{data.labels.title}</h3>
+      <ul className="plain-list">
         {data.documents.map((document) => (
           <li key={document.id}>
-            <a href={pagePath(locale, document.id)} target="_blank" rel="noreferrer">
+            <a href={pagePath(locale, `documents/${document.id}`)} target="_blank" rel="noreferrer">
               {document.label}
-              <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
             </a>
           </li>
         ))}
@@ -33,44 +23,35 @@ export function DocumentLinks() {
 }
 
 export function DocumentPage({
-  document: original,
+  document: doc,
 }: {
-  document: NonNullable<ReturnType<typeof getDocument>>;
+  document: ReturnType<typeof useDocuments>["documents"][number];
 }) {
-  const data = useDocuments();
+  const { labels } = useDocuments();
   const locale = useLocale();
-  const content = useContent();
-  const doc = data.documents.find((item) => item.id === original.id)!;
-  useEffect(() => {
-    window.document.title = `${doc.title} — ${content.site.name}`;
-    window.document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", doc.subtitle);
-  }, [doc]);
   return (
     <div className={`document-page document-page--${doc.id}`}>
-      <nav className="document-toolbar" aria-label={data.labels.title}>
-        <a
-          href={`${pagePath(locale)}#specimens`}
-          className="icon-link"
-          aria-label={data.labels.back}
-          title={data.labels.back}
-        >
-          <ArrowLeft size={19} aria-hidden="true" />
-        </a>
-        <IconButton icon={Printer} label={data.labels.print} onClick={() => window.print()} />
+      <nav className="split-row document-toolbar" aria-label={labels.title}>
+        <Button variant="ghost" render={<a href={`${pagePath(locale)}#specimens`} />}>
+          <ArrowLeft aria-hidden="true" />
+          {labels.back}
+        </Button>
+        <Button variant="outline" onClick={() => window.print()}>
+          <Printer aria-hidden="true" />
+          {labels.print}
+        </Button>
       </nav>
-      <main className="document-paper">
+      <main className="panel document-paper">
         <header>
-          <p className="eyebrow">{doc.meta}</p>
           <h1>{doc.title}</h1>
-          <p className="document-subtitle">{doc.subtitle}</p>
+          <p className="document-subtitle muted">{doc.subtitle}</p>
+          <p className="meta">{doc.meta}</p>
         </header>
         {doc.metrics.length > 0 && (
           <dl className="document-metrics">
             {doc.metrics.map((metric) => (
               <div key={metric.label}>
-                <dt>{metric.label}</dt>
+                <dt className="small muted">{metric.label}</dt>
                 <dd>{metric.value}</dd>
               </div>
             ))}
@@ -97,9 +78,7 @@ export function DocumentPage({
             return <p key={index}>{block.text}</p>;
           })}
         </div>
-        <footer className="document-footer">
-          {content.site.name} · {data.labels.sample}
-        </footer>
+        <footer className="document-footer meta">{labels.sample}</footer>
       </main>
     </div>
   );

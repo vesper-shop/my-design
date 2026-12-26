@@ -1,166 +1,159 @@
 {
   "labels": {
-    "title": "Document samples",
-    "description": "Open a full-size sample. Each can be printed or saved as a PDF from your browser.",
+    "title": "Printable documents",
     "open": "Open document",
-    "print": "Print or save PDF",
-    "back": "Back to the guide",
-    "sample": "Illustrative sample"
+    "print": "Print or save as PDF",
+    "back": "Back",
+    "sample": "Sample document"
   },
   "documents": [
     {
       "id": "essay",
-      "label": "Long-form essay",
-      "title": "Room for the next thought",
-      "subtitle": "Notes on attention, useful constraints and the shape of an ordinary day.",
-      "meta": "FIELD NOTES / 014 \u00b7 6 MIN READ",
+      "label": "Article",
+      "title": "How long should a line be?",
+      "subtitle": "Line length, line height and paragraph spacing for long text.",
+      "meta": "Typography, 4 min",
       "metrics": [],
       "blocks": [
         {
           "kind": "paragraph",
-          "text": "An idea rarely arrives in the shape we expect. It may begin as a phrase overheard on a walk, a line in a notebook, or a chord played while waiting for the kettle. What matters first is having somewhere to put it.",
-          "items": []
-        },
-        {
-          "kind": "paragraph",
-          "text": "A useful page makes that first step feel small. The title gives the thought a name. A comfortable measure makes the next sentence easier to read. Space between paragraphs gives the reader permission to pause.",
+          "text": "Line length is the number of characters on one line. If it is too long, the eye loses its place on the way back to the left edge. If it is too short, sentences break every few words and the text feels choppy.",
           "items": []
         },
         {
           "kind": "heading",
-          "text": "A place to begin",
+          "text": "Line length",
           "items": []
         },
         {
           "kind": "paragraph",
-          "text": "There is a difference between an empty page and a page with room left in it. One can feel like an instruction to produce something. The other can feel like an invitation to notice what is already there.",
+          "text": "For English body text, 45 to 75 characters is the usual range and about 65 is a safe default. Chinese characters are roughly twice as wide as Latin letters, so 35 to 40 per line gives a similar width.",
+          "items": []
+        },
+        {
+          "kind": "paragraph",
+          "text": "WCAG success criterion 1.4.8 sets the upper limit at 80 characters, or 40 for Chinese, Japanese and Korean.",
+          "items": []
+        },
+        {
+          "kind": "paragraph",
+          "text": "CSS can express this directly. The ch unit is the width of the digit 0, and ic is the width of one full-width character.",
+          "items": []
+        },
+        {
+          "kind": "code",
+          "text": "article {\n  max-width: 65ch;\n}\n\narticle:lang(zh) {\n  max-width: 40ic;\n}",
+          "items": []
+        },
+        {
+          "kind": "heading",
+          "text": "Line height",
           "items": []
         },
         {
           "kind": "quote",
-          "text": "Leave enough room for the thought to change its mind.",
+          "text": "The longer the line, the more line height it needs.",
           "items": []
         },
         {
           "kind": "paragraph",
-          "text": "The same distinction appears in an interface. A field can demand an answer, or quietly explain what would be useful. A button can compete for attention, or wait until the reader is ready. Small decisions accumulate into the feeling of a place.",
+          "text": "Start at 1.5 for short interface text and 1.75 for articles. Chinese needs a little more than English at the same size, because its characters fill the whole box and leave no gaps above or below.",
+          "items": []
+        },
+        {
+          "kind": "paragraph",
+          "text": "Write line height without a unit. With a unit, a child element inherits the computed length, and larger headings inside it end up with lines that overlap.",
           "items": []
         },
         {
           "kind": "heading",
-          "text": "A few useful constraints",
+          "text": "Paragraphs",
+          "items": []
+        },
+        {
+          "kind": "paragraph",
+          "text": "Use either a gap between paragraphs or a first-line indent. Using both separates them twice.",
           "items": []
         },
         {
           "kind": "list",
           "text": "",
           "items": [
-            "Give each color a clear role.",
-            "Keep the reading measure comfortable.",
-            "Make the next action easy to identify.",
-            "Let a pause separate one idea from the next."
+            "On screens, a gap of one line or slightly less is easy to scan.",
+            "In print and long fiction, an indent keeps the page even.",
+            "Headings sit closer to the text below than to the text above."
           ]
         },
         {
-          "kind": "paragraph",
-          "text": "Constraints make it easier to keep working. If the basic decisions have already been made, each new page does not need a new visual language. A note and an essay can share a family resemblance while keeping their own pace.",
-          "items": []
-        },
-        {
-          "kind": "code",
-          "text": "article {\n  max-width: 65ch;\n  font-family: var(--font-serif);\n  line-height: var(--leading-reading);\n}",
-          "items": []
-        },
-        {
           "kind": "heading",
-          "text": "Returning to the page",
+          "text": "Small screens",
           "items": []
         },
         {
           "kind": "paragraph",
-          "text": "Later, the note becomes useful in a different way. A date places it in time. A short label connects it to another thought. A quotation brings back the voice that first made it worth saving. These details should remain available without interrupting the reading.",
+          "text": "On a phone the screen sets the line length, usually around 20 Chinese characters or 40 Latin letters. Leave the width alone, keep the text at 16 px, and give the margins 16 px so letters do not touch the edge.",
           "items": []
         },
         {
           "kind": "paragraph",
-          "text": "Some entries stay as fragments. Others grow into a longer piece. The system should be comfortable with both. A small observation does not need to become an article to deserve a place.",
-          "items": []
-        },
-        {
-          "kind": "paragraph",
-          "text": "That is the point of a personal design system: not to make everything look identical, but to make it easier to recognize what belongs together. The page can be steady while the work remains open-ended.",
-          "items": []
-        },
-        {
-          "kind": "quote",
-          "text": "A familiar frame. Something unexpected inside.",
-          "items": []
-        },
-        {
-          "kind": "paragraph",
-          "text": "When the next thought arrives, there is already a place for it. The rest can happen at its own pace.",
+          "text": "Test with a real paragraph in every language the page supports. A layout that works in English often feels tight in Chinese.",
           "items": []
         }
       ]
     },
     {
       "id": "resume",
-      "label": "One-page resume",
+      "label": "Resume",
       "title": "Ren Mori",
-      "subtitle": "Designer & frontend developer",
-      "meta": "ILLUSTRATIVE PROFILE \u00b7 AVAILABLE FOR COLLABORATION",
+      "subtitle": "Designer and front-end developer",
+      "meta": "ren@example.com",
       "metrics": [],
       "blocks": [
         {
-          "kind": "paragraph",
-          "text": "I design thoughtful interfaces and build the systems behind them, with a focus on reading, personal tools and accessible interactions.",
-          "items": []
-        },
-        {
           "kind": "heading",
-          "text": "Selected experience",
+          "text": "Experience",
           "items": []
         },
         {
           "kind": "paragraph",
-          "text": "Independent designer \u00b7 2023\u2013present",
+          "text": "Independent designer, 2023 to present",
           "items": []
         },
         {
           "kind": "list",
           "text": "",
           "items": [
-            "Designed and built personal publishing tools with responsive reading layouts.",
-            "Created shared tokens and reusable components for light and dark themes.",
-            "Worked across interaction design, frontend implementation and accessibility."
+            "Designed and built a publishing tool for long articles, including its print styles.",
+            "Replaced hard-coded colors in three projects with one set of shared tokens.",
+            "Tested every form with a keyboard and a screen reader before release."
           ]
         },
         {
           "kind": "paragraph",
-          "text": "Product designer \u00b7 Small Studio \u00b7 2021\u20132023",
+          "text": "Product designer, Small Studio, 2021 to 2023",
           "items": []
         },
         {
           "kind": "list",
           "text": "",
           "items": [
-            "Simplified forms and navigation for a small knowledge platform.",
-            "Documented patterns for content, feedback and keyboard interaction."
+            "Cut the sign-up form from nine fields to four.",
+            "Documented the error messages and keyboard shortcuts for the support team."
           ]
         },
         {
           "kind": "heading",
-          "text": "Selected work",
+          "text": "Projects",
           "items": []
         },
         {
           "kind": "paragraph",
-          "text": "Field Notes \u2014 A personal writing space with a reusable typographic system.",
+          "text": "Field Notes, a site for short notes with one-page printing.",
           "items": []
         },
         {
           "kind": "paragraph",
-          "text": "Small Collections \u2014 A lightweight library for fragments, links and observations.",
+          "text": "Small Collections, a bookmark manager that works offline.",
           "items": []
         },
         {
@@ -172,101 +165,80 @@
           "kind": "list",
           "text": "",
           "items": [
-            "Design: interaction, typography, prototyping, design systems",
-            "Development: TypeScript, React, CSS, accessible HTML",
-            "Practice: documentation, code review, usability testing"
+            "Design: interaction, typography, prototyping",
+            "Development: TypeScript, React, CSS",
+            "Languages: English, Japanese"
           ]
-        },
-        {
-          "kind": "heading",
-          "text": "Contact",
-          "items": []
-        },
-        {
-          "kind": "paragraph",
-          "text": "ren@example.com \u00b7 Portfolio available on request",
-          "items": []
         }
       ]
     },
     {
       "id": "report",
-      "label": "One-page report",
-      "title": "A clearer reading experience",
-      "subtitle": "Design review \u00b7 September",
-      "meta": "PROJECT NOTE / 03 \u00b7 ILLUSTRATIVE DATA",
+      "label": "Report",
+      "title": "September design review",
+      "subtitle": "What changed on the notes, article and collection pages.",
+      "meta": "September 30",
       "metrics": [
         {
           "value": "3",
-          "label": "Page types"
+          "label": "pages updated"
+        },
+        {
+          "value": "11",
+          "label": "issues fixed"
         },
         {
           "value": "2",
-          "label": "Color modes"
-        },
-        {
-          "value": "1",
-          "label": "Shared system"
+          "label": "still open"
         }
       ],
       "blocks": [
         {
           "kind": "heading",
-          "text": "Objective",
+          "text": "Goal",
           "items": []
         },
         {
           "kind": "paragraph",
-          "text": "Make notes, essays and collections feel related while giving each format an appropriate reading rhythm.",
+          "text": "Use one set of colors and type sizes on all three pages, and keep the article page comfortable for long reading.",
           "items": []
         },
         {
           "kind": "heading",
-          "text": "Completed",
+          "text": "Done",
           "items": []
         },
         {
           "kind": "list",
           "text": "",
           "items": [
-            "Established shared color and typography roles.",
-            "Compared a reading layout with an everyday interface layout.",
-            "Added consistent icon actions and explicit feedback."
+            "Moved all colors to shared tokens.",
+            "Limited article lines to 65 characters.",
+            "Added a text label to every status icon."
           ]
         },
         {
           "kind": "heading",
-          "text": "Observation",
+          "text": "Findings",
           "items": []
         },
         {
-          "kind": "quote",
-          "text": "The most useful improvement was a clearer hierarchy, not a larger component library.",
+          "kind": "paragraph",
+          "text": "Long titles broke the collection list on phones: the date was pushed off the screen. The title now wraps and the date moves below it.",
           "items": []
         },
         {
           "kind": "heading",
-          "text": "Next review",
+          "text": "Still open",
           "items": []
         },
         {
           "kind": "list",
           "text": "",
           "items": [
-            "Review long titles and empty collections on narrow screens.",
-            "Check both themes with keyboard navigation.",
-            "Print the document samples and inspect page breaks."
+            "Printed articles sometimes leave one line alone at the top of a page.",
+            "The empty collection page has no button for adding the first link."
           ]
-        },
-        {
-          "kind": "heading",
-          "text": "Decision",
-          "items": []
-        },
-        {
-          "kind": "paragraph",
-          "text": "Keep the shared palette and component shapes. Adjust type scale and spacing by context, with reading comfort as the deciding factor.",
-          "items": []
         }
       ]
     }
