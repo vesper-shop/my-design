@@ -1,0 +1,10 @@
+/* The whole look, for a page without Tailwind. */
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states, utilities;
+@import "@ui-sdk/core/layer.css";
+@import "./fonts.css";
+@import "./tokens.css" layer(theme);
+@import "./base.css" layer(base);
+@import "./global.css" layer(base);
+@import "./surfaces.css" layer(components.shared);
+@import "./shared.css" layer(components.shared);
+@import "./states.css" layer(components.states);

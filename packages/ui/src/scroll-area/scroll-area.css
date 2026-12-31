@@ -1,0 +1,22 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="scroll-area"] {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+  }
+  [data-slot="scroll-area-viewport"] {
+    --scroll-area-overflow-y-start: inherit;
+    --scroll-area-overflow-y-end: inherit;
+
+    flex: 1 1 auto;
+    min-height: 0;
+    mask: linear-gradient(
+      transparent,
+      black min(24px, var(--scroll-area-overflow-y-start)),
+      black calc(100% - min(24px, var(--scroll-area-overflow-y-end))),
+      transparent
+    );
+  }
+}

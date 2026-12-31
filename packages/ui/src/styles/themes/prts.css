@@ -1,0 +1,102 @@
+/* PRTS: square gray panels, hatching and dark title bars */
+@import "./shared.css";
+
+@font-face {
+  font-family: "Oswald Variable";
+  src: url("../../fonts/oswald-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-theme="prts"] {
+  --color-background: light-dark(#dcdcdf, #1d1d1f);
+  --color-surface: light-dark(#f7f7f8, #2a2b2e);
+  --color-muted: light-dark(#d3d3d7, #3a3b3e);
+  --color-border: light-dark(#c0c0c4, #4b4c50);
+  --color-border-strong: light-dark(#8a8a8d, #7d7d80);
+  --color-foreground: light-dark(#262b2c, #ececee);
+  --color-muted-foreground: light-dark(#505354, #adafb2);
+  --color-primary: light-dark(#0d7cab, #0d7cab);
+  --color-primary-foreground: light-dark(#ffffff, #ffffff);
+  --color-accent: light-dark(#0e6d92, #3fb8ea);
+  --color-success: light-dark(#3f5f00, #a5d63c);
+  --color-warning: light-dark(#6f5200, #ffd200);
+  --color-error: light-dark(#8b1020, #ff8b96);
+  --plate-lift: 0 2px 5px rgb(0 0 0 / 0.2);
+  --plate: #313131;
+  --plate-hover: #4b4c50;
+  --plate-foreground: #ffffff;
+  --plate-shadow: 0 2px 0 rgb(0 0 0 / 0.35);
+  --title-bar: linear-gradient(90deg, #2f3d48 60%, #3a3d42);
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-full: 0;
+  --font-sans:
+    "Oswald Variable", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --hatch: repeating-linear-gradient(
+    -45deg,
+    rgb(0 0 0 / 0.05) 0,
+    rgb(0 0 0 / 0.05) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+@scope ([data-theme="prts"]) to ([data-theme]) {
+  :scope {
+    background-image: var(--hatch);
+  }
+  [data-slot="card"] {
+    overflow: hidden;
+    box-shadow: var(--plate-lift);
+  }
+  [data-slot="card"] > [data-slot="card-header"] {
+    margin: -24px -24px 0;
+    padding: 10px 24px;
+    background: var(--title-bar);
+    color: var(--plate-foreground);
+  }
+  [data-slot="card"] > [data-slot="card-header"] > [data-slot="card-description"] {
+    color: color-mix(in srgb, var(--plate-foreground) 75%, transparent);
+  }
+  [data-slot="button"]:not([data-variant="ghost"], [data-variant="link"]) {
+    border: 0;
+    box-shadow: var(--plate-shadow);
+  }
+  [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]) {
+    --button-color: var(--plate-foreground);
+    --button-face: var(--plate);
+    --button-face-hover: var(--plate-hover);
+  }
+  [data-slot="button"]:active {
+    box-shadow: none;
+    translate: 0 2px;
+  }
+  [data-slot="tabs-list"] {
+    gap: 4px;
+    border: 0;
+  }
+  [data-slot="tabs-tab"] {
+    background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  }
+  [data-slot="tabs-tab"][data-selected] {
+    background: var(--color-surface);
+  }
+  [data-slot="tabs-indicator"] {
+    height: 3px;
+    background: var(--color-accent);
+  }
+  [data-slot="slider-track"] {
+    height: 4px;
+  }
+  [data-slot="slider-thumb"] {
+    width: 14px;
+    height: 24px;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--shadow-color) 30%, transparent);
+  }
+}

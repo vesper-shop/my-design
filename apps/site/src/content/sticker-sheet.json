@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "telegram": "https://t.me/addstickers/vesper_v1_by_Vesper1234_bot",
+  "sheet": {
+    "src": "qiye-stickers-sheet.png",
+    "width": 1024,
+    "height": 1536
+  },
+  "items": [
+    {
+      "id": "sticker-01",
+      "emoji": "👋",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 270,
+        "height": 257
+      }
+    },
+    {
+      "id": "sticker-02",
+      "emoji": "👀",
+      "crop": {
+        "x": 270,
+        "y": 0,
+        "width": 251,
+        "height": 257
+      }
+    },
+    {
+      "id": "sticker-03",
+      "emoji": "👌",
+      "crop": {
+        "x": 521,
+        "y": 0,
+        "width": 260,
+        "height": 257
+      }
+    },
+    {
+      "id": "sticker-04",
+      "emoji": "🙏",
+      "crop": {
+        "x": 781,
+        "y": 0,
+        "width": 243,
+        "height": 257
+      }
+    },
+    {
+      "id": "sticker-05",
+      "emoji": "👍",
+      "crop": {
+        "x": 0,
+        "y": 257,
+        "width": 270,
+        "height": 256
+      }
+    },
+    {
+      "id": "sticker-06",
+      "emoji": "💡",
+      "crop": {
+        "x": 270,
+        "y": 257,
+        "width": 251,
+        "height": 256
+      }
+    },
+    {
+      "id": "sticker-07",
+      "emoji": "😮",
+      "crop": {
+        "x": 521,
+        "y": 257,
+        "width": 260,
+        "height": 256
+      }
+    },
+    {
+      "id": "sticker-08",
+      "emoji": "🤩",
+      "crop": {
+        "x": 781,
+        "y": 257,
+        "width": 243,
+        "height": 256
+      }
+    },
+    {
+      "id": "sticker-09",
+      "emoji": "🎮",
+      "crop": {
+        "x": 0,
+        "y": 513,
+        "width": 270,
+        "height": 251
+      }
+    },
+    {
+      "id": "sticker-10",
+      "emoji": "🥺",
+      "crop": {
+        "x": 270,
+        "y": 513,
+        "width": 251,
+        "height": 251
+      }
+    },
+    {
+      "id": "sticker-11",
+      "emoji": "🥶",
+      "crop": {
+        "x": 521,
+        "y": 513,
+        "width": 260,
+        "height": 251
+      }
+    },
+    {
+      "id": "sticker-12",
+      "emoji": "😱",
+      "crop": {
+        "x": 781,
+        "y": 513,
+        "width": 243,
+        "height": 251
+      }
+    },
+    {
+      "id": "sticker-13",
+      "emoji": "🎉",
+      "crop": {
+        "x": 0,
+        "y": 764,
+        "width": 270,
+        "height": 252
+      }
+    },
+    {
+      "id": "sticker-14",
+      "emoji": "👏",
+      "crop": {
+        "x": 270,
+        "y": 764,
+        "width": 251,
+        "height": 252
+      }
+    },
+    {
+      "id": "sticker-15",
+      "emoji": "😅",
+      "crop": {
+        "x": 521,
+        "y": 764,
+        "width": 260,
+        "height": 252
+      }
+    },
+    {
+      "id": "sticker-16",
+      "emoji": "🍉",
+      "crop": {
+        "x": 781,
+        "y": 764,
+        "width": 243,
+        "height": 252
+      }
+    },
+    {
+      "id": "sticker-17",
+      "emoji": "💻",
+      "crop": {
+        "x": 0,
+        "y": 1016,
+        "width": 270,
+        "height": 231
+      }
+    },
+    {
+      "id": "sticker-18",
+      "emoji": "😩",
+      "crop": {
+        "x": 270,
+        "y": 1016,
+        "width": 251,
+        "height": 231
+      }
+    },
+    {
+      "id": "sticker-19",
+      "emoji": "🍚",
+      "crop": {
+        "x": 521,
+        "y": 1016,
+        "width": 253,
+        "height": 231
+      }
+    },
+    {
+      "id": "sticker-20",
+      "emoji": "🏃",
+      "crop": {
+        "x": 774,
+        "y": 1016,
+        "width": 250,
+        "height": 231
+      }
+    },
+    {
+      "id": "sticker-21",
+      "emoji": "💪",
+      "crop": {
+        "x": 0,
+        "y": 1247,
+        "width": 270,
+        "height": 289
+      }
+    },
+    {
+      "id": "sticker-22",
+      "emoji": "😴",
+      "crop": {
+        "x": 270,
+        "y": 1247,
+        "width": 251,
+        "height": 289
+      }
+    },
+    {
+      "id": "sticker-23",
+      "emoji": "🍵",
+      "crop": {
+        "x": 521,
+        "y": 1247,
+        "width": 253,
+        "height": 289
+      }
+    },
+    {
+      "id": "sticker-24",
+      "emoji": "🤔",
+      "crop": {
+        "x": 774,
+        "y": 1247,
+        "width": 250,
+        "height": 289
+      }
+    }
+  ]
+}

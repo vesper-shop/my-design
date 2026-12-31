@@ -1,0 +1,49 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="field"] {
+    position: relative;
+    display: grid;
+    gap: 6px;
+  }
+  [data-slot="field"][data-orientation="horizontal"] {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 2px 10px;
+  }
+  [data-slot="field"][data-orientation="horizontal"]:has(> [data-slot="switch"]) {
+    grid-template-columns: 1fr auto;
+  }
+  [data-slot="field"][data-orientation="horizontal"]:not(:has(> [data-slot="switch"]))
+    > :is([data-slot="field-description"], [data-slot="field-error"]) {
+    grid-column: 2;
+  }
+  [data-slot="field-label"],
+  [data-slot="field-legend"] {
+    width: fit-content;
+    padding: 0;
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+  [data-slot="field-legend"] {
+    margin-bottom: 8px;
+  }
+  [data-slot="field-label"][data-disabled] {
+    color: var(--color-muted-foreground);
+  }
+  /* The reason takes the place of the hint. */
+  [data-slot="field"]:has(> [data-slot="field-error"]) > [data-slot="field-description"] {
+    display: none;
+  }
+  [data-slot="field-set"] {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  [data-slot="field-group"] {
+    display: grid;
+    gap: 16px;
+  }
+}

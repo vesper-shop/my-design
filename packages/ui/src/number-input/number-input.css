@@ -1,0 +1,40 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="number-input-group"] {
+    display: grid;
+    grid-template-columns: 34px 1fr 34px;
+    width: 9rem;
+    min-height: var(--control-height);
+    border-radius: var(--radius-md);
+  }
+  [data-slot="number-input-control"] {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: var(--text-body)/var(--leading-small) var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  :is([data-slot="number-input-decrement"], [data-slot="number-input-increment"]) {
+    display: grid;
+    place-items: center;
+    margin: 2px;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius-md) - 3px);
+    background: none;
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+  }
+  :is([data-slot="number-input-decrement"], [data-slot="number-input-increment"]):hover {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+  }
+  :is([data-slot="number-input-decrement"], [data-slot="number-input-increment"]) svg {
+    width: 14px;
+    height: 14px;
+  }
+}

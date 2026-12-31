@@ -1,0 +1,60 @@
+/* Layers that hold content */
+.panel,
+[data-slot="card"],
+[data-slot="alert"],
+[data-slot="code-block"],
+[data-slot="command"],
+[data-slot="toast"],
+[data-slot="hover-card-content"],
+[data-slot="combobox-content"],
+[data-slot="trigger-menu-content"],
+[data-slot="navigation-menu-viewport"],
+[data-slot="drawer-content"],
+[data-slot="popover-content"],
+[data-slot="menu-content"],
+[data-slot="select-content"],
+[data-slot="date-picker-content"],
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"] {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}
+.panel,
+[data-slot="card"] {
+  padding: 24px;
+}
+@supports (corner-shape: squircle) {
+  .panel,
+  [data-slot="card"],
+  [data-slot="dialog-content"]:not([data-presentation="sheet"]),
+  [data-slot="alert-dialog-content"] {
+    corner-shape: squircle;
+  }
+  .panel,
+  [data-slot="card"] {
+    border-radius: calc(var(--radius-lg) * 1.5);
+  }
+}
+
+/* Things to fill or choose from */
+[data-slot="select-trigger"],
+[data-slot="combobox-input"],
+[data-slot="combobox-chips"],
+[data-slot="otp-input-slot"],
+[data-slot="input"],
+[data-slot="textarea"],
+[data-slot="input-group"],
+[data-slot="number-input-group"],
+[data-slot="date-picker"],
+[data-slot="menubar"] {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+[data-slot="checkbox"],
+[data-slot="radio"] {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+}

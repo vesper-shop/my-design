@@ -1,0 +1,104 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="button"] {
+    --button-height: var(--control-height);
+    --button-space: 16px;
+    --button-text: var(--text-small);
+    --button-color: var(--color-foreground);
+    --button-edge: transparent;
+    --button-face: transparent;
+    --button-face-hover: transparent;
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--button-height);
+    padding: 0 var(--button-space);
+    border: 1px solid var(--button-edge);
+    border-radius: var(--radius-md);
+    background: var(--button-face);
+    color: var(--button-color);
+    font: var(--weight-medium) var(--button-text)/var(--leading-small) var(--font-sans);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+  [data-slot="button"]:is(:hover, :active, [data-open], [aria-pressed="true"]) {
+    background: var(--button-face-hover);
+  }
+  [data-slot="button"][data-variant="default"] {
+    --button-color: var(--color-primary-foreground);
+    --button-face: var(--color-primary);
+    --button-face-hover: var(--color-primary-hover);
+  }
+  [data-slot="button"]:is([data-variant="outline"], [data-variant="destructive"]) {
+    --button-edge: var(--color-border);
+    --button-face: var(--color-surface);
+    --button-face-hover: var(--color-muted);
+  }
+  [data-slot="button"][data-variant="secondary"] {
+    --button-face: var(--color-muted);
+    --button-face-hover: var(--color-border);
+  }
+  [data-slot="button"][data-variant="destructive"] {
+    --button-color: var(--color-error);
+  }
+  [data-slot="button"][data-variant="ghost"] {
+    --button-face-hover: var(--color-muted);
+  }
+  [data-slot="button"][data-variant="link"] {
+    --button-color: var(--color-muted-foreground);
+  }
+  [data-slot="button"][data-variant="link"]:hover {
+    --button-color: var(--color-foreground);
+    text-decoration: underline;
+  }
+  [data-slot="button"][data-size="sm"] {
+    --button-height: 32px;
+    --button-space: 12px;
+    --button-text: var(--text-caption);
+  }
+  [data-slot="button"][data-size="lg"] {
+    --button-height: max(40px, var(--control-height));
+    --button-space: 24px;
+    --button-text: var(--text-reading);
+  }
+  [data-slot="button"][data-size^="icon"] {
+    --button-space: 0;
+    width: var(--button-height);
+  }
+  [data-slot="button"][data-size="icon-sm"] {
+    --button-height: 32px;
+  }
+  [data-slot="button"][data-size="icon"] svg[width="24"] {
+    width: 18px;
+    height: 18px;
+  }
+  [data-slot="button"]:not([data-size^="icon"]):has(> svg:first-child) {
+    padding-left: 12px;
+  }
+  [data-slot="button"]:not([data-size^="icon"]):has(> svg:last-child) {
+    padding-right: 12px;
+  }
+  [data-slot="button"][data-disabled] {
+    pointer-events: none;
+  }
+  [data-slot="button"][data-pending] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  /* Closes the dialog or drawer it sits in. */
+  [data-slot="button"][data-corner] {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+}

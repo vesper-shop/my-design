@@ -1,0 +1,78 @@
+/* Ghostly Grove: dark teal, thin straight frames and a cyan glow */
+@import "./shared.css";
+
+[data-theme="ghostly-grove"] {
+  --color-background: light-dark(#eef3f5, #10141a);
+  --color-surface: light-dark(#ffffff, #1b1c23);
+  --color-muted: light-dark(#e3eaed, #262932);
+  --color-border: light-dark(#c3ccd0, #3b3e44);
+  --color-border-strong: light-dark(#6f7c82, #80878b);
+  --color-foreground: light-dark(#16303d, #d7e8f2);
+  --color-muted-foreground: light-dark(#4f6266, #93a6a9);
+  --color-primary: light-dark(#0f7480, #216985);
+  --color-primary-foreground: light-dark(#ffffff, #f4fbfc);
+  --color-accent: light-dark(#0b7f7a, #6efff8);
+  --color-success: light-dark(#23704a, #7ed6a5);
+  --color-warning: light-dark(#7d5a0c, #e5c67b);
+  --color-error: light-dark(#b23434, #f08080);
+  --panel: linear-gradient(90deg, #216985, #245c79);
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --font-sans: system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --mist: light-dark(rgb(120 200 215 / 0.35), rgb(24 90 108 / 0.55));
+  --hexagons: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='48'><path d='M14 0v8L0 16v16l14 8v8M14 8l14 8v16l-14 8' fill='none' stroke='white' stroke-opacity='.2'/></svg>");
+}
+@scope ([data-theme="ghostly-grove"]) to ([data-theme]) {
+  :scope {
+    background-image: linear-gradient(var(--mist), transparent 22rem);
+  }
+  [data-slot="card"]:hover {
+    border-color: var(--color-border-strong);
+  }
+  :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    color: var(--color-accent);
+  }
+  [data-slot="dialog-content"] {
+    border-left: 5px solid var(--color-accent);
+  }
+  [data-slot="button"][data-variant="default"] {
+    --button-edge: var(--color-accent);
+    --button-face: var(--panel);
+    --button-face-hover: var(--panel);
+  }
+  [data-slot="button"][data-variant="default"]:hover {
+    box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+  [data-slot="button"][data-variant="ghost"] {
+    --button-color: var(--color-accent);
+  }
+  [data-slot="tabs-list"] {
+    gap: 10px;
+    border: 0;
+  }
+  [data-slot="tabs-tab"] {
+    min-width: 8rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  [data-slot="tabs-tab"]:hover {
+    border-color: var(--color-accent);
+  }
+  [data-slot="tabs-tab"][data-selected] {
+    border-color: var(--color-accent);
+    background:
+      var(--hexagons) right / auto,
+      var(--panel);
+    color: var(--color-primary-foreground);
+  }
+  [data-slot="tabs-indicator"] {
+    display: none;
+  }
+  :is([data-slot="progress-indicator"], [data-slot="slider-indicator"]) {
+    background: var(--color-accent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent) 50%, transparent);
+  }
+}

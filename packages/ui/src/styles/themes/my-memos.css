@@ -1,0 +1,74 @@
+/* My Memos: warm paper, sappanwood red and a short line under each title */
+@import "./shared.css";
+
+[data-theme="my-memos"] {
+  --color-background: light-dark(#faf7eb, #1a1917);
+  --color-surface: light-dark(#faf7eb, #1a1917);
+  --color-muted: light-dark(#f5f2ec, #242220);
+  --color-border: light-dark(#e8e0d0, #332f2c);
+  --color-border-strong: light-dark(#d4c5a9, #46413d);
+  --color-foreground: light-dark(#1a1a1a, #e6e3dc);
+  --color-muted-foreground: light-dark(#726e69, #9a948d);
+  --color-primary: light-dark(#963c5a, #d8a0b2);
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 85%, var(--color-background));
+  --color-primary-foreground: light-dark(#faf7eb, #1a1917);
+  --color-accent: light-dark(#963c5a, #d8a0b2);
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
+  --color-success: light-dark(#4d5e38, #a8b890);
+  --color-warning: light-dark(#7a5520, #d4b88e);
+  --color-error: light-dark(#a03030, #d66e6e);
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+  --radius-xl: 10px;
+  --shadow-md: 0 4px 8px -2px color-mix(in srgb, var(--shadow-color) 8%, transparent);
+  --shadow-lg: 0 10px 20px -4px color-mix(in srgb, var(--shadow-color) 12%, transparent);
+}
+@scope ([data-theme="my-memos"]) to ([data-theme]) {
+  :is(h1, [data-slot="card-title"]) {
+    font-family: var(--font-serif);
+    font-weight: var(--weight-strong);
+  }
+  :is(h1, [data-slot="card-title"])::after {
+    display: block;
+    width: 32px;
+    height: 2px;
+    margin-block: 6px;
+    border-radius: var(--radius-xs);
+    background: var(--color-accent);
+    content: "";
+  }
+  [data-slot="button"][data-variant="secondary"] {
+    --button-edge: var(--color-border);
+  }
+  [data-slot="button"][data-variant="destructive"] {
+    --button-edge: color-mix(in srgb, var(--color-error) 40%, transparent);
+    --button-face-hover: color-mix(in srgb, var(--color-error) 10%, transparent);
+  }
+  [data-slot="button"][data-variant="link"] {
+    --button-color: var(--color-accent);
+  }
+  [data-slot="badge"][data-variant="outline"] {
+    --badge-color: var(--color-accent);
+    --badge-edge: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+  [data-slot="toggle"][aria-pressed="true"] {
+    --toggle-color: var(--color-accent);
+    --toggle-face: var(--color-accent-soft);
+  }
+  [data-slot="heatmap-day"] {
+    --heatmap-empty: var(--color-border);
+  }
+  [data-slot="segmented-control"] {
+    padding: 0;
+    background: none;
+  }
+  [data-slot="segmented-control-item"][data-checked] {
+    color: var(--color-accent);
+  }
+  [data-slot="segmented-control-indicator"] {
+    border-radius: var(--radius-md);
+    background: var(--color-accent-soft);
+  }
+}

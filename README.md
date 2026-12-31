@@ -1,8 +1,8 @@
 # My Design
 
-A bilingual design guide and component library built with React, TypeScript, Vite+ and [UI SDK](https://ui-sdk.dev).
+A bilingual design guide, component library and sticker page built with Solid 2, TypeScript, Vite+ and [UI SDK](https://ui-sdk.dev).
 
-`design.kawa.ee` serves the guide, and `design.kawa.ee/components/` the components.
+`design.kawa.ee` serves the guide, `/components/` the components, `/themes/` five looks for them, and `/stickers/` Vesper's stickers and character notes.
 
 ## Development
 
@@ -24,23 +24,26 @@ pnpm run dev
 | `pnpm run perf`          | Lighthouse budgets on the live site; needs the global `lhci` (`npm:@lhci/cli`) |
 | `pnpm run preview`       | Preview the production build                                                   |
 
-| Folder               | Content                                       |
-| -------------------- | --------------------------------------------- |
-| `src/components/ui/` | The components                                |
-| `src/demos/`         | Their examples                                |
-| `src/components/`    | The pages of this site                        |
-| `src/content/`       | Copy in both languages and the component list |
-| `src/lib/`           | Routing, language, theme and page metadata    |
-| `src/styles/`        | Tokens, components and page layout            |
-| `tests/`             | Unit and browser tests                        |
+| Folder                    | Content                                          |
+| ------------------------- | ------------------------------------------------ |
+| `packages/ui/src/<id>/`   | One component: code, style, documentation, demos |
+| `packages/ui/src/styles/` | Tokens, fonts, base styles, themes               |
+| `apps/site/src/`          | Pages and copy in both languages                 |
+| `apps/site/art/`          | Source art of the stickers page                  |
+| `apps/site/scripts/`      | Sticker images, sharing images, Telegram export  |
+| `apps/site/tests/`        | Unit and browser tests                           |
 
-To use a component in another project, install `@ui-sdk/react`, `lucide-react` and the three `@fontsource-variable` packages. Then copy its file, the files it imports and `src/styles/` without `showcase.css` and `examples.css`, which belong to this site.
+`packages/ui` is the npm package `@my-design/ui`; its [README](packages/ui/README.md) shows how to install it. `pnpm pack` there builds compiled types, JSX for the Solid compiler and the styles, without documentation or demos. The package is MIT licensed; the art and stickers are not part of it. It is not published yet.
 
 See [AGENTS.md](AGENTS.md) for contribution rules and [docs/DESIGN.md](docs/DESIGN.md) for the design contract. The `commit-ci` workflow checks, tests and builds pull requests.
 
 ## Sharing assets
 
-Images, icons and the sitemap are committed under `public/`. `icon-512.png` is the source of the avatar and the smaller icons. After changing it, the page titles or the component list, run `pnpm run og` locally and commit the generated files. Install Chromium once with `pnpm exec playwright install --only-shell chromium`. Deployment builds use the committed assets directly.
+Images, icons and the sitemap are committed under `apps/site/public/`. `icon-512.png` is the source of the avatar and the smaller icons. After changing it, the page titles or the component list, run `pnpm run og` locally and commit the generated files. Install Chromium once with `pnpm exec playwright install --only-shell chromium`. The images of the stickers page are generated from `apps/site/art/` on every build and are not committed.
+
+## Telegram stickers
+
+In `apps/site`, `pnpm run telegram` exports the current set as 512 px PNGs. `pnpm run telegram:publish` also creates the set with the Bot API; copy `.env.example` to `.env` and fill it in first. The `version` in `src/content/sticker-sheet.json` keeps each set apart.
 
 ## Deployment
 

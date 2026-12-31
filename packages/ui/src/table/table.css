@@ -1,0 +1,33 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="table-container"] {
+    width: 100%;
+    overflow-x: auto;
+  }
+  [data-slot="table"] {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+  }
+  [data-slot="table"] :is(th, td) {
+    padding: 10px 24px 10px 0;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: baseline;
+  }
+  [data-slot="table"] :is(th, td):last-child {
+    padding-right: 0;
+  }
+  [data-slot="table"] th {
+    font-weight: var(--weight-medium);
+  }
+  [data-slot="table"] thead th {
+    color: var(--color-muted-foreground);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-regular);
+  }
+  [data-slot="table"] td code {
+    white-space: nowrap;
+  }
+}

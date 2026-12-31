@@ -1,0 +1,12 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="collapsible-trigger"] svg {
+    transition: rotate var(--duration-base) var(--ease-out);
+  }
+  [data-slot="collapsible-trigger"][data-open] svg {
+    rotate: 90deg;
+  }
+  [data-slot="collapsible-panel"] {
+    padding: 4px 8px 8px 32px;
+  }
+}

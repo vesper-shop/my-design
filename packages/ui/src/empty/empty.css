@@ -1,0 +1,23 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="empty"] {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    width: 100%;
+    padding: 32px 16px;
+    text-align: center;
+  }
+  [data-slot="empty"] > svg {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 8px;
+    color: var(--color-muted-foreground);
+  }
+  [data-slot="empty-title"] {
+    font-weight: var(--weight-medium);
+  }
+  [data-slot="empty"] > [data-slot="button"] {
+    margin-top: 16px;
+  }
+}

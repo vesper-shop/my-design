@@ -1,0 +1,16 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="tooltip-content"] {
+    max-width: 18rem;
+    padding: 6px 10px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-size: var(--text-caption);
+    line-height: var(--leading-small);
+  }
+  [data-slot="tooltip-shortcut"] {
+    padding-left: 8px;
+    color: inherit;
+  }
+}

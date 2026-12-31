@@ -1,0 +1,15 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="skeleton"] {
+    display: block;
+    height: 14px;
+    border-radius: var(--radius-xs);
+    background: var(--color-border);
+    animation: skeleton-pulse 1s ease-in-out infinite alternate;
+  }
+  @keyframes skeleton-pulse {
+    to {
+      background: var(--color-muted);
+    }
+  }
+}

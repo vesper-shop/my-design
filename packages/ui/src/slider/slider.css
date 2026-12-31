@@ -1,0 +1,41 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="slider"] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 6px;
+    width: 100%;
+    font-size: var(--text-small);
+  }
+  [data-slot="slider-value"] {
+    color: var(--color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  [data-slot="slider-control"] {
+    display: grid;
+    grid-column: 1 / -1;
+    align-items: center;
+    height: 28px;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  [data-slot="slider-track"] {
+    position: relative;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: var(--color-border);
+  }
+  [data-slot="slider-indicator"] {
+    height: 100%;
+    border-radius: inherit;
+  }
+  [data-slot="slider-thumb"] {
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-full);
+  }
+  [data-slot="slider-thumb"]:has(:focus-visible) {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}

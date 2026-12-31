@@ -1,0 +1,27 @@
+{
+  "labels": {
+    "title": "组件",
+    "description": "行为来自 UI SDK，命名照 shadcn/ui，外观用这套设计系统的 token。",
+    "imageAlt": "My Design 分享卡，印有作者头像和标题：",
+    "search": "搜索组件",
+    "clear": "清空搜索",
+    "noResults": "没有找到组件。",
+    "usage": "用法",
+    "props": "属性",
+    "noProps": "没有自己的属性，可以传所渲染元素的原生属性。",
+    "prop": "属性",
+    "type": "类型",
+    "default": "默认值",
+    "about": "说明",
+    "source": "源码",
+    "docs": "UI SDK 文档",
+    "more": "其他组件"
+  },
+  "groups": {
+    "actions": "操作",
+    "forms": "表单",
+    "feedback": "反馈",
+    "display": "内容",
+    "navigation": "导航"
+  }
+}

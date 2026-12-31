@@ -1,0 +1,81 @@
+/* What the components rely on, whatever else sets the page up. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  scrollbar-width: none;
+}
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font: var(--text-body)/var(--leading-body) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] {
+  display: none !important;
+}
+/* 24 is what an icon gets when it is given no size. */
+svg.lucide[width="24"] {
+  width: 16px;
+  height: 16px;
+}
+svg.lucide {
+  flex-shrink: 0;
+  stroke-width: 1.75;
+}
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-foreground);
+}
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+/* The new theme spreads in a circle from the pressed button. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 500ms ease-in-out;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(
+      hypot(
+          max(var(--reveal-x), 100vw - var(--reveal-x)),
+          max(var(--reveal-y), 100vh - var(--reveal-y))
+        )
+        at var(--reveal-x) var(--reveal-y)
+    );
+  }
+}
+
+@media (forced-colors: active) {
+  * {
+    scrollbar-width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

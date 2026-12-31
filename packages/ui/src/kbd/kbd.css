@@ -1,0 +1,12 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="kbd"] {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 5px;
+    border-radius: var(--radius-sm);
+    background: var(--color-muted);
+    font: var(--text-caption)/1.6 var(--font-mono);
+    text-align: center;
+  }
+}

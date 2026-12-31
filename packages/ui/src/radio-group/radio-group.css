@@ -1,0 +1,31 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="radio-group"] {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+  }
+  [data-slot="radio-group"] > label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--row-height);
+    cursor: pointer;
+  }
+  [data-slot="radio"] {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+  }
+  [data-slot="radio-indicator"] {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: currentColor;
+  }
+}

@@ -1,0 +1,17 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="tree-item"] {
+    outline: 0;
+  }
+  [data-slot="tree-indicator"] svg {
+    transition: rotate var(--duration-base) var(--ease-out);
+  }
+  [data-slot="tree-indicator"][data-expanded] svg {
+    rotate: 90deg;
+  }
+  [data-slot="tree-group"] {
+    margin-left: 15px;
+    padding-left: 8px;
+    border-left: 1px solid var(--color-border);
+  }
+}

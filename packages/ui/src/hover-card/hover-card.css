@@ -1,0 +1,10 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="hover-card-content"] {
+    display: grid;
+    gap: 4px;
+    width: 18rem;
+    max-width: calc(100vw - 2rem);
+    padding: 16px;
+  }
+}

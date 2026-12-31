@@ -1,0 +1,21 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="button-group"] {
+    display: inline-flex;
+  }
+  [data-slot="button-group"] > [data-slot="button"]:focus-visible {
+    z-index: 1;
+  }
+  [data-slot="button-group"] > [data-slot="button"]:not(:first-of-type) {
+    margin-left: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  [data-slot="button-group"] > [data-slot="button"]:not(:last-of-type) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  [data-slot="button-group"] > [data-variant="default"]:not(:first-of-type) {
+    margin-left: 1px;
+  }
+}

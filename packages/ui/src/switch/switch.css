@@ -1,0 +1,27 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="switch"] {
+    flex-shrink: 0;
+    width: 40px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-border-strong);
+    color: var(--color-primary-foreground);
+    cursor: pointer;
+  }
+  [data-slot="switch-thumb"] {
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin: 2px;
+    border-radius: inherit;
+    background: var(--color-surface);
+    transition: translate var(--duration-base) var(--ease-in-out);
+  }
+  [data-slot="switch-thumb"][data-checked] {
+    translate: 16px;
+    background: var(--color-primary-foreground);
+  }
+}

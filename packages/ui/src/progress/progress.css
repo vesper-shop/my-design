@@ -1,0 +1,35 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="progress"] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    width: 100%;
+    font-size: var(--text-small);
+  }
+  [data-slot="progress-value"] {
+    color: var(--color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  [data-slot="progress-track"] {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--color-border);
+    overflow: hidden;
+  }
+  [data-slot="progress-indicator"] {
+    height: 100%;
+    border-radius: inherit;
+    transition: width var(--duration-slow) var(--ease-out);
+  }
+  [data-slot="progress-indicator"][data-indeterminate] {
+    width: 30%;
+    animation: progress-slide 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes progress-slide {
+    to {
+      margin-left: 70%;
+    }
+  }
+}

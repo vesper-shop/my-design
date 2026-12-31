@@ -1,0 +1,7 @@
+/* Every look. Set data-theme on the page, or on one part of it.
+   A look gives its raw colors in its token block only. Its rules set component tokens. */
+@import "./themes/my-memos.css";
+@import "./themes/inter-knot.css";
+@import "./themes/ghostly-grove.css";
+@import "./themes/furbobo-gossip.css";
+@import "./themes/prts.css";

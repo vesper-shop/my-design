@@ -1,0 +1,44 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="toggle-group"] {
+    display: inline-flex;
+    gap: 6px;
+  }
+  [data-slot="toggle"] {
+    --toggle-color: var(--color-muted-foreground);
+    --toggle-face: var(--color-surface);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: var(--control-height);
+    min-height: var(--control-height);
+    padding: 0 9px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--toggle-face);
+    color: var(--toggle-color);
+    cursor: pointer;
+  }
+  [data-slot="toggle"]:not([aria-label]) {
+    padding-inline: 12px 16px;
+  }
+  [data-slot="toggle"]:hover {
+    --toggle-face: var(--color-muted);
+  }
+  [data-slot="toggle"][aria-pressed="true"] {
+    --toggle-color: var(--color-foreground);
+    --toggle-face: var(--color-muted);
+  }
+  [data-slot="toggle-icon"] {
+    display: grid;
+  }
+  [data-slot="toggle-icon"] svg {
+    width: 16px;
+    height: 16px;
+  }
+  [data-slot="toggle"][aria-pressed="true"] svg {
+    stroke-width: 2.5;
+  }
+}

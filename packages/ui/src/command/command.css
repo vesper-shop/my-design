@@ -1,0 +1,37 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="command"] {
+    overflow: hidden;
+  }
+  [data-slot="command-search"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 12px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  [data-slot="command-search"] svg {
+    color: var(--color-muted-foreground);
+  }
+  [data-slot="command-input"] {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: var(--text-body) var(--font-sans);
+  }
+  [data-slot="command-list"] {
+    max-height: 18rem;
+    padding: 4px;
+    overflow-y: auto;
+  }
+  [data-slot="command-empty"]:not(:empty) {
+    padding: 16px;
+    color: var(--color-muted-foreground);
+    font-size: var(--text-small);
+  }
+}

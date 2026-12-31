@@ -1,0 +1,37 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  /* The chosen values of a Combobox are tags as well. */
+  [data-slot="tag"],
+  [data-slot="combobox-chip"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 26px;
+    padding-left: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+  [data-slot="tag-remove"],
+  [data-slot="combobox-chip-remove"] {
+    display: grid;
+    align-self: stretch;
+    place-items: center;
+    width: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+  }
+  :is([data-slot="tag-remove"], [data-slot="combobox-chip-remove"]):hover {
+    color: var(--color-foreground);
+  }
+  :is([data-slot="tag-remove"], [data-slot="combobox-chip-remove"]) svg {
+    width: 12px;
+    height: 12px;
+  }
+}

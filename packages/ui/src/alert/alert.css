@@ -1,0 +1,26 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="alert"] {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px;
+    font-size: var(--text-small);
+  }
+  [data-slot="alert"][data-tone="info"] {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+  }
+  [data-slot="alert"]:not([data-tone="info"]) {
+    border-color: color-mix(in srgb, currentColor 30%, transparent);
+    background: color-mix(in srgb, currentColor 8%, var(--color-surface));
+  }
+  [data-slot="alert"] > svg {
+    margin-top: 0.2em;
+  }
+  [data-slot="alert-title"] {
+    font-weight: var(--weight-medium);
+  }
+  [data-slot="alert-description"] {
+    color: inherit;
+  }
+}

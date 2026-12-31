@@ -1,0 +1,84 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  /* An alert dialog has the same parts under its own names. */
+  [data-slot="dialog-backdrop"],
+  [data-slot="alert-dialog-backdrop"] {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--scrim);
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"] {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    gap: 16px;
+    width: min(30rem, 100% - 2rem);
+    height: fit-content;
+    max-height: calc(100dvh - 3rem);
+    margin: auto;
+    padding: 24px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--radius-xl);
+    outline: 0;
+    box-shadow: var(--shadow-lg);
+    font: var(--text-body)/var(--leading-body) var(--font-sans);
+    text-align: start;
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+  }
+  :is([data-slot$="dialog-backdrop"], [data-slot$="dialog-content"]):is(
+    [data-starting-style],
+    [data-ending-style]
+  ) {
+    opacity: 0;
+  }
+  [data-slot$="dialog-content"]:not([data-presentation="sheet"])[data-starting-style] {
+    transform: translateY(12px);
+  }
+  [data-slot="dialog-content"][data-size="reading"] {
+    width: min(var(--measure) + 50px, 100% - 2rem);
+    font-size: var(--text-reading);
+    line-height: var(--leading-reading);
+  }
+  [data-slot="dialog-content"][data-presentation="sheet"] {
+    inset: auto;
+    align-self: center;
+    width: min(36rem, 100%);
+    max-height: 80dvh;
+    margin-block: 0;
+    border-bottom: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    /* Fills the gap when the sheet is dragged past its edge. */
+    box-shadow:
+      0 2rem 0 var(--color-surface),
+      0 4rem 0 var(--color-surface),
+      var(--shadow-lg);
+  }
+  [data-slot="dialog-header"] {
+    display: grid;
+    gap: 4px;
+  }
+  [data-slot="dialog-content"] > [data-slot="dialog-header"] {
+    padding-right: 32px;
+  }
+  [data-size="reading"] [data-slot="dialog-title"] {
+    font-size: var(--text-section);
+    font-weight: var(--weight-strong);
+  }
+  [data-slot="dialog-footer"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+  }
+}

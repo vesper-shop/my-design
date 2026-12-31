@@ -1,0 +1,108 @@
+/* Inter-Knot: black, dots, heavy italics and slanted yellow tabs */
+@import "./shared.css";
+
+@font-face {
+  font-family: "Rubik Variable";
+  src: url("../../fonts/rubik-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rubik Variable";
+  src: url("../../fonts/rubik-latin-wght-italic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+[data-theme="inter-knot"] {
+  --color-background: light-dark(#f2f2f2, #000000);
+  --color-surface: light-dark(#ffffff, #1b1b1b);
+  --color-muted: light-dark(#e4e4e4, #2b2b2b);
+  --color-border: light-dark(#bdbdbd, #464646);
+  --color-border-strong: light-dark(#8c8c8c, #606060);
+  --color-foreground: light-dark(#000000, #ffffff);
+  --color-muted-foreground: light-dark(#4a4a4a, #b4b4b4);
+  --color-primary: light-dark(#f9dc00, #f9dc00);
+  --color-primary-foreground: light-dark(#000000, #000000);
+  --color-accent: light-dark(#7a6b00, #f9dc00);
+  --color-success: light-dark(#4b5e00, #b0d700);
+  --color-warning: light-dark(#8a4a00, #ff9c00);
+  --color-error: light-dark(#b01a01, #ff7a5c);
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --font-sans:
+    "Rubik Variable", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --weight-medium: 700;
+  --weight-strong: 900;
+  --tag: linear-gradient(#0a74f5, #0058e0);
+  --tag-foreground: #ffffff;
+  --meter: linear-gradient(90deg, #4667ff, #22bdff);
+  --dots:
+    radial-gradient(circle, light-dark(#dcdcdc, #1c1c1c) 1.2px, transparent 1.6px) 0 0 / 6px 6px,
+    radial-gradient(circle, light-dark(#dcdcdc, #1c1c1c) 1.2px, transparent 1.6px) 3px 3px / 6px 6px;
+}
+@scope ([data-theme="inter-knot"]) to ([data-theme]) {
+  [data-slot="card"] {
+    border-width: 2px;
+    border-bottom-right-radius: 0;
+  }
+  [data-slot="card"]:hover {
+    border-color: var(--color-primary);
+  }
+  :is(
+    [data-slot="button"],
+    [data-slot="toggle"],
+    [data-slot="tabs-tab"],
+    [data-slot="segmented-control-item"]
+  ) {
+    font-style: italic;
+    font-weight: var(--weight-strong);
+  }
+  [data-slot="button"][data-variant="outline"] {
+    --button-face: var(--dots), var(--color-background);
+    --button-face-hover: var(--button-face);
+
+    border-width: 2px;
+  }
+  [data-slot="button"][data-variant="outline"]:is(:hover, [data-open]) {
+    --button-edge: var(--color-primary);
+  }
+  :is([data-slot="tabs-list"], [data-slot="segmented-control"]) {
+    width: fit-content;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--dots), var(--color-background);
+    isolation: isolate;
+  }
+  :is([data-slot="tabs-tab"], [data-slot="segmented-control-item"]) {
+    padding-inline: 24px;
+  }
+  [data-slot="tabs-tab"][data-selected],
+  [data-slot="segmented-control-item"][data-checked] {
+    color: var(--color-primary-foreground);
+  }
+  :is([data-slot="tabs-indicator"], [data-slot="segmented-control-indicator"]) {
+    top: 0;
+    z-index: -1;
+    height: 100%;
+    border: 0;
+    border-radius: 4px;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 5px var(--color-primary);
+    transform: skewX(-20deg);
+  }
+  [data-slot="badge"][data-variant="default"] {
+    --badge-color: var(--tag-foreground);
+    --badge-face: var(--tag);
+
+    font-style: italic;
+    font-weight: var(--weight-strong);
+  }
+  :is([data-slot="progress-indicator"], [data-slot="slider-indicator"]) {
+    background: var(--meter);
+  }
+}

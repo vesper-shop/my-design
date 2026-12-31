@@ -1,0 +1,28 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="breadcrumb-list"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-small);
+    list-style: none;
+  }
+  [data-slot="breadcrumb-link"],
+  [data-slot="breadcrumb-separator"] {
+    color: var(--color-muted-foreground);
+    text-decoration: none;
+  }
+  [data-slot="breadcrumb-link"]:hover {
+    color: var(--color-foreground);
+  }
+  [data-slot="breadcrumb-separator"] {
+    display: grid;
+  }
+  [data-slot="breadcrumb-separator"] svg {
+    width: 14px;
+    height: 14px;
+  }
+}

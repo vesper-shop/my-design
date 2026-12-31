@@ -1,0 +1,22 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="checkbox"] {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    color: var(--color-primary-foreground);
+    cursor: pointer;
+  }
+  [data-slot="checkbox-indicator"] {
+    display: grid;
+  }
+  [data-slot="checkbox-indicator"] svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2.5;
+  }
+}

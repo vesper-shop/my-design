@@ -1,0 +1,27 @@
+{
+  "labels": {
+    "title": "Components",
+    "description": "Built on UI SDK, named after shadcn/ui, and styled with this design system’s tokens.",
+    "imageAlt": "My Design sharing card with the author's avatar and the title:",
+    "search": "Search components",
+    "clear": "Clear search",
+    "noResults": "No component matches.",
+    "usage": "Usage",
+    "props": "Props",
+    "noProps": "No props of its own. It takes the attributes of the element it renders.",
+    "prop": "Prop",
+    "type": "Type",
+    "default": "Default",
+    "about": "Description",
+    "source": "Source",
+    "docs": "UI SDK docs",
+    "more": "Other components"
+  },
+  "groups": {
+    "actions": "Actions",
+    "forms": "Forms",
+    "feedback": "Feedback",
+    "display": "Display",
+    "navigation": "Navigation"
+  }
+}

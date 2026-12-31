@@ -1,0 +1,777 @@
+{
+  "site": {
+    "name": "My Design",
+    "title": "个人设计系统",
+    "description": "颜色、字体、间距和动效的取值与用法，以及照此写好的一套组件。",
+    "metadata": "My Design 是一套个人设计系统，包括颜色、字体、间距、层次和动效的取值与用法，以及一套 Solid 组件。",
+    "imageAlt": "My Design 分享卡，印有作者头像和标题："
+  },
+  "labels": {
+    "skip": "跳至正文",
+    "back": "回到顶部",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFailed": "复制失败，请选中代码手动复制。",
+    "preview": "打开",
+    "close": "关闭",
+    "notifications": "通知",
+    "replay": "播放",
+    "previous": "上一张",
+    "next": "下一张",
+    "openImage": "查看原图"
+  },
+  "sections": [
+    {
+      "id": "principles",
+      "group": "foundations",
+      "title": "原则",
+      "description": "做完一页，按这四条检查。"
+    },
+    {
+      "id": "color",
+      "group": "foundations",
+      "title": "颜色",
+      "description": "页面以中性色为主，冰蓝只表示焦点和选中，绿、赭、红表示状态。数值随当前主题变化。"
+    },
+    {
+      "id": "typography",
+      "group": "foundations",
+      "title": "字体",
+      "description": "先定字体和字号，再定行宽，最后调行高。中文跟随系统字体。"
+    },
+    {
+      "id": "structure",
+      "group": "foundations",
+      "title": "间距与形状",
+      "description": "用间距分组，圆角随表面大小变化。"
+    },
+    {
+      "id": "layers",
+      "group": "foundations",
+      "title": "层次",
+      "description": "靠颜色和一条细边区分。只有盖在内容上的东西才有阴影。"
+    },
+    {
+      "id": "motion",
+      "group": "foundations",
+      "title": "动效",
+      "description": "三个时长，三条曲线。系统开启“减弱动态效果”后全部关闭。"
+    },
+    {
+      "id": "patterns",
+      "group": "practice",
+      "title": "常见场景",
+      "description": "每条规则配一个可以操作的例子，内容不会发送或保存。"
+    },
+    {
+      "id": "specimens",
+      "group": "practice",
+      "title": "样例",
+      "description": "三种内容用同一套样式排出来的效果，点开看全文。"
+    },
+    {
+      "id": "usage",
+      "group": "practice",
+      "title": "用法",
+      "description": "装一个包，引入一份样式，组件按路径单独引入。"
+    },
+    {
+      "id": "stickers",
+      "group": "vesper",
+      "title": "表情",
+      "description": "第一版共 24 个日常表情，从原始合图里逐张抠出。点开可以放大看。"
+    },
+    {
+      "id": "character",
+      "group": "vesper",
+      "title": "角色",
+      "description": "基础资料、外貌、性格与日常片段；当前文字设定以蓝金异瞳、约 167 cm 为准。"
+    },
+    {
+      "id": "wardrobe",
+      "group": "vesper",
+      "title": "服装",
+      "description": "默认造型、日常针织衫与外出穿搭。"
+    },
+    {
+      "id": "gallery",
+      "group": "vesper",
+      "title": "画集",
+      "description": "四向立绘、三张日常场景与配饰服装细节板。"
+    },
+    {
+      "id": "my-memos",
+      "group": "looks",
+      "title": "My Memos",
+      "description": "暖纸底、蘇芳色，标题下压一道短横线。"
+    },
+    {
+      "id": "inter-knot",
+      "group": "looks",
+      "title": "绳网",
+      "description": "网点、粗斜体，标签是斜切的黄色。"
+    },
+    {
+      "id": "ghostly-grove",
+      "group": "looks",
+      "title": "罗浮杂俎",
+      "description": "深青色、细直边框，带青色辉光。"
+    },
+    {
+      "id": "furbobo-gossip",
+      "group": "looks",
+      "title": "狸狸通信",
+      "description": "暖纸色、橙色，加墨色硬投影，像一份小报。"
+    },
+    {
+      "id": "prts",
+      "group": "looks",
+      "title": "普瑞赛斯",
+      "description": "直角灰板、斜线网纹和深色标题条，像一台终端。"
+    }
+  ],
+  "principles": [
+    {
+      "title": "每屏一个主按钮",
+      "text": "主按钮用墨色实心，其余操作用浅色按钮或图标按钮。"
+    },
+    {
+      "title": "层级先靠间距",
+      "text": "组内 4–8 px，组间 20–24 px。还分不清时，字号、字重、颜色和线条里再加一样。"
+    },
+    {
+      "title": "状态要写出来",
+      "text": "状态图标旁边有文字，图标按钮有名称和提示。"
+    },
+    {
+      "title": "动效只回应操作",
+      "text": "按下、切换、打开弹窗时播放一次，然后停住。"
+    }
+  ],
+  "colorGroups": [
+    {
+      "id": "neutral",
+      "label": "中性色"
+    },
+    {
+      "id": "accent",
+      "label": "强调色"
+    },
+    {
+      "id": "state",
+      "label": "状态色"
+    }
+  ],
+  "colors": [
+    {
+      "token": "--color-background",
+      "role": "页面底色",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-surface",
+      "role": "卡片、输入框、弹窗",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-muted",
+      "role": "控件底槽、悬停和禁用",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-raised",
+      "role": "选中的分段",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-border",
+      "role": "分隔线、描边、输入框",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-border-strong",
+      "role": "链接下划线、复选框、关着的开关",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-muted-foreground",
+      "role": "说明、元信息",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-foreground",
+      "role": "正文、标题",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-primary",
+      "role": "主按钮、打开的开关、当前标签",
+      "group": "accent"
+    },
+    {
+      "token": "--color-primary-foreground",
+      "role": "主按钮上的文字",
+      "group": "accent"
+    },
+    {
+      "token": "--color-accent",
+      "role": "冰蓝，键盘焦点",
+      "group": "accent"
+    },
+    {
+      "token": "--color-accent-soft",
+      "role": "选中的文字、高亮的代码行",
+      "group": "accent"
+    },
+    {
+      "token": "--color-success",
+      "role": "完成",
+      "group": "state"
+    },
+    {
+      "token": "--color-warning",
+      "role": "需要检查",
+      "group": "state"
+    },
+    {
+      "token": "--color-error",
+      "role": "失败、删除",
+      "group": "state"
+    }
+  ],
+  "typography": [
+    {
+      "token": "--font-sans",
+      "name": "Geist",
+      "kind": "sans",
+      "role": "标题、界面和正文",
+      "sample": "14:32 部署完成，用时 48 秒",
+      "detail": "会变化或需要上下对齐的数字用等宽数字。"
+    },
+    {
+      "token": "--font-serif",
+      "name": "Lora",
+      "kind": "serif",
+      "role": "长文和引文",
+      "sample": "行太长，眼睛会找不到下一行",
+      "detail": "英文引文用斜体。中文没有真正的斜体，保持正体。"
+    },
+    {
+      "token": "--font-mono",
+      "name": "Geist Mono",
+      "kind": "mono",
+      "role": "代码、token 和数值",
+      "sample": "0O 1lI 8B {} => !=",
+      "detail": "标签和日期不用它。"
+    }
+  ],
+  "typeRulesTitle": "排版规则",
+  "typeRules": [
+    {
+      "title": "行宽",
+      "text": "英文 `65ch`，中文 `40ic`，写在 `--measure` 里，字号变了行宽跟着变。"
+    },
+    {
+      "title": "行高与字距",
+      "text": "字越大排得越紧：正文 1.7，章节标题 1.3，页面标题 1.1。英文标题收紧字距，中文不收。"
+    },
+    {
+      "title": "断行",
+      "text": "标题用 `text-wrap: balance`，正文用 `pretty`。数值和单位之间放不换行空格。"
+    },
+    {
+      "title": "中英与代码混排",
+      "text": "行内代码缩到 `0.92em`，看起来才和正文一样大。汉字和英文之间漏了空格，由 `text-autospace` 补上间隙。"
+    },
+    {
+      "title": "标题",
+      "text": "不够突出时，先加大字号和上方间距。字重最高 600，不换颜色。"
+    },
+    {
+      "title": "次要文字",
+      "text": "用次要文字色和常规字重，不给整块内容降低透明度。"
+    }
+  ],
+  "weights": [
+    {
+      "value": 400,
+      "label": "正文"
+    },
+    {
+      "value": 500,
+      "label": "强调"
+    },
+    {
+      "value": 600,
+      "label": "标题"
+    }
+  ],
+  "radii": [
+    {
+      "token": "--radius-xs",
+      "label": "色块"
+    },
+    {
+      "token": "--radius-sm",
+      "label": "复选框、菜单行"
+    },
+    {
+      "token": "--radius-md",
+      "label": "按钮、输入框、提示"
+    },
+    {
+      "token": "--radius-lg",
+      "label": "卡片、菜单"
+    },
+    {
+      "token": "--radius-xl",
+      "label": "弹窗"
+    },
+    {
+      "token": "--radius-full",
+      "label": "开关、头像"
+    }
+  ],
+  "structure": {
+    "spacingTitle": "间距",
+    "compact": "组内 8 px",
+    "comfortable": "组间 24 px",
+    "generous": "章节间 48 px 以上",
+    "radiusTitle": "圆角",
+    "nested": "内层圆角等于外层减去内边距：20 − 6 = 14 px。"
+  },
+  "motion": [
+    {
+      "token": "--duration-fast",
+      "label": "按下、悬停"
+    },
+    {
+      "token": "--duration-base",
+      "label": "开关、分段控件"
+    },
+    {
+      "token": "--duration-slow",
+      "label": "打开弹窗"
+    }
+  ],
+  "motionNote": "出现和按下用 `--ease-out`，离开用 `--ease-in`，在原位滑动的用 `--ease-in-out`，比如开关和标签下划线。动画不挡操作，新操作从当前画面接着走。切换主题用 500 ms，新主题从按下的图标向外扩散。",
+  "patterns": {
+    "actions": {
+      "title": "操作",
+      "text": "一屏只放一个实心按钮，旁边的用描边。暂时不能用的按钮留在原位。",
+      "avoid": "不要并排放两个实心按钮。"
+    },
+    "fields": {
+      "title": "填写",
+      "text": "标签在上，说明在下。出错时，原因写在说明的位置。",
+      "avoid": "不要只把边框变红。"
+    },
+    "settings": {
+      "title": "设置",
+      "text": "点了就生效的用开关，要提交的用按钮。",
+      "avoid": "不要在开关旁边再放保存按钮。"
+    },
+    "status": {
+      "title": "状态",
+      "text": "只给图标上色，文字写清结果，失败时写出原因。",
+      "avoid": "不要只靠颜色区分。"
+    },
+    "loading": {
+      "title": "加载与空白",
+      "text": "加载、空、出错各写一句话，出错时给重试。",
+      "avoid": "不要只放一个转圈，或者留一片空白。"
+    },
+    "dialogs": {
+      "title": "弹窗",
+      "text": "删除前先问。标题写清删什么，按钮写“删除”和“保留”。",
+      "avoid": "不要只问“确定吗”，再配“确定”和“取消”。"
+    }
+  },
+  "examples": {
+    "save": "保存笔记",
+    "reset": "重置",
+    "disabled": "已锁定",
+    "savedMessage": "已保存。",
+    "idleMessage": "尚未保存。",
+    "inputLabel": "收藏夹名称",
+    "placeholder": "例如：排版参考",
+    "hint": "显示在侧栏，之后可以修改。",
+    "submit": "创建",
+    "empty": "请先填写名称。",
+    "created": "已创建：",
+    "success": "改动已保存",
+    "warning": "发布前还有 2 个链接要检查",
+    "error": "上传失败，文件超过 10 MB",
+    "switchLabel": "加大行高",
+    "readingSample": "行高决定两行之间的距离。界面里的短句用 1.5 就够，连续读一大段时要再大一些。"
+  },
+  "samples": [
+    {
+      "id": "note",
+      "kind": "note",
+      "title": "随记",
+      "heading": "升级 pnpm 之后",
+      "paragraphs": [
+        "packageManager 和 README 里的版本号要一起改，再重新生成锁文件。",
+        "CI 用的 action 也有大版本更新，先看发布说明再升。"
+      ],
+      "items": [],
+      "meta": "9 月 12 日"
+    },
+    {
+      "id": "essay",
+      "kind": "essay",
+      "title": "文章",
+      "heading": "一行放多少个字合适",
+      "paragraphs": [
+        "英文正文一般每行 45 到 75 个字符。中文每个字更宽，一行 35 到 40 个字就够了。",
+        "行越长，读完一行越难找到下一行的开头，行高也要跟着加大。",
+        "手机上行宽由屏幕决定，这时只调字号和行高，不用再数字数。"
+      ],
+      "items": [],
+      "meta": "排版，4 分钟"
+    },
+    {
+      "id": "collection",
+      "kind": "collection",
+      "title": "收藏夹",
+      "heading": "排版参考",
+      "paragraphs": ["排版时常要查的几份 W3C 文档。"],
+      "items": ["中文排版需求", "CSS Text Module Level 4", "Web 内容无障碍指南 2.2"],
+      "meta": "3 个链接"
+    }
+  ],
+  "usage": {
+    "steps": [
+      {
+        "title": "安装",
+        "code": "pnpm add @my-design/ui solid-js @solidjs/web"
+      },
+      {
+        "title": "样式",
+        "code": "/* Plain CSS */\n@import \"@my-design/ui/styles/index.css\";\n\n/* Or with Tailwind 4 */\n@import \"tailwindcss\";\n@import \"@my-design/ui/styles/tailwind.css\";"
+      },
+      {
+        "title": "组件",
+        "code": "import { Button } from \"@my-design/ui/button\";\n\n<Button onClick={save}>Save</Button>"
+      },
+      {
+        "title": "换成自己的颜色",
+        "code": ":root {\n  --color-accent: oklch(0.67 0.13 39);\n}"
+      }
+    ],
+    "notes": [
+      "默认浅色，不跟随系统。给根元素加上 `dark` 类就切到深色。打印始终用浅色。",
+      "用 Tailwind 时，`bg-surface`、`rounded-lg` 这些类直接取这里的 token，也能盖过组件自带的样式。",
+      "Svelte 项目再装一个 `@ui-sdk/svelte`，并多引入 `styles/components.css`。两边的 `data-slot` 名称相同，不用重写。"
+    ]
+  },
+  "typeScale": {
+    "title": "字号",
+    "columns": ["用途", "字号", "行高"],
+    "rows": [
+      {
+        "label": "页面标题",
+        "size": "--text-display",
+        "line": "--leading-display",
+        "weight": "--weight-strong"
+      },
+      {
+        "label": "章节标题",
+        "size": "--text-section",
+        "line": "--leading-heading",
+        "weight": "--weight-strong"
+      },
+      {
+        "label": "卡片标题",
+        "size": "--text-heading",
+        "line": "--leading-heading",
+        "weight": "--weight-medium"
+      },
+      {
+        "label": "长文正文",
+        "size": "--text-reading",
+        "line": "--leading-reading",
+        "weight": "--weight-regular"
+      },
+      {
+        "label": "界面文字",
+        "size": "--text-body",
+        "line": "--leading-body",
+        "weight": "--weight-regular"
+      },
+      {
+        "label": "按钮、说明",
+        "size": "--text-small",
+        "line": "--leading-small",
+        "weight": "--weight-regular"
+      },
+      {
+        "label": "代码",
+        "size": "--text-code",
+        "line": "--leading-body",
+        "weight": "--weight-regular"
+      },
+      {
+        "label": "元信息",
+        "size": "--text-caption",
+        "line": "--leading-small",
+        "weight": "--weight-regular"
+      }
+    ]
+  },
+  "comparison": {
+    "title": "长文与界面两种排法",
+    "description": "两边是同一段文字。",
+    "both": "并排",
+    "reading": "长文",
+    "everyday": "界面",
+    "variants": [
+      {
+        "id": "reading",
+        "description": "宋体，16 px，行高 1.75"
+      },
+      {
+        "id": "everyday",
+        "description": "系统黑体，14 px，行高 1.7"
+      }
+    ],
+    "heading": "行高最后再定",
+    "paragraphs": [
+      "先选字体和字号，再定行宽。行高受这三项影响，改了其中一项就要重新看一遍。",
+      "用真实段落来试。只放一行示例，看得出字形，看不出行距。"
+    ],
+    "quote": "行越长，需要的行高越大。",
+    "meta": "9 月 12 日，2 分钟"
+  },
+  "interactions": {
+    "fields": [
+      {
+        "id": "name",
+        "label": "姓名",
+        "placeholder": ""
+      },
+      {
+        "id": "email",
+        "label": "邮箱",
+        "placeholder": "you@example.com"
+      },
+      {
+        "id": "message",
+        "label": "内容",
+        "placeholder": ""
+      }
+    ],
+    "required": "这一项必填。",
+    "invalidEmail": "请按 you@example.com 的格式填写。",
+    "submit": "发表",
+    "pending": "正在发表…",
+    "success": "评论已发表。",
+    "threadTitle": "评论",
+    "reply": "回复",
+    "replying": "回复",
+    "cancelReply": "取消回复",
+    "author": "作者",
+    "you": "刚刚",
+    "comments": [
+      {
+        "id": "first",
+        "name": "Mira",
+        "body": "颜色表格在手机上会横向滚动吗？",
+        "meta": "2 小时前",
+        "replyTo": "",
+        "author": false
+      },
+      {
+        "id": "second",
+        "name": "Ren",
+        "body": "会，只有表格滚动，页面不动。",
+        "meta": "1 小时前",
+        "replyTo": "Mira",
+        "author": true
+      }
+    ],
+    "noComments": "还没有评论。",
+    "delete": "删除最新一条评论",
+    "deleteTitle": "删除最新一条评论？",
+    "deleteDescription": "只从这个示例里移除，刷新页面后恢复。",
+    "cancel": "保留",
+    "confirm": "删除",
+    "removed": "评论已删除。",
+    "share": "分享评论",
+    "shareTitle": "分享评论",
+    "shareDescription": "复制本节链接，或把评论存成 Markdown 文件。",
+    "copyLink": "复制链接",
+    "download": "保存 Markdown",
+    "copied": "链接已复制。",
+    "copyError": "复制失败，请手动复制下面的地址。"
+  },
+  "stateDemo": {
+    "title": "内容状态",
+    "states": [
+      {
+        "id": "ready",
+        "label": "正常"
+      },
+      {
+        "id": "loading",
+        "label": "加载中"
+      },
+      {
+        "id": "empty",
+        "label": "空"
+      },
+      {
+        "id": "error",
+        "label": "出错"
+      },
+      {
+        "id": "long",
+        "label": "长标题"
+      }
+    ],
+    "ready": "3 篇笔记，9 月 12 日更新。",
+    "loading": "正在加载笔记…",
+    "empty": "还没有笔记，新建后会显示在这里。",
+    "error": "笔记加载失败，请检查网络后重试。",
+    "long": "把一个文档站从旧框架迁到新框架，同时保证读者以前收藏过的每一个链接都还能打开的过程记录",
+    "retry": "重试"
+  },
+  "toolbar": {
+    "light": "切换浅色",
+    "dark": "切换深色",
+    "switchLanguage": "Switch to English"
+  },
+  "navigation": {
+    "areas": {
+      "label": "全站栏目",
+      "design": "设计",
+      "components": "组件",
+      "themes": "主题",
+      "stickers": "贴纸"
+    },
+    "groups": [
+      {
+        "id": "foundations",
+        "area": "design",
+        "label": "基础"
+      },
+      {
+        "id": "practice",
+        "area": "design",
+        "label": "应用"
+      },
+      {
+        "id": "looks",
+        "area": "themes",
+        "label": "外观"
+      },
+      {
+        "id": "vesper",
+        "area": "stickers",
+        "label": "柒夜"
+      }
+    ]
+  },
+  "pages": {
+    "themes": {
+      "title": "主题",
+      "subtitle": "同一套组件的五种外观，只换 CSS。",
+      "description": "同一套 Solid 组件的五种外观：My Memos、绳网、罗浮杂俎、狸狸通信、普瑞赛斯。每种都是一份 CSS 主题，加一个属性就能切换。"
+    },
+    "stickers": {
+      "title": "柒夜",
+      "subtitle": "黑发渐金、蓝金异瞳的猫耳少女。",
+      "description": "柒夜是一位黑发渐金、蓝金异瞳的猫耳少女。这里有 24 张聊天贴纸，以及她的设定、服装与画集。"
+    }
+  },
+  "themes": {
+    "apply": "用到整站",
+    "tabs": "帖子",
+    "newest": "最新",
+    "saved": "收藏",
+    "empty": "还没有收藏。",
+    "post": "新帖子",
+    "postNote": "一分钟前保存。",
+    "draft": "草稿",
+    "title": "标题",
+    "titleValue": "下山撞见双彩虹",
+    "size": "字号",
+    "align": "对齐",
+    "left": "靠左",
+    "center": "居中",
+    "right": "靠右",
+    "publish": "发布",
+    "save": "存草稿",
+    "discard": "放弃",
+    "settings": "设置",
+    "settingsNote": "改完立即生效。",
+    "replies": "回复提醒",
+    "digest": "每周汇总",
+    "audience": "谁能看到",
+    "everyone": "所有人",
+    "friends": "好友",
+    "pictures": "每帖图片数",
+    "decrease": "减少",
+    "increase": "增加",
+    "upload": "正在上传图片"
+  },
+  "layers": {
+    "kinds": [
+      {
+        "title": "页面",
+        "text": "所有东西都放在上面。",
+        "fill": "--color-background",
+        "shadow": ""
+      },
+      {
+        "title": "卡片",
+        "text": "白底，一条 1 px 的边。",
+        "fill": "--color-surface",
+        "shadow": ""
+      },
+      {
+        "title": "菜单",
+        "text": "浮在页面上，影子很淡。",
+        "fill": "--color-surface",
+        "shadow": "--shadow-md"
+      },
+      {
+        "title": "弹窗",
+        "text": "影子更宽，页面变暗。",
+        "fill": "--color-surface",
+        "shadow": "--shadow-lg"
+      }
+    ],
+    "rulesTitle": "画法",
+    "rules": [
+      {
+        "title": "不显示滚动条",
+        "text": "能滚动的区域都不露出滚动条。露出半行，或者边缘淡出，就知道还有内容。"
+      },
+      {
+        "title": "只用实色",
+        "text": "不用毛玻璃、渐变和高光，菜单和弹窗盖在什么内容上都一样好读。"
+      },
+      {
+        "title": "焦点环在外面",
+        "text": "冰蓝焦点环画在边缘外侧，控件聚焦后形状不变。"
+      }
+    ],
+    "tokensTitle": "三层 token",
+    "tokens": [
+      {
+        "title": "palette.css",
+        "text": "原始值。每个颜色只写一次。"
+      },
+      {
+        "title": "tokens.css",
+        "text": "语义，例如 --color-surface、--shadow-md。深浅主题在这一层切换。"
+      },
+      {
+        "title": "button.css",
+        "text": "组件，例如 --button-face。变体和状态只改这一层。"
+      }
+    ]
+  }
+}

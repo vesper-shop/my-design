@@ -1,0 +1,47 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="combobox-field"] {
+    position: relative;
+    width: 100%;
+  }
+  [data-slot="combobox-field"] > [data-slot="combobox-input"] {
+    padding-right: 36px;
+  }
+  [data-slot="combobox-trigger"] {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+  }
+  [data-slot="combobox-chips"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    cursor: text;
+  }
+  [data-slot="combobox-chips"] > input {
+    flex: 1;
+    min-width: 6rem;
+    min-height: 0;
+    padding: 0 8px;
+    border: 0;
+    outline: 0;
+    background: none;
+    box-shadow: none;
+  }
+  [data-slot="combobox-content"] {
+    width: var(--anchor-width);
+  }
+  [data-slot="combobox-empty"]:not(:empty) {
+    padding: 8px;
+    color: var(--color-muted-foreground);
+    font-size: var(--text-small);
+  }
+}

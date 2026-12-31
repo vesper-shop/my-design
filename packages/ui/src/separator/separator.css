@@ -1,0 +1,9 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="separator"][data-orientation="vertical"] {
+    align-self: stretch;
+    width: 1px;
+    height: auto;
+    margin: 0 4px;
+  }
+}

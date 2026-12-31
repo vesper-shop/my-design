@@ -1,0 +1,781 @@
+{
+  "site": {
+    "name": "My Design",
+    "title": "A personal design system",
+    "description": "Values for color, type, spacing and motion, the rules for using them, and the components built from them.",
+    "metadata": "My Design is a personal design system: values for color, type, spacing, layers and motion, the rules for using them, and a set of Solid components.",
+    "imageAlt": "My Design sharing card with the author's avatar and the title:"
+  },
+  "labels": {
+    "skip": "Skip to content",
+    "back": "Back to top",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Select the code and copy it by hand.",
+    "preview": "Open",
+    "close": "Close",
+    "notifications": "Notifications",
+    "replay": "Play",
+    "previous": "Previous",
+    "next": "Next",
+    "openImage": "Original image"
+  },
+  "sections": [
+    {
+      "id": "principles",
+      "group": "foundations",
+      "title": "Principles",
+      "description": "Four rules to check a page against."
+    },
+    {
+      "id": "color",
+      "group": "foundations",
+      "title": "Color",
+      "description": "Neutral pages. Ice blue is for focus and selection only; green, ochre and red name a status. Values follow the current theme."
+    },
+    {
+      "id": "typography",
+      "group": "foundations",
+      "title": "Typography",
+      "description": "Choose the typeface and size first, then the line length, and the line height last. Chinese uses the system fonts."
+    },
+    {
+      "id": "structure",
+      "group": "foundations",
+      "title": "Spacing and shape",
+      "description": "Spacing does the grouping. Radius follows the size of a surface."
+    },
+    {
+      "id": "layers",
+      "group": "foundations",
+      "title": "Layers",
+      "description": "A color and a thin line tell parts apart. Only what covers other content casts a shadow."
+    },
+    {
+      "id": "motion",
+      "group": "foundations",
+      "title": "Motion",
+      "description": "Three durations and three curves. All of it turns off with the system's reduced-motion setting."
+    },
+    {
+      "id": "patterns",
+      "group": "practice",
+      "title": "Patterns",
+      "description": "Each rule comes with a working example. Nothing is sent or stored."
+    },
+    {
+      "id": "specimens",
+      "group": "practice",
+      "title": "Specimens",
+      "description": "Three kinds of content set with the same styles. Open one to read it in full."
+    },
+    {
+      "id": "usage",
+      "group": "practice",
+      "title": "Usage",
+      "description": "Install one package, import one style file, and take each component from its own path."
+    },
+    {
+      "id": "stickers",
+      "group": "vesper",
+      "title": "Expressions",
+      "description": "The first set: 24 everyday expressions, cut out from the original sheet. Tap one for a closer look."
+    },
+    {
+      "id": "character",
+      "group": "vesper",
+      "title": "Character",
+      "description": "Profile, appearance, personality and everyday moments. The current written design specifies blue-and-gold eyes and a height of about 167 cm."
+    },
+    {
+      "id": "wardrobe",
+      "group": "vesper",
+      "title": "Wardrobe",
+      "description": "The default outfit, cozy knitwear and outdoor styling."
+    },
+    {
+      "id": "gallery",
+      "group": "vesper",
+      "title": "Art book",
+      "description": "Four-view references, three everyday scenes and a design detail sheet."
+    },
+    {
+      "id": "my-memos",
+      "group": "looks",
+      "title": "My Memos",
+      "description": "Warm paper, sappanwood red and a short line under each title."
+    },
+    {
+      "id": "inter-knot",
+      "group": "looks",
+      "title": "Inter-Knot",
+      "description": "Dots, heavy italics and slanted yellow tabs."
+    },
+    {
+      "id": "ghostly-grove",
+      "group": "looks",
+      "title": "Ghostly Grove",
+      "description": "Dark teal, thin straight frames and a cyan glow."
+    },
+    {
+      "id": "furbobo-gossip",
+      "group": "looks",
+      "title": "Furbobo Gossip",
+      "description": "Warm paper, orange and hard ink shadows, like a small newspaper."
+    },
+    {
+      "id": "prts",
+      "group": "looks",
+      "title": "PRTS",
+      "description": "Square gray panels, hatching and dark title bars, like a terminal."
+    }
+  ],
+  "principles": [
+    {
+      "title": "One main button per view",
+      "text": "The main button is solid ink. Other actions are light or icon-only."
+    },
+    {
+      "title": "Spacing sets the hierarchy",
+      "text": "Keep 4–8 px inside a group and 20–24 px between groups. If that is not enough, change one more thing: size, weight, color or a line."
+    },
+    {
+      "title": "Write the state out",
+      "text": "Status icons sit next to words. Icon buttons have a name and a tooltip."
+    },
+    {
+      "title": "Motion answers an action",
+      "text": "Animate a press, a switch or an opening dialog, then stop."
+    }
+  ],
+  "colorGroups": [
+    {
+      "id": "neutral",
+      "label": "Neutral"
+    },
+    {
+      "id": "accent",
+      "label": "Accent"
+    },
+    {
+      "id": "state",
+      "label": "Status"
+    }
+  ],
+  "colors": [
+    {
+      "token": "--color-background",
+      "role": "Page background",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-surface",
+      "role": "Cards, fields and dialogs",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-muted",
+      "role": "Tracks, hover and disabled fills",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-raised",
+      "role": "Selected segment",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-border",
+      "role": "Dividers, outlines and fields",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-border-strong",
+      "role": "Link underlines, checkboxes, switches when off",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-muted-foreground",
+      "role": "Captions and metadata",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-foreground",
+      "role": "Body text and headings",
+      "group": "neutral"
+    },
+    {
+      "token": "--color-primary",
+      "role": "Main button, switch when on, current tab",
+      "group": "accent"
+    },
+    {
+      "token": "--color-primary-foreground",
+      "role": "Text on the main button",
+      "group": "accent"
+    },
+    {
+      "token": "--color-accent",
+      "role": "Ice blue, for keyboard focus",
+      "group": "accent"
+    },
+    {
+      "token": "--color-accent-soft",
+      "role": "Selected text, highlighted code",
+      "group": "accent"
+    },
+    {
+      "token": "--color-success",
+      "role": "Done",
+      "group": "state"
+    },
+    {
+      "token": "--color-warning",
+      "role": "Needs checking",
+      "group": "state"
+    },
+    {
+      "token": "--color-error",
+      "role": "Failed, or about to delete",
+      "group": "state"
+    }
+  ],
+  "typography": [
+    {
+      "token": "--font-sans",
+      "name": "Geist",
+      "kind": "sans",
+      "role": "Headings, interface and body text",
+      "sample": "Deployed at 14:32 in 48 seconds",
+      "detail": "Digits that change or line up in columns use tabular figures."
+    },
+    {
+      "token": "--font-serif",
+      "name": "Lora",
+      "kind": "serif",
+      "role": "Articles and quotations",
+      "sample": "Long lines make the next one hard to find",
+      "detail": "Quotations are italic in English and upright in Chinese, which has no true italic."
+    },
+    {
+      "token": "--font-mono",
+      "name": "Geist Mono",
+      "kind": "mono",
+      "role": "Code, tokens and values",
+      "sample": "0O 1lI 8B {} => !=",
+      "detail": "Not used for labels or dates."
+    }
+  ],
+  "typeRulesTitle": "Setting text",
+  "typeRules": [
+    {
+      "title": "Line length",
+      "text": "`65ch` for English and `40ic` for Chinese, both in `--measure`. The width follows the type size."
+    },
+    {
+      "title": "Line height and tracking",
+      "text": "Larger type is set tighter: 1.6 for body text, 1.3 and −0.02em for section titles, 1.1 and −0.03em for page titles."
+    },
+    {
+      "title": "Line breaks",
+      "text": "Titles use `text-wrap: balance` and paragraphs use `pretty`. A non-breaking space keeps a number with its unit."
+    },
+    {
+      "title": "Mixed fonts",
+      "text": "Inline code is set at `0.92em` so it looks the same size as the text around it. `text-autospace` adds the gap between Chinese and Latin where no space is typed."
+    },
+    {
+      "title": "Titles",
+      "text": "If a title does not stand out, give it a larger size and more space above. Weight stops at 600 and the color stays."
+    },
+    {
+      "title": "Secondary text",
+      "text": "Use the secondary text color at regular weight. Do not lower the opacity of the block."
+    }
+  ],
+  "weights": [
+    {
+      "value": 400,
+      "label": "body"
+    },
+    {
+      "value": 500,
+      "label": "emphasis"
+    },
+    {
+      "value": 600,
+      "label": "headings"
+    }
+  ],
+  "radii": [
+    {
+      "token": "--radius-xs",
+      "label": "Swatches"
+    },
+    {
+      "token": "--radius-sm",
+      "label": "Checkboxes, menu rows"
+    },
+    {
+      "token": "--radius-md",
+      "label": "Buttons, fields, tooltips"
+    },
+    {
+      "token": "--radius-lg",
+      "label": "Cards, menus"
+    },
+    {
+      "token": "--radius-xl",
+      "label": "Dialogs"
+    },
+    {
+      "token": "--radius-full",
+      "label": "Switches, avatars"
+    }
+  ],
+  "structure": {
+    "spacingTitle": "Spacing",
+    "compact": "8 px inside a group",
+    "comfortable": "24 px between groups",
+    "generous": "48 px or more between sections",
+    "radiusTitle": "Radius",
+    "nested": "The inner radius is the outer one minus the padding: 20 − 6 = 14 px."
+  },
+  "motion": [
+    {
+      "token": "--duration-fast",
+      "label": "Press and hover"
+    },
+    {
+      "token": "--duration-base",
+      "label": "Switches and segments"
+    },
+    {
+      "token": "--duration-slow",
+      "label": "Opening a dialog"
+    }
+  ],
+  "motionNote": "`--ease-out` is for what appears or is pressed, `--ease-in` for what leaves, and `--ease-in-out` for what slides in place, such as a switch or a tab line. An animation never blocks input: a new action takes over from the current frame. Switching the theme takes 500 ms, and the new theme spreads out from the pressed icon.",
+  "patterns": {
+    "actions": {
+      "title": "Actions",
+      "text": "One solid button per view, with light buttons beside it. A button that is not available yet stays in place.",
+      "avoid": "Do not put two solid buttons side by side."
+    },
+    "fields": {
+      "title": "Fields",
+      "text": "Label above, hint below. When something is wrong, the reason replaces the hint.",
+      "avoid": "Do not only turn the border red."
+    },
+    "settings": {
+      "title": "Settings",
+      "text": "Use a switch when the change applies at once, and a button when it has to be submitted.",
+      "avoid": "Do not add a save button next to a switch."
+    },
+    "status": {
+      "title": "Status",
+      "text": "Color the icon only. The words say what happened and, after a failure, why.",
+      "avoid": "Do not rely on color alone."
+    },
+    "loading": {
+      "title": "Loading and empty",
+      "text": "Loading, empty and failed each get one sentence. A failure offers a retry.",
+      "avoid": "Do not show a lone spinner or a blank area."
+    },
+    "dialogs": {
+      "title": "Dialogs",
+      "text": "Ask before deleting. The title says what goes away, and the buttons say Delete and Keep.",
+      "avoid": "Do not ask “Are you sure?” with OK and Cancel."
+    }
+  },
+  "examples": {
+    "save": "Save note",
+    "reset": "Reset",
+    "disabled": "Locked",
+    "savedMessage": "Saved.",
+    "idleMessage": "Not saved yet.",
+    "inputLabel": "Collection name",
+    "placeholder": "Typography",
+    "hint": "Shown in the sidebar. You can change it later.",
+    "submit": "Create",
+    "empty": "Enter a name first.",
+    "created": "Created:",
+    "success": "Changes saved",
+    "warning": "2 links need checking before publishing",
+    "error": "Upload failed, the file is over 10 MB",
+    "switchLabel": "Looser lines",
+    "readingSample": "Line height sets how far the eye travels between lines. Short interface text works at 1.5; a long passage needs more."
+  },
+  "samples": [
+    {
+      "id": "note",
+      "kind": "note",
+      "title": "Note",
+      "heading": "After upgrading pnpm",
+      "paragraphs": [
+        "Change the version in packageManager and the README together, then regenerate the lockfile.",
+        "The CI actions have major releases too. Read the release notes before moving them."
+      ],
+      "items": [],
+      "meta": "September 12"
+    },
+    {
+      "id": "essay",
+      "kind": "essay",
+      "title": "Article",
+      "heading": "How long should a line be?",
+      "paragraphs": [
+        "English body text usually runs 45 to 75 characters a line. Chinese characters are wider, so 35 to 40 is enough.",
+        "The longer the line, the harder it is to find the start of the next one, so the line height has to grow with it.",
+        "On a phone the screen sets the width. Adjust the size and line height there and stop counting characters."
+      ],
+      "items": [],
+      "meta": "Typography, 4 min"
+    },
+    {
+      "id": "collection",
+      "kind": "collection",
+      "title": "Collection",
+      "heading": "Typography references",
+      "paragraphs": ["W3C documents worth keeping open while setting text."],
+      "items": [
+        "Requirements for Chinese Text Layout",
+        "CSS Text Module Level 4",
+        "Web Content Accessibility Guidelines 2.2"
+      ],
+      "meta": "3 links"
+    }
+  ],
+  "usage": {
+    "steps": [
+      {
+        "title": "Install",
+        "code": "pnpm add @my-design/ui solid-js @solidjs/web"
+      },
+      {
+        "title": "Styles",
+        "code": "/* Plain CSS */\n@import \"@my-design/ui/styles/index.css\";\n\n/* Or with Tailwind 4 */\n@import \"tailwindcss\";\n@import \"@my-design/ui/styles/tailwind.css\";"
+      },
+      {
+        "title": "A component",
+        "code": "import { Button } from \"@my-design/ui/button\";\n\n<Button onClick={save}>Save</Button>"
+      },
+      {
+        "title": "Your own colors",
+        "code": ":root {\n  --color-accent: oklch(0.67 0.13 39);\n}"
+      }
+    ],
+    "notes": [
+      "The light theme is the default and does not follow the system. Add the `dark` class to the root element to switch. Printing always uses the light theme.",
+      "With Tailwind, classes such as `bg-surface` and `rounded-lg` use these tokens and win over the style of a component.",
+      "In Svelte, install `@ui-sdk/svelte` too and also import `styles/components.css`. The parts have the same `data-slot` names, so nothing has to be written again."
+    ]
+  },
+  "typeScale": {
+    "title": "Sizes",
+    "columns": ["Used for", "Size", "Line height"],
+    "rows": [
+      {
+        "label": "Page title",
+        "size": "--text-display",
+        "line": "--leading-display",
+        "weight": "--weight-strong"
+      },
+      {
+        "label": "Section title",
+        "size": "--text-section",
+        "line": "--leading-heading",
+        "weight": "--weight-strong"
+      },
+      {
+        "label": "Card title",
+        "size": "--text-heading",
+        "line": "--leading-heading",
+        "weight": "--weight-medium"
+      },
+      {
+        "label": "Article text",
+        "size": "--text-reading",
+        "line": "--leading-reading",
+        "weight": "--weight-regular"
+      },
+      {
+        "label": "Interface text",
+        "size": "--text-body",
+        "line": "--leading-body",
+        "weight": "--weight-regular"
+      },
+      {
+        "label": "Buttons and descriptions",
+        "size": "--text-small",
+        "line": "--leading-small",
+        "weight": "--weight-regular"
+      },
+      {
+        "label": "Code",
+        "size": "--text-code",
+        "line": "--leading-body",
+        "weight": "--weight-regular"
+      },
+      {
+        "label": "Metadata",
+        "size": "--text-caption",
+        "line": "--leading-small",
+        "weight": "--weight-regular"
+      }
+    ]
+  },
+  "comparison": {
+    "title": "Article and interface settings",
+    "description": "The same text in both.",
+    "both": "Both",
+    "reading": "Article",
+    "everyday": "Interface",
+    "variants": [
+      {
+        "id": "reading",
+        "description": "Lora, 16 px, line height 1.75"
+      },
+      {
+        "id": "everyday",
+        "description": "Geist, 14 px, line height 1.6"
+      }
+    ],
+    "heading": "Set the line height last",
+    "paragraphs": [
+      "Pick the typeface and size first, then the line length. Line height depends on all three, so changing any of them means checking it again.",
+      "Test with a real paragraph. A single line of sample text shows the letterforms but not the spacing."
+    ],
+    "quote": "The longer the line, the more line height it needs.",
+    "meta": "September 12, 2 min"
+  },
+  "interactions": {
+    "fields": [
+      {
+        "id": "name",
+        "label": "Name",
+        "placeholder": ""
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "placeholder": "you@example.com"
+      },
+      {
+        "id": "message",
+        "label": "Message",
+        "placeholder": ""
+      }
+    ],
+    "required": "This field is required.",
+    "invalidEmail": "Enter an address like you@example.com.",
+    "submit": "Post comment",
+    "pending": "Posting…",
+    "success": "Comment posted.",
+    "threadTitle": "Comments",
+    "reply": "Reply",
+    "replying": "Replying to",
+    "cancelReply": "Cancel reply",
+    "author": "Author",
+    "you": "Just now",
+    "comments": [
+      {
+        "id": "first",
+        "name": "Mira",
+        "body": "Does the color table scroll sideways on a phone?",
+        "meta": "2 hours ago",
+        "replyTo": "",
+        "author": false
+      },
+      {
+        "id": "second",
+        "name": "Ren",
+        "body": "Yes. Only the table scrolls, the page stays put.",
+        "meta": "1 hour ago",
+        "replyTo": "Mira",
+        "author": true
+      }
+    ],
+    "noComments": "No comments yet.",
+    "delete": "Delete the latest comment",
+    "deleteTitle": "Delete the latest comment?",
+    "deleteDescription": "It is removed from this example until you reload the page.",
+    "cancel": "Keep",
+    "confirm": "Delete",
+    "removed": "Comment deleted.",
+    "share": "Share comments",
+    "shareTitle": "Share comments",
+    "shareDescription": "Copy a link to this section, or save the comments as a Markdown file.",
+    "copyLink": "Copy link",
+    "download": "Save Markdown",
+    "copied": "Link copied.",
+    "copyError": "Could not copy. Copy the address below by hand."
+  },
+  "stateDemo": {
+    "title": "Content states",
+    "states": [
+      {
+        "id": "ready",
+        "label": "Ready"
+      },
+      {
+        "id": "loading",
+        "label": "Loading"
+      },
+      {
+        "id": "empty",
+        "label": "Empty"
+      },
+      {
+        "id": "error",
+        "label": "Error"
+      },
+      {
+        "id": "long",
+        "label": "Long title"
+      }
+    ],
+    "ready": "3 notes, last edited on September 12.",
+    "loading": "Loading notes…",
+    "empty": "No notes yet. New ones appear here.",
+    "error": "Could not load the notes. Check your connection and try again.",
+    "long": "Notes on moving a documentation site from one framework to another without breaking any of the links people had already saved",
+    "retry": "Try again"
+  },
+  "toolbar": {
+    "light": "Switch to light",
+    "dark": "Switch to dark",
+    "switchLanguage": "切换到中文"
+  },
+  "navigation": {
+    "areas": {
+      "label": "Areas",
+      "design": "Design",
+      "components": "Components",
+      "themes": "Themes",
+      "stickers": "Stickers"
+    },
+    "groups": [
+      {
+        "id": "foundations",
+        "area": "design",
+        "label": "Foundations"
+      },
+      {
+        "id": "practice",
+        "area": "design",
+        "label": "In use"
+      },
+      {
+        "id": "looks",
+        "area": "themes",
+        "label": "Looks"
+      },
+      {
+        "id": "vesper",
+        "area": "stickers",
+        "label": "Vesper"
+      }
+    ]
+  },
+  "pages": {
+    "themes": {
+      "title": "Themes",
+      "subtitle": "Five looks for the same components. Only the CSS changes.",
+      "description": "Five looks for one set of Solid components: My Memos, Inter-Knot, Ghostly Grove, Furbobo Gossip and PRTS. Each is a CSS theme set with one attribute."
+    },
+    "stickers": {
+      "title": "Vesper",
+      "subtitle": "A cat-eared girl with black-to-gold hair and one blue eye, one gold.",
+      "description": "Vesper is a cat-eared girl with black-to-gold hair and blue-and-gold eyes. 24 chat stickers, her profile, outfits and art book."
+    }
+  },
+  "themes": {
+    "apply": "Use on the whole site",
+    "tabs": "Posts",
+    "newest": "New",
+    "saved": "Saved",
+    "empty": "Nothing saved yet.",
+    "post": "New post",
+    "postNote": "Saved a minute ago.",
+    "draft": "Draft",
+    "title": "Title",
+    "titleValue": "A double rainbow on the way down",
+    "size": "Text size",
+    "align": "Alignment",
+    "left": "Left",
+    "center": "Center",
+    "right": "Right",
+    "publish": "Publish",
+    "save": "Save draft",
+    "discard": "Discard",
+    "settings": "Settings",
+    "settingsNote": "Changes apply at once.",
+    "replies": "Reply alerts",
+    "digest": "Weekly digest",
+    "audience": "Who can see it",
+    "everyone": "Everyone",
+    "friends": "Friends",
+    "pictures": "Pictures per post",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "upload": "Uploading pictures"
+  },
+  "layers": {
+    "kinds": [
+      {
+        "title": "Page",
+        "text": "Everything sits on it.",
+        "fill": "--color-background",
+        "shadow": ""
+      },
+      {
+        "title": "Card",
+        "text": "White, with a 1 px line.",
+        "fill": "--color-surface",
+        "shadow": ""
+      },
+      {
+        "title": "Menu",
+        "text": "A faint shadow over the page.",
+        "fill": "--color-surface",
+        "shadow": "--shadow-md"
+      },
+      {
+        "title": "Dialog",
+        "text": "A wider one, with the page dimmed.",
+        "fill": "--color-surface",
+        "shadow": "--shadow-lg"
+      }
+    ],
+    "rulesTitle": "How they are drawn",
+    "rules": [
+      {
+        "title": "No bars",
+        "text": "Areas that scroll do not show a scroll bar. A cut-off row or a faded edge says there is more."
+      },
+      {
+        "title": "Solid color",
+        "text": "No frosted glass, gradients or highlights, so menus and dialogs read the same over any page."
+      },
+      {
+        "title": "Focus stays outside",
+        "text": "The ice blue ring sits outside the edge, so a focused control keeps its shape."
+      }
+    ],
+    "tokensTitle": "Three layers of tokens",
+    "tokens": [
+      {
+        "title": "palette.css",
+        "text": "Raw values. Every color is written once."
+      },
+      {
+        "title": "tokens.css",
+        "text": "Meanings, such as --color-surface and --shadow-md. Light and dark switch here."
+      },
+      {
+        "title": "button.css",
+        "text": "Component tokens, such as --button-face. Variants and states only change these."
+      }
+    ]
+  }
+}

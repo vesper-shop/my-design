@@ -1,0 +1,11 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="popover-content"] {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    width: 20rem;
+    max-width: calc(100vw - 2rem);
+    padding: 16px;
+  }
+}

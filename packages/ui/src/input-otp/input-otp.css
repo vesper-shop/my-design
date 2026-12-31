@@ -1,0 +1,23 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="otp-input-group"] {
+    display: flex;
+    gap: 6px;
+  }
+  [data-slot="otp-input-slot"] {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    font: var(--weight-medium) var(--text-heading) var(--font-mono);
+  }
+  [data-slot="otp-input-slot"][data-fake-caret]::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 18px;
+    background: currentColor;
+  }
+}

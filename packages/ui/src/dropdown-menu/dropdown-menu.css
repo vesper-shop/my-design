@@ -1,0 +1,9 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="menu-item"][data-destructive] {
+    color: var(--color-error);
+  }
+  [data-slot="menu-content"] {
+    min-width: 10rem;
+  }
+}

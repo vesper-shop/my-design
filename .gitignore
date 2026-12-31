@@ -1,6 +1,7 @@
 .idea
 node_modules/
 dist/
+*.tgz
 *.tsbuildinfo
 .DS_Store
 .env
@@ -12,4 +13,9 @@ dist/
 .wrangler/
 coverage/
 .lighthouseci/
-tests/.results/
+.results/
+
+# Generated from apps/site/art by scripts/assets.ts
+apps/site/public/art/
+apps/site/public/stickers/
+apps/site/telegram/

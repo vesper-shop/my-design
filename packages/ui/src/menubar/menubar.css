@@ -1,0 +1,13 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="menubar"] {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-lg);
+  }
+  [data-slot="menubar"] > [data-slot="menu-trigger"] {
+    width: auto;
+    padding-inline: 12px;
+  }
+}

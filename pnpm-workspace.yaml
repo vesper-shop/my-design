@@ -1,0 +1,6 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+minimumReleaseAgeExclude:
+  - "@fontsource-variable/oswald@6.0.2"
+  - "@fontsource-variable/rubik@6.0.1"

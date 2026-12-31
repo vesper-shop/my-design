@@ -1,0 +1,17 @@
+@import "@my-design/ui/styles/themes.css" layer(components);
+
+.theme-stage {
+  margin-top: 16px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+}
+.theme-stage .card-grid {
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .theme-stage {
+    margin-inline: -16px;
+    padding: 20px 16px;
+    border-radius: 0;
+  }
+}

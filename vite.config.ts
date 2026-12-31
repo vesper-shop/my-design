@@ -1,88 +1,46 @@
 import { defineConfig } from "vite-plus";
-import react from "@vitejs/plugin-react";
-import { pageMetadata, sharingPages, resolvePage } from "./src/lib/metadata";
 
-import { renderMarkdown, renderMetadata, siteUrl } from "./scripts/site-metadata";
+const ignorePatterns = ["**/dist/**", "**/node_modules/**", ".idea/**"];
+
+const restrictedImports = (group: string[], message: string): ["error", object] => [
+  "error",
+  { patterns: [{ group, message }] },
+];
 
 export default defineConfig({
   lint: {
     options: { typeAware: true, typeCheck: true },
-    ignorePatterns: ["dist/**", "node_modules/**", ".idea/**"],
-  },
-  fmt: { ignorePatterns: ["dist/**", "node_modules/**", ".idea/**"] },
-  test: {
-    include: ["tests/**/*.test.ts"],
-    // Let jsdom provide browser storage instead of Node's experimental storage.
-    execArgv: ["--no-experimental-webstorage"],
-    coverage: {
-      provider: "v8",
-      include: ["src/**/*.{ts,tsx}"],
-      reporter: ["text", "json-summary", "html"],
-    },
-  },
-  plugins: [
-    react(),
-    {
-      name: "showcase-metadata",
-      transformIndexHtml: {
-        order: "pre",
-        handler: (html, context) => {
-          const url = new URL(context.originalUrl ?? context.path, "https://local.invalid");
-          const page = resolvePage(url.pathname, url.search);
-          return renderMetadata(html, page.locale, page.route);
+    ignorePatterns,
+    overrides: [
+      {
+        files: ["packages/ui/src/**"],
+        rules: {
+          "no-restricted-imports": restrictedImports(
+            ["**/apps/**", "@my-design/**", "@ui/**"],
+            "The component package does not know the site. Import its own files by relative path.",
+          ),
         },
       },
-      generateBundle: {
-        order: "post",
-        handler(_, bundle) {
-          const index = bundle["index.html"];
-          if (!index || index.type !== "asset" || typeof index.source !== "string") {
-            throw new Error("Missing built HTML for localized sharing pages");
-          }
-          for (const page of sharingPages.filter((page) => page.path !== "/")) {
-            this.emitFile({
-              type: "asset",
-              fileName: `${page.path.slice(1)}index.html`,
-              source: renderMetadata(index.source, page.locale, page.route),
-            });
-          }
-          for (const page of sharingPages) {
-            this.emitFile({
-              type: "asset",
-              fileName: `${page.path.slice(1)}index.md`,
-              source: renderMarkdown(page.locale, page.route),
-            });
-          }
-          this.emitFile({
-            type: "asset",
-            fileName: "404.html",
-            source: index.source
-              .replace(/\s*<link rel="canonical"[^>]*>/, "")
-              .replace(
-                "<!-- site-metadata:end -->",
-                '<meta name="robots" content="noindex" />\n<!-- site-metadata:end -->',
-              ),
-          });
-          const home = pageMetadata("en");
-          this.emitFile({
-            type: "asset",
-            fileName: "llms.txt",
-            source: [
-              `# ${home.siteName}`,
-              "",
-              `> ${home.description}`,
-              "",
-              "## Pages",
-              "",
-              ...sharingPages.map(
-                (page) =>
-                  `- [${page.title}](${new URL(page.path, siteUrl).href}) (${page.locale}): ${page.description}`,
-              ),
-              "",
-            ].join("\n"),
-          });
+      {
+        files: ["packages/ui/src/*/*.tsx"],
+        excludeFiles: ["**/*.demo.tsx"],
+        rules: {
+          "no-restricted-imports": restrictedImports(
+            ["**/apps/**", "@my-design/**", "@ui/**", "**/*.doc", "**/*.demo", "**/doc", "**/docs"],
+            "Components take their text as props and do not read documentation or demos.",
+          ),
         },
       },
-    },
-  ],
+      {
+        files: ["apps/site/src/**"],
+        rules: {
+          "no-restricted-imports": restrictedImports(
+            ["@ui-sdk/**"],
+            "Use the component from @my-design/ui instead of the primitive.",
+          ),
+        },
+      },
+    ],
+  },
+  fmt: { ignorePatterns },
 });

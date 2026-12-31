@@ -1,0 +1,24 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="carousel"] {
+    width: 100%;
+    min-width: 0;
+  }
+  /* Room for the shadows of the slides, which the viewport clips. */
+  [data-slot="carousel-viewport"] {
+    margin: -8px;
+    padding: 8px;
+    scroll-padding: 8px;
+  }
+  [data-slot="carousel-content"] {
+    gap: 16px;
+  }
+  [data-slot="carousel-item"] {
+    flex-basis: min(14rem, 80%);
+  }
+  [data-slot="carousel-controls"] {
+    display: flex;
+    gap: 4px;
+    margin-top: 12px;
+  }
+}

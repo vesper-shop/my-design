@@ -1,0 +1,6 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="textarea"] {
+    resize: vertical;
+  }
+}

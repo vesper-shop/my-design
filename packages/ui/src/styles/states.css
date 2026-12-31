@@ -1,0 +1,66 @@
+/* States several components share. They win over the look of a component at rest. */
+
+/* Solid */
+:is([data-slot="checkbox"], [data-slot="radio"], [data-slot="switch"]):is(
+  [data-checked],
+  [data-indeterminate]
+),
+[data-slot="slider-indicator"],
+[data-slot="slider-thumb"],
+[data-slot="progress-indicator"],
+[data-slot="calendar-day"][data-selected]:not([data-range-middle]),
+[data-slot="message"][data-align="end"] > [data-slot="message-content"] {
+  border-color: transparent;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* Not available */
+[data-slot="button"]:not([data-pending]),
+[data-slot="toggle"],
+[data-slot="tabs-tab"],
+[data-slot="pagination-item"] > *,
+[data-slot="checkbox"],
+[data-slot="radio"],
+[data-slot="switch"],
+[data-slot="slider"],
+[data-slot="number-input"],
+[data-slot="number-input-decrement"],
+[data-slot="number-input-increment"],
+[data-slot="otp-input"],
+[data-slot="input"],
+[data-slot="textarea"],
+[data-slot="select-trigger"],
+[data-slot="input-group"],
+[data-slot="date-picker"],
+[data-slot="menu-item"],
+[data-slot="select-item"],
+[data-slot="command-item"] {
+  &[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+/* A part is not faded again inside a control that already is. */
+:is([data-slot="number-input"], [data-slot="input-group"], [data-slot="date-picker"])[data-disabled]
+  [data-disabled] {
+  opacity: 1;
+}
+
+/* Forced colors */
+@media (forced-colors: active) {
+  :is([data-slot="checkbox"], [data-slot="switch"])[data-checked],
+  [data-slot="toggle"][aria-pressed="true"],
+  [data-slot="radio-indicator"],
+  [data-slot="slider-indicator"],
+  [data-slot="slider-thumb"],
+  [data-slot="progress-indicator"] {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  [data-highlighted],
+  [data-slot="calendar-day"][data-selected],
+  [data-slot="segmented-control-item"][data-checked] {
+    outline: 2px solid Highlight;
+  }
+}

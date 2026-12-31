@@ -1,0 +1,52 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="calendar"] {
+    width: 17rem;
+  }
+  [data-slot="calendar-header"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  [data-slot="calendar-heading"] {
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+  [data-slot="calendar-grid"] {
+    width: 100%;
+    margin-top: 4px;
+    border-collapse: separate;
+    border-spacing: 2px;
+    table-layout: fixed;
+    text-align: center;
+  }
+  [data-slot="calendar-weekday"] {
+    padding: 4px 0;
+    color: var(--color-muted-foreground);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-regular);
+  }
+  [data-slot="calendar-day"] {
+    height: 36px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  [data-slot="calendar-day"]:hover,
+  [data-slot="calendar-day"]:is([data-range-middle], [data-preview]) {
+    background: var(--color-muted);
+  }
+  [data-slot="calendar-day"][data-today] {
+    border-color: var(--color-border-strong);
+  }
+  [data-slot="calendar-day"]:is([data-outside], [data-disabled], [data-unavailable]) {
+    color: var(--color-muted-foreground);
+  }
+  [data-slot="calendar-day"]:is([data-disabled], [data-unavailable]) {
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@my-design/site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/assets.ts && vp dev",
+    "build": "node scripts/assets.ts && vp build",
+    "preview": "vp preview",
+    "test": "vp test --run",
+    "test:coverage": "vp test --run --coverage",
+    "test:e2e": "playwright test",
+    "og": "node scripts/generate-og.ts",
+    "telegram": "node scripts/assets.ts --telegram",
+    "telegram:publish": "pnpm run telegram && node --env-file=.env scripts/telegram.ts"
+  },
+  "dependencies": {
+    "@lucide/solid": "1.96.0",
+    "@my-design/ui": "workspace:*",
+    "@solidjs/web": "2.0.6",
+    "solid-js": "2.0.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@solidjs/testing-library": "1.0.0-rc.2",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@types/jsdom": "30.0.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "jsdom": "31.3.0",
+    "sharp": "0.35.6"
+  }
+}

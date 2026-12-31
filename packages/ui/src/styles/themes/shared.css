@@ -1,0 +1,18 @@
+/* What every look starts from */
+:where([data-theme]) {
+  --shadow-color: black;
+  --color-raised: var(--color-surface);
+  --color-ring: var(--color-accent);
+  --color-accent-soft: color-mix(in oklab, var(--color-accent) 22%, var(--color-surface));
+  --color-primary-hover: var(--color-primary);
+  --scrim: color-mix(in srgb, var(--shadow-color) 32%, transparent);
+  --shadow-md: 0 6px 16px -4px color-mix(in srgb, var(--shadow-color) 35%, transparent);
+  --shadow-lg: 0 18px 40px -8px color-mix(in srgb, var(--shadow-color) 45%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+[data-theme] :is(.panel, [data-slot="card"], [data-slot="dialog-content"]) {
+  border-radius: var(--radius-lg);
+  corner-shape: round;
+}

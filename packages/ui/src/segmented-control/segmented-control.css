@@ -1,0 +1,49 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="segmented-control"] {
+    position: relative;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 3px;
+    border-radius: var(--radius-md);
+    background: var(--color-muted);
+    isolation: isolate;
+  }
+  [data-slot="segmented-control-item"] {
+    display: grid;
+    place-items: center;
+    min-height: calc(var(--control-height) - 6px);
+    padding: 0 12px;
+    border: 0;
+    border-radius: calc(var(--radius-md) - 3px);
+    background: none;
+    color: var(--color-muted-foreground);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  [data-slot="segmented-control-item"]:is(:hover, [data-checked]) {
+    color: var(--color-foreground);
+  }
+  [data-slot="segmented-control-indicator"] {
+    position: absolute;
+    top: var(--segmented-control-indicator-top);
+    left: var(--segmented-control-indicator-left);
+    z-index: -1;
+    width: var(--segmented-control-indicator-width);
+    height: var(--segmented-control-indicator-height);
+    border-radius: calc(var(--radius-md) - 3px);
+    background: var(--color-raised);
+    transition:
+      left var(--duration-base) var(--ease-in-out),
+      width var(--duration-base) var(--ease-in-out);
+  }
+  [data-slot="segmented-control-indicator"][data-activation-direction="none"] {
+    transition: none;
+  }
+}

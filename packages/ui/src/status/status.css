@@ -1,0 +1,22 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-tone="info"] {
+    color: var(--color-muted-foreground);
+  }
+  [data-tone="success"] {
+    color: var(--color-success);
+  }
+  [data-tone="warning"] {
+    color: var(--color-warning);
+  }
+  [data-tone="error"] {
+    color: var(--color-error);
+  }
+  [data-slot="status"],
+  [data-slot="field-error"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-small);
+  }
+}

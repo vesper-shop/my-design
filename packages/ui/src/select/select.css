@@ -1,0 +1,14 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="select-trigger"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: start;
+    cursor: pointer;
+  }
+  [data-slot="select-content"] {
+    min-width: var(--anchor-width);
+  }
+}

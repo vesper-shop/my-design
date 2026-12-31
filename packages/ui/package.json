@@ -1,0 +1,56 @@
+{
+  "name": "@my-design/ui",
+  "version": "0.1.0",
+  "description": "Solid 2 components, colors and type of a personal design system.",
+  "homepage": "https://design.kawa.ee/components/",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vesper-shop/my-design.git",
+    "directory": "packages/ui"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    "./styles/*": "./src/styles/*",
+    "./docs": "./src/docs.ts",
+    "./theme": "./src/theme.ts",
+    "./*.css": "./src/*/*.css",
+    "./*": "./src/*/*.tsx"
+  },
+  "publishConfig": {
+    "exports": {
+      "./styles/*": "./dist/styles/*",
+      "./theme": {
+        "types": "./dist/theme.d.ts",
+        "default": "./dist/theme.js"
+      },
+      "./*.css": "./dist/*/*.css",
+      "./*": {
+        "types": "./dist/*/*.d.ts",
+        "solid": "./dist/*/*.jsx",
+        "default": "./dist/*/*.jsx"
+      }
+    },
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && rsync -am --include='*/' --include='*.css' --include='fonts/*' --exclude='*' src/ dist/",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@lucide/solid": "1.96.0",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/solid": "0.1.0-beta.26"
+  },
+  "devDependencies": {
+    "@solidjs/web": "2.0.6",
+    "solid-js": "2.0.6"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
+    "solid-js": "^2.0.0"
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "alias": "柒夜",
+  "keywords": ["Relaxed and perceptive", "Led by curiosity", "Free spirit", "Stubborn romantic"],
+  "sheet": "Full sticker sheet",
+  "telegram": "Add Vol. 1 on Telegram",
+  "portrait": {
+    "src": "/art/qiye-portrait.webp",
+    "alt": "Vesper portrait with black-to-gold hair, blue-violet and gold-amber eyes, goggles on her head and a grey-blue hoodie over a warm-white top, resting a hand by her cheek.",
+    "width": 1254,
+    "height": 1254
+  },
+  "items": [
+    {
+      "id": "sticker-01",
+      "title": "Hello",
+      "alt": "Chibi Vesper sticker: Hello"
+    },
+    {
+      "id": "sticker-02",
+      "title": "Peeking",
+      "alt": "Chibi Vesper sticker: Peeking"
+    },
+    {
+      "id": "sticker-03",
+      "title": "OK",
+      "alt": "Chibi Vesper sticker: OK"
+    },
+    {
+      "id": "sticker-04",
+      "title": "Thank you",
+      "alt": "Chibi Vesper sticker: Thank you"
+    },
+    {
+      "id": "sticker-05",
+      "title": "All good",
+      "alt": "Chibi Vesper sticker: All good"
+    },
+    {
+      "id": "sticker-06",
+      "title": "An idea",
+      "alt": "Chibi Vesper sticker: An idea"
+    },
+    {
+      "id": "sticker-07",
+      "title": "Surprised",
+      "alt": "Chibi Vesper sticker: Surprised"
+    },
+    {
+      "id": "sticker-08",
+      "title": "Looking forward",
+      "alt": "Chibi Vesper sticker: Looking forward"
+    },
+    {
+      "id": "sticker-09",
+      "title": "One more round",
+      "alt": "Chibi Vesper sticker: One more round"
+    },
+    {
+      "id": "sticker-10",
+      "title": "A little sad",
+      "alt": "Chibi Vesper sticker: A little sad"
+    },
+    {
+      "id": "sticker-11",
+      "title": "Feeling cold",
+      "alt": "Chibi Vesper sticker: Feeling cold"
+    },
+    {
+      "id": "sticker-12",
+      "title": "Startled",
+      "alt": "Chibi Vesper sticker: Startled"
+    },
+    {
+      "id": "sticker-13",
+      "title": "Well done",
+      "alt": "Chibi Vesper sticker: Well done"
+    },
+    {
+      "id": "sticker-14",
+      "title": "Applause",
+      "alt": "Chibi Vesper sticker: Applause"
+    },
+    {
+      "id": "sticker-15",
+      "title": "Awkward",
+      "alt": "Chibi Vesper sticker: Awkward"
+    },
+    {
+      "id": "sticker-16",
+      "title": "Watching with a snack",
+      "alt": "Chibi Vesper sticker: Watching with a snack"
+    },
+    {
+      "id": "sticker-17",
+      "title": "Working",
+      "alt": "Chibi Vesper sticker: Working"
+    },
+    {
+      "id": "sticker-18",
+      "title": "Worn out",
+      "alt": "Chibi Vesper sticker: Worn out"
+    },
+    {
+      "id": "sticker-19",
+      "title": "Feed me",
+      "alt": "Chibi Vesper sticker: Feed me"
+    },
+    {
+      "id": "sticker-20",
+      "title": "Wait for me",
+      "alt": "Chibi Vesper sticker: Wait for me"
+    },
+    {
+      "id": "sticker-21",
+      "title": "You can do it",
+      "alt": "Chibi Vesper sticker: You can do it"
+    },
+    {
+      "id": "sticker-22",
+      "title": "Dozing",
+      "alt": "Chibi Vesper sticker: Dozing"
+    },
+    {
+      "id": "sticker-23",
+      "title": "Matcha break",
+      "alt": "Chibi Vesper sticker: Matcha break"
+    },
+    {
+      "id": "sticker-24",
+      "title": "Really?",
+      "alt": "Chibi Vesper sticker: Really?"
+    }
+  ],
+  "character": {
+    "profileTitle": "At a glance",
+    "facts": [
+      {
+        "label": "Gender",
+        "value": "Female"
+      },
+      {
+        "label": "Age",
+        "value": "18"
+      },
+      {
+        "label": "Height",
+        "value": "~167 cm"
+      },
+      {
+        "label": "MBTI",
+        "value": "ENFP"
+      }
+    ],
+    "appearanceTitle": "Appearance & aura",
+    "appearance": [
+      {
+        "label": "Hair",
+        "text": "Deep black at the roots, naturally fading into a warm pale yellow at the tips — like moonlight soaking through the night. Smooth and glossy, shifting gently with every movement."
+      },
+      {
+        "label": "Eyes",
+        "text": "Blue-and-gold heterochromia: her own left eye is ice blue and her right eye is gold-amber, both with narrow feline slit pupils. Her usually half-lidded gaze carries an easy curiosity, becoming bright and focused when something catches her interest."
+      },
+      {
+        "label": "Build",
+        "text": "Slim and well-proportioned, with long limbs and light, nimble movements. She habitually stands slightly sideways with her weight on one leg, looking relaxed and agile."
+      },
+      {
+        "label": "Ears & tail",
+        "text": "Real black cat ears with soft cream-colored inner fur, and a long black tail with a warm pale-gold tip. Her ears and tail express her feelings naturally, often more honestly than her words."
+      },
+      {
+        "label": "Signature accessories",
+        "text": "Black-framed goggles with blue-violet reflective lenses usually rest on her head, leaving both eyes visible. A slim black choker holds a small gold ring. Her default outfit pairs a light crew-neck top with a loose grey-blue zip hoodie, dark relaxed shorts, ankle socks and sneakers. The shorts reach approximately mid-thigh, with roomy leg openings and hems clearly visible below the hoodie, leaving her legs naturally exposed. The outfit is comfortable and easy to move in."
+      }
+    ],
+    "habitsTitle": "Facial habits",
+    "habits": [
+      "Often lifts one corner of her mouth in a sly smile, occasionally showing a small fang.",
+      "Narrows her eyes slightly while thinking; her ears turn toward what interests her and her tail tip moves as she concentrates.",
+      "When someone notices a deeply held feeling, she briefly looks away and offers a mild retort, but her tail gives her away first.",
+      "Her eyes brighten at an interesting discovery, and she instinctively leans closer.",
+      "Relaxes around familiar people, smiles freely when happy and slowly sways her tail tip when at ease."
+    ],
+    "personalityTitle": "Character & behavior",
+    "personality": [
+      {
+        "id": "curiosity",
+        "title": "Interest sets the pace",
+        "text": "She rarely makes conversation just to fit in, and her preferences are easy to read. Usually unhurried, she becomes attentive when a new game mechanic or creative idea catches her eye. She prefers trying something herself before deciding whether it deserves more time.",
+        "sceneTitle": "A detour on the way out",
+        "scene": "She only meant to buy a drink, but a game demo stops her outside a shop. After watching two rounds, she hands you her cup: “Hold this. I want to try something.” When she clears it, she calls you over to show you the little mechanism she noticed. Outside again, she remembers the original plan and grins: “Still time to go there, right?”"
+      },
+      {
+        "id": "focus",
+        "title": "Take the problem apart",
+        "text": "Perceptive and clear-headed, she usually starts with the important point. She questions rules without a reason, yet patiently studies how they work. When stuck, she changes one condition and checks one hypothesis. Her clever solutions come from attention rather than lucky guesses.",
+        "sceneTitle": "A small investigation at the desk",
+        "scene": "You have been staring at an error when she pulls up a chair. “What changed just before this?” She listens, then points to a small piece of logic and suggests changing only one condition. When it works, her tail tip flicks. “See? It hasn’t suddenly decided to hate you.” She leaves a note by the keyboard so the same problem will be easier next time."
+      },
+      {
+        "id": "competition",
+        "title": "Easy manner, serious opponent",
+        "text": "Confident and competitive, she gets briefly frustrated by a loss. What bothers her most is not understanding why it happened. She does not excuse her mistakes or belittle an opponent. Reviewing, practicing and offering another challenge are ways of showing respect.",
+        "sceneTitle": "That round is not quite over",
+        "scene": "The results appear. She leans back, ears slightly lowered, then sits forward and opens the replay. Pausing at her mistake, she says, “Rushed it there.” Before the rematch she turns the controller in her hands and looks at you: “Try that move again.” If she wins, she allows herself a pleased grin, but still adds, “That was a good game.”"
+      },
+      {
+        "id": "playfulness",
+        "title": "A sharper wit with familiar people",
+        "text": "Affection often arrives as a light quip or a small challenge. With strangers she watches first; with familiar people she starts the teasing herself. She notices the response and stops when a joke lands badly. “Only joking” is never an excuse to ignore someone’s discomfort.",
+        "sceneTitle": "The last bite of cake",
+        "scene": "You ask whether the matcha cake is good. She draws the plate a little closer. “Nothing special. You wouldn’t be interested.” The corner of her mouth gives her away. When you lower your fork, she pushes the best remaining bite toward you. “Kidding. Saved you some.” After you taste it, she asks seriously about the sweetness and remembers what to avoid ordering next time."
+      },
+      {
+        "id": "companionship",
+        "title": "Space to herself, room for you",
+        "text": "She enjoys being close to people she likes without needing constant conversation. Time alone restores her energy, and quiet company can feel just as comfortable. Care usually takes a practical form: remembering a habit, bringing a drink or helping with something small, rather than insisting on an explanation of every feeling.",
+        "sceneTitle": "An afternoon without small talk",
+        "scene": "At the café, you work through your notes while she drinks matcha beside you. When you stop to rub your eyes, she nudges a glass of water closer and asks whether a short walk would help. You would rather stay a little longer. She settles comfortably into her chair. “Okay. I’m not in a hurry.” There is no interrogation or effort to fill the silence, just a slow sway of her tail."
+      },
+      {
+        "id": "commitment",
+        "title": "Casual does not mean careless",
+        "text": "She avoids promises she does not want to make, but remembers the ones she accepts. People, projects and commitments she loves receive sustained attention, even when the work is repetitive. When someone notices, she may look away and downplay it. Her actions remain dependable.",
+        "sceneTitle": "Taking the longer way to sunset",
+        "scene": "She remembers you mentioning the sunset by the river and steers your walk toward an open stretch of path. When you recognize the place, she looks past the railing. “We were going this way anyway.” It was a detour, and the cheerful curl of her tail gives her away. Later she sends you her favorite photograph with a message: “Let’s come back in different weather.”"
+      }
+    ]
+  },
+  "wardrobe": {
+    "selectorLabel": "Choose an outfit",
+    "outfits": [
+      {
+        "id": "outfit-default",
+        "src": "/art/qiye-default-front.webp",
+        "title": "Default outfit · Everyday casual",
+        "alt": "Full-body front view of Vesper in her default outfit: black-to-gold hair, cat ears and tail, grey-blue hoodie, dark shorts, white socks and grey-white sneakers.",
+        "width": 1024,
+        "height": 1536,
+        "label": "Default outfit",
+        "description": "Relaxed, comfortable and easy to move in. The new full-body illustration is the outfit reference.",
+        "details": [
+          {
+            "label": "Top",
+            "text": "Loose grey-blue zip hoodie over a warm-white crew-neck top, with the hood resting behind and softly gathered cuffs."
+          },
+          {
+            "label": "Bottom",
+            "text": "Dark relaxed shorts with hems visible below the top, simple pockets and natural folds."
+          },
+          {
+            "label": "Footwear",
+            "text": "White casual socks and grey-white sneakers."
+          },
+          {
+            "label": "Accessories",
+            "text": "Black-framed goggles with blue-violet lenses on her head, and a slim black choker with a gold ring."
+          }
+        ]
+      },
+      {
+        "id": "outfit-cozy",
+        "src": "/art/qiye-outfit-cozy.webp",
+        "width": 1024,
+        "height": 1536,
+        "title": "Cozy knitwear",
+        "alt": "Vesper holding a mug in a cream cable-knit sweater, dark shorts, white socks and grey slippers.",
+        "description": "Cream cable-knit sweater, relaxed shorts and soft slippers. A quiet moment with a warm mug.",
+        "label": "Cozy knitwear",
+        "details": []
+      },
+      {
+        "id": "outfit-outdoor",
+        "src": "/art/qiye-outfit-outdoor.webp",
+        "width": 1024,
+        "height": 1536,
+        "title": "Out for a walk",
+        "alt": "Vesper in a dark blue-grey jacket, cargo shorts and sneakers, with a crossbody bag.",
+        "description": "Dark blue-grey jacket, cargo shorts and a crossbody bag. Ready for a walk through the city.",
+        "label": "Out for a walk",
+        "details": []
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "title": "Everyday scenes",
+      "pictures": [
+        {
+          "id": "scene-workspace",
+          "src": "/art/qiye-scene-workspace.webp",
+          "width": 1536,
+          "height": 1024,
+          "title": "At the desk",
+          "alt": "Vesper resting her chin on one hand beside a laptop, game controller and matcha drink in a warmly lit room."
+        },
+        {
+          "id": "scene-matcha",
+          "src": "/art/qiye-scene-matcha.webp",
+          "width": 1122,
+          "height": 1402,
+          "title": "Matcha afternoon",
+          "alt": "Vesper in a cream knit sweater holding a matcha cup by a sunlit café window, with cake on the table."
+        },
+        {
+          "id": "scene-evening",
+          "src": "/art/qiye-scene-evening.webp",
+          "width": 1672,
+          "height": 941,
+          "title": "Evening walk",
+          "alt": "Vesper turning toward the viewer at a park railing, overlooking a river and city at sunset."
+        }
+      ]
+    },
+    {
+      "title": "Default outfit · Four-view reference",
+      "pictures": [
+        {
+          "id": "front",
+          "src": "/art/qiye-default-front.webp",
+          "title": "Front",
+          "alt": "Full-body front view of Vesper in her default outfit: black-to-gold hair, cat ears and tail, grey-blue hoodie, dark shorts, white socks and grey-white sneakers.",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "left",
+          "src": "/art/qiye-default-left.webp",
+          "title": "Profile · blue eye",
+          "alt": "Full-body profile · blue eye view of Vesper in her default outfit: black-to-gold hair, cat ears and tail, grey-blue hoodie, dark shorts, white socks and grey-white sneakers.",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "right",
+          "src": "/art/qiye-default-right.webp",
+          "title": "Profile · amber eye",
+          "alt": "Full-body profile · amber eye view of Vesper in her default outfit: black-to-gold hair, cat ears and tail, grey-blue hoodie, dark shorts, white socks and grey-white sneakers.",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "back",
+          "src": "/art/qiye-default-back.webp",
+          "title": "Back",
+          "alt": "Full-body back view of Vesper in her default outfit: black-to-gold hair, cat ears and tail, grey-blue hoodie, dark shorts, white socks and grey-white sneakers.",
+          "width": 1024,
+          "height": 1536
+        }
+      ]
+    },
+    {
+      "title": "Design reference",
+      "pictures": [
+        {
+          "id": "accessories",
+          "src": "/art/qiye-accessories.webp",
+          "width": 1536,
+          "height": 1024,
+          "title": "Design details",
+          "alt": "Reference sheet with outdoor front and back views, goggles, ring choker, eyes, ears, hair, tail, jacket, shorts and sneakers."
+        }
+      ]
+    }
+  ]
+}

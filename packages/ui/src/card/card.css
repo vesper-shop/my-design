@@ -1,0 +1,26 @@
+@layer ui-sdk, theme, base, components.shared, components.parts, components.states;
+@layer components.parts {
+  [data-slot="card"] {
+    display: grid;
+    gap: 16px;
+  }
+  [data-slot="card-header"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+  }
+  [data-slot="card-description"] {
+    grid-column: 1;
+  }
+  [data-slot="card-action"] {
+    grid-area: 1 / 2 / span 2;
+  }
+  [data-slot="card-action"]:has(> [data-size="icon"]) {
+    margin: -4px -8px;
+  }
+  [data-slot="card-footer"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}

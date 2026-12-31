@@ -1,0 +1,80 @@
+/* Furbobo Gossip: warm paper, orange, and hard ink shadows */
+@import "./shared.css";
+
+[data-theme="furbobo-gossip"] {
+  --color-background: light-dark(#eeebea, #1d1a19);
+  --color-surface: light-dark(#fbfaf9, #2b2624);
+  --color-muted: light-dark(#e4e0dd, #3a3431);
+  --color-border: light-dark(#c9c5c2, #4c4542);
+  --color-border-strong: light-dark(#8f8782, #8f8782);
+  --color-foreground: light-dark(#3a3330, #f1ece8);
+  --color-muted-foreground: light-dark(#5f5a57, #b5ada8);
+  --color-primary: light-dark(#ee8d23, #ee8d23);
+  --color-primary-foreground: light-dark(#2b2320, #2b2320);
+  --color-accent: light-dark(#b86200, #fdc972);
+  --color-success: light-dark(#2f6d3a, #8fd19a);
+  --color-warning: light-dark(#8a4a00, #fdc972);
+  --color-error: light-dark(#b3322a, #ff958a);
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --font-sans: system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --weight-medium: 600;
+  --weight-strong: 700;
+  --ink: light-dark(#413835, #000000);
+  --dots: radial-gradient(
+    circle,
+    light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.05)) 1.4px,
+    transparent 1.8px
+  );
+}
+@scope ([data-theme="furbobo-gossip"]) to ([data-theme]) {
+  :scope {
+    background-image: var(--dots);
+    background-size: 8px 8px;
+  }
+  :is([data-slot="card"], [data-slot="dialog-content"]) {
+    box-shadow: 3px 4px 0 var(--ink);
+  }
+  [data-slot="button"]:not([data-variant="ghost"], [data-variant="link"]) {
+    border-radius: var(--radius-full);
+  }
+  [data-slot="button"][data-variant="default"] {
+    --button-edge: var(--ink);
+
+    border-width: 2px;
+    box-shadow: 2px 3px 0 var(--ink);
+  }
+  [data-slot="button"][data-variant="default"]:active {
+    box-shadow: none;
+    translate: 2px 3px;
+  }
+  [data-slot="tabs-list"] {
+    gap: 4px;
+    border: 0;
+  }
+  [data-slot="tabs-tab"] {
+    position: relative;
+    min-width: 6.5rem;
+    min-height: 30px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+  }
+  [data-slot="tabs-tab"][data-selected] {
+    border-color: var(--ink);
+    background: var(--color-primary);
+    box-shadow: 1px 2px 0 var(--ink);
+    color: var(--color-primary-foreground);
+  }
+  [data-slot="tabs-tab"][data-selected]::after {
+    position: absolute;
+    bottom: -8px;
+    left: calc(50% - 6px);
+    border-top: 7px solid var(--ink);
+    border-inline: 6px solid transparent;
+    content: "";
+  }
+  [data-slot="tabs-indicator"] {
+    display: none;
+  }
+}
