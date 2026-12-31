@@ -33,7 +33,7 @@ pnpm run dev
 | `apps/site/scripts/`      | Sticker images, sharing images, Telegram export  |
 | `apps/site/tests/`        | Unit and browser tests                           |
 
-`packages/ui` is the npm package `@my-design/ui`; its [README](packages/ui/README.md) shows how to install it. `pnpm pack` there builds compiled types, JSX for the Solid compiler and the styles, without documentation or demos. The package is MIT licensed; the art and stickers are not part of it. It is not published yet.
+`packages/ui` is the npm package `@my-design/ui`; its [README](packages/ui/README.md) shows how to install it. `pnpm pack` there builds compiled types, JSX for the Solid compiler and the styles, without documentation or demos. The package is MIT licensed; the art and stickers are not part of it.
 
 See [AGENTS.md](AGENTS.md) for contribution rules and [docs/DESIGN.md](docs/DESIGN.md) for the design contract. The `commit-ci` workflow checks, tests and builds pull requests.
 
@@ -44,6 +44,10 @@ Images, icons and the sitemap are committed under `apps/site/public/`. `icon-512
 ## Telegram stickers
 
 In `apps/site`, `pnpm run telegram` exports the current set as 512 px PNGs. `pnpm run telegram:publish` also creates the set with the Bot API; copy `.env.example` to `.env` and fill it in first. The `version` in `src/content/sticker-sheet.json` keeps each set apart.
+
+## Releasing the package
+
+Raise `version` in `packages/ui/package.json`, commit, then push a tag with the same number, such as `git tag v0.2.0 && git push origin v0.2.0`. The `release` workflow checks, tests, builds and publishes to npm through [trusted publishing](https://docs.npmjs.com/trusted-publishers), so no token is stored.
 
 ## Deployment
 
