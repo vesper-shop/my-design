@@ -83,7 +83,7 @@ function Settings() {
         <FieldLabel>{c().switchLabel}</FieldLabel>
         <Switch checked={reading()} onCheckedChange={setReading} />
       </Field>
-      <p class="small muted reading-example" data-spacious={reading() ? "true" : undefined}>
+      <p class="small muted reading-example" data-spacious={reading()}>
         {c().readingSample}
       </p>
     </>

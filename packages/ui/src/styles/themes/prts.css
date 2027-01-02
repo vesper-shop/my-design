@@ -15,6 +15,7 @@
   --color-muted: light-dark(#d3d3d7, #3a3b3e);
   --color-border: light-dark(#c0c0c4, #4b4c50);
   --color-border-strong: light-dark(#8a8a8d, #7d7d80);
+  --color-control: light-dark(#747477, #86868a);
   --color-foreground: light-dark(#262b2c, #ececee);
   --color-muted-foreground: light-dark(#505354, #adafb2);
   --color-primary: light-dark(#0d7cab, #0d7cab);
@@ -58,6 +59,9 @@
     padding: 10px 24px;
     background: var(--title-bar);
     color: var(--plate-foreground);
+  }
+  [data-slot="card-header"] [data-slot="badge"][data-variant] {
+    --badge-color: var(--plate-foreground);
   }
   [data-slot="card"] > [data-slot="card-header"] > [data-slot="card-description"] {
     color: color-mix(in srgb, var(--plate-foreground) 75%, transparent);

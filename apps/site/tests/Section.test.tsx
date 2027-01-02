@@ -72,11 +72,12 @@ it("switches between the guide and the component library in the sidebar", async 
   ).getAllByRole("link");
   expect(areas.map((link) => link.getAttribute("href"))).toEqual([
     "/zh/",
+    "/zh/guide/",
     "/zh/components/",
     "/zh/themes/",
     "/zh/stickers/",
   ]);
-  expect(areas[1].getAttribute("aria-current")).toBe("page");
+  expect(areas[2].getAttribute("aria-current")).toBe("page");
   const links = within(
     screen.getByRole("navigation", { name: chineseContent.navigation.areas.components }),
   ).getAllByRole("link");

@@ -6,9 +6,13 @@ import { escapeHtml, siteUrl } from "./site-metadata.ts";
 const root = new URL("../", import.meta.url);
 const dataUrl = async (type: string, path: string) =>
   `data:${type};base64,${await readFile(new URL(path, root), "base64")}`;
-const geist = await dataUrl(
+const sans = await dataUrl(
   "font/woff2",
-  "../../packages/ui/src/fonts/geist-latin-wght-normal.woff2",
+  "../../packages/ui/src/fonts/hanken-grotesk-latin-wght-normal.woff2",
+);
+const serif = await dataUrl(
+  "font/woff2",
+  "../../packages/ui/src/fonts/source-serif-4-latin-wght-normal.woff2",
 );
 const palette = await readFile(new URL("../../packages/ui/src/styles/palette.css", root), "utf8");
 const tokens = (
@@ -70,13 +74,14 @@ try {
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.setContent(`<!doctype html><html lang="en"><head><style>
   ${palette}${tokens}
-  @font-face { font-family: Geist; src: url("${geist}"); font-weight:100 900; }
+  @font-face { font-family:"Hanken Grotesk Variable"; src:url("${sans}"); font-weight:100 900; }
+  @font-face { font-family:"Source Serif 4 Variable"; src:url("${serif}"); font-weight:200 900; }
   html,body { width:1200px; height:630px; margin:0; }
   body { box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:20px;
     padding:0 96px; background:var(--color-background); color:var(--color-foreground);
-    font-family:Geist,"PingFang SC","Noto Sans SC",sans-serif; }
+    font-family:var(--font-sans); }
   img { width:128px; height:128px; border-radius:50%; }
-  strong { margin-top:12px; font-size:72px; font-weight:600; line-height:1.1; letter-spacing:-0.03em; }
+  strong { margin-top:12px; font:var(--weight-display) 72px/1.1 var(--font-heading); letter-spacing:-0.02em; }
   h1 { margin:0; max-width:1000px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
     font-size:36px; font-weight:400; }
   p { margin:0; font-size:22px; color:var(--color-muted-foreground); }

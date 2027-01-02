@@ -42,11 +42,6 @@
   [data-slot="timeline-title"] {
     font-weight: var(--weight-medium);
   }
-  [data-slot="timeline-time"] {
-    color: var(--color-muted-foreground);
-    font-size: var(--text-caption);
-    font-variant-numeric: tabular-nums;
-  }
   [data-slot="timeline-description"] {
     flex-basis: 100%;
     color: var(--color-muted-foreground);

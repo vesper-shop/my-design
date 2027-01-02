@@ -2,7 +2,7 @@
 
 A bilingual design guide, component library and sticker page built with Solid 2, TypeScript, Vite+ and [UI SDK](https://ui-sdk.dev).
 
-`design.kawa.ee` serves the guide, `/components/` the components, `/themes/` five looks for them, and `/stickers/` Vesper's stickers and character notes.
+`design.kawa.ee` opens with a home page. `/guide/` serves the guide, `/components/` the components, `/themes/` five looks for them, and `/stickers/` Vesper's stickers and character notes.
 
 ## Development
 
@@ -20,6 +20,7 @@ pnpm run dev
 | `pnpm test`              | Run tests                                                                      |
 | `pnpm run test:coverage` | Report application coverage                                                    |
 | `pnpm test:e2e`          | Build, then smoke-test the site in Chromium                                    |
+| `pnpm test:package`      | Pack the package, install it in an empty project and build with it             |
 | `pnpm run build`         | Check, test and build `dist/`                                                  |
 | `pnpm run perf`          | Lighthouse budgets on the live site; needs the global `lhci` (`npm:@lhci/cli`) |
 | `pnpm run preview`       | Preview the production build                                                   |

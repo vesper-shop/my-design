@@ -11,6 +11,7 @@ export type { Locale } from "./locale";
 
 const routes = [
   "",
+  "guide",
   "themes",
   "stickers",
   "components",
@@ -35,12 +36,18 @@ export function findComponent(route: string) {
   return docs.find(({ id }) => route === `components/${id}`);
 }
 
-export type Area = "design" | "components" | "themes" | "stickers";
-export const areas: Area[] = ["design", "components", "themes", "stickers"];
+export type Area = "home" | "guide" | "components" | "themes" | "stickers";
+export const areas: Area[] = ["home", "guide", "components", "themes", "stickers"];
 
 export function areaOf(route: string): Area {
   const [area] = route.split("/");
-  return area === "stickers" || area === "themes" || area === "components" ? area : "design";
+  return area === "guide" || area === "components" || area === "themes" || area === "stickers"
+    ? area
+    : "home";
+}
+
+export function areaPath(locale: Locale, area: Area) {
+  return pagePath(locale, area === "home" ? "" : area);
 }
 
 export interface PageMetadata {
@@ -67,7 +74,7 @@ function pageText(locale: Locale, route: string) {
     const description = component.description[locale];
     return { heading: component.name, subtitle: description, description, image: "components" };
   }
-  if (route === "stickers" || route === "themes") {
+  if (route === "guide" || route === "stickers" || route === "themes") {
     const { title, subtitle, description } = pages[route];
     return { heading: title, subtitle, description, image: route };
   }

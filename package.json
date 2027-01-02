@@ -14,6 +14,7 @@
     "test": "vp run --filter ./apps/site test",
     "test:coverage": "vp run --filter ./apps/site test:coverage",
     "test:e2e": "vp run --filter ./apps/site test:e2e",
+    "test:package": "vp run --filter ./apps/site test:package",
     "og": "vp run --filter ./apps/site og",
     "perf": "lhci autorun"
   },

@@ -34,6 +34,8 @@ async function expectAccessible(page: Page) {
 for (const [path, lang] of [
   ["/", "en"],
   ["/zh/", "zh-CN"],
+  ["/guide/", "en"],
+  ["/zh/guide/", "zh-CN"],
   ["/components/", "en"],
   ["/themes/", "en"],
   ["/zh/themes/", "zh-CN"],
@@ -61,7 +63,7 @@ for (const { id, name } of docs) {
   });
 }
 
-for (const path of ["/", "/components/", "/themes/", "/stickers/"]) {
+for (const path of ["/", "/guide/", "/components/", "/themes/", "/stickers/"]) {
   test(`${path} accessible in light and dark`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
@@ -71,6 +73,36 @@ for (const path of ["/", "/components/", "/themes/", "/stickers/"]) {
     await expectAccessible(page);
   });
 }
+
+test("the home page leads to the library and the guide, and only they have the sidebar", async ({
+  page,
+}) => {
+  const sidebar = page.getByRole("complementary");
+  const logo = page.getByRole("link", { name: english.site.name }).locator("img");
+  for (const width of [1440, 900, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const [label, address, title] of [
+      [english.home.components, "/components/", components.labels.title],
+      [english.home.guide, "/guide/", english.pages.guide.title],
+    ]) {
+      await page.goto("/");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.site.title);
+      await expect(sidebar).toHaveCount(0);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+      ).toBeLessThanOrEqual(0);
+      const position = await logo.boundingBox();
+      await page.getByRole("link", { name: label }).click();
+      await expect(page).toHaveURL(new RegExp(`${address}$`));
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      await expect(sidebar).toBeVisible();
+      expect(await logo.boundingBox()).toEqual(position);
+    }
+  }
+  await sidebar.getByRole("link", { name: english.site.name }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.site.title);
+  await expect(sidebar).toHaveCount(0);
+});
 
 test("the component list scrolls on its own and leaves the page still", async ({ page }) => {
   await page.goto("/components/");
@@ -191,7 +223,7 @@ test("a dialog keeps focus inside and gives it back", async ({ page }) => {
 });
 
 test("a specimen opens in full and closes with Escape or a press outside", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/guide/");
   const [sample] = english.samples;
   assert.ok(sample);
   const [paragraph] = sample.paragraphs.slice(-1);
@@ -211,7 +243,7 @@ test("a specimen opens in full and closes with Escape or a press outside", async
 
 test("deleting a comment asks first", async ({ page }) => {
   const c = english.interactions;
-  await page.goto("/");
+  await page.goto("/guide/");
   const replies = page.getByRole("button", { name: new RegExp(`^${c.reply}: `) });
   const trigger = page.getByRole("button", { name: c.delete });
   const dialog = page.getByRole("alertdialog", { name: c.deleteTitle });
@@ -233,7 +265,7 @@ test("sharing shows the address to copy by hand when the clipboard is blocked", 
   await page.addInitScript(() => {
     navigator.clipboard.writeText = () => Promise.reject(new Error("Denied"));
   });
-  await page.goto("/");
+  await page.goto("/guide/");
   await page.getByRole("button", { name: c.share }).click();
   const sheet = page.getByRole("dialog", { name: c.shareTitle });
   await sheet.getByRole("button", { name: c.copyLink }).click();
@@ -253,7 +285,7 @@ test("whole-site look in the menus of other pages", async ({ page }) => {
 });
 
 test("no visible scroll bars", async ({ page }) => {
-  for (const path of ["/", "/components/scroll-area/", "/components/table/"]) {
+  for (const path of ["/", "/guide/", "/components/scroll-area/", "/components/table/"]) {
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();
     const bars = await page.evaluate(() =>

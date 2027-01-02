@@ -24,8 +24,10 @@
   [data-slot="toggle"]:not([aria-label]) {
     padding-inline: 12px 16px;
   }
-  [data-slot="toggle"]:hover {
-    --toggle-face: var(--color-muted);
+  @media (hover: hover) {
+    [data-slot="toggle"]:hover {
+      --toggle-face: var(--color-muted);
+    }
   }
   [data-slot="toggle"][aria-pressed="true"] {
     --toggle-color: var(--color-foreground);

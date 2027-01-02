@@ -72,7 +72,7 @@
   }
   [data-size="reading"] [data-slot="dialog-title"] {
     font-size: var(--text-section);
-    font-weight: var(--weight-strong);
+    font-weight: var(--weight-display);
   }
   [data-slot="dialog-footer"] {
     display: flex;

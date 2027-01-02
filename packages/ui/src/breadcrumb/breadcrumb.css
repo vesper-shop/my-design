@@ -15,8 +15,10 @@
     color: var(--color-muted-foreground);
     text-decoration: none;
   }
-  [data-slot="breadcrumb-link"]:hover {
-    color: var(--color-foreground);
+  @media (hover: hover) {
+    [data-slot="breadcrumb-link"]:hover {
+      color: var(--color-foreground);
+    }
   }
   [data-slot="breadcrumb-separator"] {
     display: grid;

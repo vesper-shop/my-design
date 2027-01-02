@@ -42,6 +42,7 @@ export default defineConfig({
           }
           // Without these the browser finds the script of an area only after running the main one.
           const areaFiles = (route: string) => {
+            if (route.startsWith("documents/")) return "";
             const name = `${areaOf(route)}Page`.toLowerCase();
             const area = Object.values(bundle).find(
               (file) => file.type === "chunk" && file.name.toLowerCase() === name,
@@ -55,6 +56,7 @@ export default defineConfig({
               .join("\n");
           };
           const html = Buffer.from(index.source).toString();
+          index.source = html.replace("</head>", `${areaFiles("")}</head>`);
           for (const page of sharingPages.filter((page) => page.path !== "/")) {
             this.emitFile({
               type: "asset",

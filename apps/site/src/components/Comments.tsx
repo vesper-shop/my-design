@@ -167,7 +167,7 @@ export function Comments() {
       <ul class="plain-list comment-thread">
         <For each={shown()} keyed={(comment) => comment.id}>
           {(comment) => (
-            <li class={comment().replyTo ? "comment-reply" : undefined}>
+            <li class={{ "comment-reply": comment().replyTo !== "" }}>
               <Avatar size="sm" aria-hidden="true">
                 <AvatarFallback>{comment().name.slice(0, 1)}</AvatarFallback>
               </Avatar>

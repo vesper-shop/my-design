@@ -2,48 +2,65 @@
 @layer components.parts {
   [data-slot="badge"] {
     --badge-color: var(--color-foreground);
+    --badge-dot: currentColor;
     --badge-edge: transparent;
     --badge-face: var(--color-muted);
+    --badge-inset: 8px;
 
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     min-height: 22px;
-    padding: 0 8px;
+    padding: 0 var(--badge-inset);
     border: 1px solid var(--badge-edge);
     border-radius: var(--radius-full);
     background: var(--badge-face);
     color: var(--badge-color);
     font-size: var(--text-caption);
-    font-weight: var(--weight-medium);
     white-space: nowrap;
   }
   [data-slot="badge"] svg {
     width: 12px;
     height: 12px;
-  }
-  [data-slot="badge"][data-variant="default"] {
-    --badge-color: var(--color-primary-foreground);
-    --badge-face: var(--color-primary);
+    color: var(--badge-dot);
   }
   [data-slot="badge"][data-variant="outline"] {
     --badge-edge: var(--color-border);
     --badge-face: transparent;
   }
+  /* A state is a word beside a dot, or beside its icon. */
   [data-slot="badge"]:is(
+    [data-variant="default"],
     [data-variant="success"],
     [data-variant="warning"],
     [data-variant="destructive"]
   ) {
-    --badge-face: color-mix(in srgb, currentColor 10%, transparent);
+    --badge-color: var(--color-muted-foreground);
+    --badge-face: transparent;
+    --badge-inset: 0;
+  }
+  [data-slot="badge"]:is(
+      [data-variant="default"],
+      [data-variant="success"],
+      [data-variant="warning"],
+      [data-variant="destructive"]
+    ):not(:has(svg))::before {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--badge-dot);
+    content: "";
+  }
+  [data-slot="badge"][data-variant="default"] {
+    --badge-dot: var(--color-primary);
   }
   [data-slot="badge"][data-variant="success"] {
-    --badge-color: var(--color-success);
+    --badge-dot: var(--color-success);
   }
   [data-slot="badge"][data-variant="warning"] {
-    --badge-color: var(--color-warning);
+    --badge-dot: var(--color-warning);
   }
   [data-slot="badge"][data-variant="destructive"] {
-    --badge-color: var(--color-error);
+    --badge-dot: var(--color-error);
   }
 }

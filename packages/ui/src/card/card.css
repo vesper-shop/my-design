@@ -2,6 +2,7 @@
 @layer components.parts {
   [data-slot="card"] {
     display: grid;
+    align-content: start;
     gap: 16px;
   }
   [data-slot="card-header"] {

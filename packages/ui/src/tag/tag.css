@@ -27,8 +27,10 @@
     color: var(--color-muted-foreground);
     cursor: pointer;
   }
-  :is([data-slot="tag-remove"], [data-slot="combobox-chip-remove"]):hover {
-    color: var(--color-foreground);
+  @media (hover: hover) {
+    :is([data-slot="tag-remove"], [data-slot="combobox-chip-remove"]):hover {
+      color: var(--color-foreground);
+    }
   }
   :is([data-slot="tag-remove"], [data-slot="combobox-chip-remove"]) svg {
     width: 12px;

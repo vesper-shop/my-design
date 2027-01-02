@@ -68,7 +68,7 @@ export function DocumentPage(props: { document: Document }) {
       <nav class="split-row document-toolbar" aria-label={labels().title}>
         <Button
           variant="ghost"
-          render={(part) => <a {...part} href={`${pagePath(locale())}#specimens`} />}
+          render={(part) => <a {...part} href={`${pagePath(locale(), "guide")}#specimens`} />}
         >
           <ArrowLeft aria-hidden="true" />
           {labels().back}

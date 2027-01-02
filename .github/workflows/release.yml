@@ -27,5 +27,8 @@ jobs:
       - name: Check, test and build
         run: pnpm build
 
+      - name: Install the packed package in an empty project
+        run: pnpm test:package
+
       - name: Publish to npm
         run: pnpm --filter @my-design/ui publish --no-git-checks

@@ -7,6 +7,7 @@
   --color-muted: light-dark(#e3eaed, #262932);
   --color-border: light-dark(#c3ccd0, #3b3e44);
   --color-border-strong: light-dark(#6f7c82, #80878b);
+  --color-control: light-dark(#6f7c82, #80878b);
   --color-foreground: light-dark(#16303d, #d7e8f2);
   --color-muted-foreground: light-dark(#4f6266, #93a6a9);
   --color-primary: light-dark(#0f7480, #216985);
@@ -29,8 +30,10 @@
   :scope {
     background-image: linear-gradient(var(--mist), transparent 22rem);
   }
-  [data-slot="card"]:hover {
-    border-color: var(--color-border-strong);
+  @media (hover: hover) {
+    [data-slot="card"]:hover {
+      border-color: var(--color-border-strong);
+    }
   }
   :is([data-slot="card-title"], [data-slot="dialog-title"]) {
     color: var(--color-accent);
@@ -43,8 +46,10 @@
     --button-face: var(--panel);
     --button-face-hover: var(--panel);
   }
-  [data-slot="button"][data-variant="default"]:hover {
-    box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  @media (hover: hover) {
+    [data-slot="button"][data-variant="default"]:hover {
+      box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 45%, transparent);
+    }
   }
   [data-slot="button"][data-variant="ghost"] {
     --button-color: var(--color-accent);
@@ -58,8 +63,10 @@
     border: 1px solid var(--color-border);
     background: var(--color-surface);
   }
-  [data-slot="tabs-tab"]:hover {
-    border-color: var(--color-accent);
+  @media (hover: hover) {
+    [data-slot="tabs-tab"]:hover {
+      border-color: var(--color-accent);
+    }
   }
   [data-slot="tabs-tab"][data-selected] {
     border-color: var(--color-accent);

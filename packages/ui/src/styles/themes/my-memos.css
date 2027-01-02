@@ -1,12 +1,58 @@
 /* My Memos: warm paper, sappanwood red and a short line under each title */
 @import "./shared.css";
 
+@font-face {
+  font-family: "Geist Variable";
+  src: url("../../fonts/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono Variable";
+  src: url("../../fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora Variable";
+  src: url("../../fonts/lora-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora Variable";
+  src: url("../../fonts/lora-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  size-adjust: 102.19%;
+  ascent-override: 98.35%;
+  descent-override: 28.87%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Lora Fallback";
+  src: local("Georgia");
+  size-adjust: 105.93%;
+  ascent-override: 94.97%;
+  descent-override: 25.87%;
+  line-gap-override: 0%;
+}
+
 [data-theme="my-memos"] {
   --color-background: light-dark(#faf7eb, #1a1917);
   --color-surface: light-dark(#faf7eb, #1a1917);
   --color-muted: light-dark(#f5f2ec, #242220);
   --color-border: light-dark(#e8e0d0, #332f2c);
   --color-border-strong: light-dark(#d4c5a9, #46413d);
+  --color-control: light-dark(#8a7f6c, #7c756d);
   --color-foreground: light-dark(#1a1a1a, #e6e3dc);
   --color-muted-foreground: light-dark(#726e69, #9a948d);
   --color-primary: light-dark(#963c5a, #d8a0b2);
@@ -17,6 +63,14 @@
   --color-success: light-dark(#4d5e38, #a8b890);
   --color-warning: light-dark(#7a5520, #d4b88e);
   --color-error: light-dark(#a03030, #d66e6e);
+  --font-sans:
+    "Geist Variable", "Geist Fallback", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei",
+    sans-serif;
+  --font-serif:
+    "Lora Variable", "Lora Fallback", "Songti SC", "Noto Serif SC", "Source Han Serif SC",
+    "Microsoft YaHei", serif;
+  --font-mono: "Geist Mono Variable", "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+  --font-heading: var(--font-serif);
   --radius-xs: 2px;
   --radius-sm: 3px;
   --radius-md: 5px;
@@ -26,10 +80,6 @@
   --shadow-lg: 0 10px 20px -4px color-mix(in srgb, var(--shadow-color) 12%, transparent);
 }
 @scope ([data-theme="my-memos"]) to ([data-theme]) {
-  :is(h1, [data-slot="card-title"]) {
-    font-family: var(--font-serif);
-    font-weight: var(--weight-strong);
-  }
   :is(h1, [data-slot="card-title"])::after {
     display: block;
     width: 32px;
@@ -61,13 +111,14 @@
     --heatmap-empty: var(--color-border);
   }
   [data-slot="segmented-control"] {
-    padding: 0;
-    background: none;
+    box-shadow: none;
   }
   [data-slot="segmented-control-item"][data-checked] {
     color: var(--color-accent);
   }
   [data-slot="segmented-control-indicator"] {
+    top: 0;
+    height: 100%;
     border-radius: var(--radius-md);
     background: var(--color-accent-soft);
   }

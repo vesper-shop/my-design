@@ -134,7 +134,15 @@ it("keeps application colors behind declared semantic tokens", async () => {
       expect(source, `Palette boundary: ${file}`).not.toMatch(/--palette-/);
       expect(source, `Explicit color: ${file}`).not.toMatch(/#[\da-f]{3,8}\b/i);
     }
-    for (const [token] of source.matchAll(
+    const hoverQueries = /^( *)@media \(hover: hover\) \{[\s\S]*?^\1\}/gm;
+    if (file.endsWith(".css")) {
+      expect(source.replace(hoverQueries, ""), `Hover on touch: ${file}`).not.toContain(":hover");
+    }
+    // Tailwind has its own names for some tokens, so only the values are checked there.
+    const used = file.endsWith("styles/tailwind.css")
+      ? source.replace(/^ +--[\w-]+:/gm, "")
+      : source;
+    for (const [token] of used.matchAll(
       /--(?:color|font|radius|shadow|duration|text|leading|weight)-[\w-]+/g,
     )) {
       expect(declared.has(token), `Undefined ${token} in ${file}`).toBe(true);
@@ -270,6 +278,7 @@ it.each([
       expect(contrast(role, surface), `${role} on ${surface}`).toBeGreaterThanOrEqual(4.5);
     }
     expect(contrast("accent", surface), `focus ring on ${surface}`).toBeGreaterThanOrEqual(3);
+    expect(contrast("control", surface), `control on ${surface}`).toBeGreaterThanOrEqual(3);
   }
   expect(contrast("primary-foreground", "primary")).toBeGreaterThanOrEqual(4.5);
   for (const tint of tints) {

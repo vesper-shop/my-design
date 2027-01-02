@@ -3,17 +3,14 @@
   [data-slot="progress"] {
     display: grid;
     grid-template-columns: 1fr auto;
+    align-items: baseline;
     gap: 6px;
     width: 100%;
     font-size: var(--text-small);
   }
-  [data-slot="progress-value"] {
-    color: var(--color-muted-foreground);
-    font-variant-numeric: tabular-nums;
-  }
   [data-slot="progress-track"] {
     grid-column: 1 / -1;
-    height: 6px;
+    height: 2px;
     border-radius: var(--radius-full);
     background: var(--color-border);
     overflow: hidden;

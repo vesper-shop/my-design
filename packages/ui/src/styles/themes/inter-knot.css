@@ -22,6 +22,7 @@
   --color-muted: light-dark(#e4e4e4, #2b2b2b);
   --color-border: light-dark(#bdbdbd, #464646);
   --color-border-strong: light-dark(#8c8c8c, #606060);
+  --color-control: light-dark(#7e7e7e, #777777);
   --color-foreground: light-dark(#000000, #ffffff);
   --color-muted-foreground: light-dark(#4a4a4a, #b4b4b4);
   --color-primary: light-dark(#f9dc00, #f9dc00);
@@ -48,8 +49,10 @@
     border-width: 2px;
     border-bottom-right-radius: 0;
   }
-  [data-slot="card"]:hover {
-    border-color: var(--color-primary);
+  @media (hover: hover) {
+    [data-slot="card"]:hover {
+      border-color: var(--color-primary);
+    }
   }
   :is(
     [data-slot="button"],
@@ -66,8 +69,13 @@
 
     border-width: 2px;
   }
-  [data-slot="button"][data-variant="outline"]:is(:hover, [data-open]) {
+  [data-slot="button"][data-variant="outline"][data-open] {
     --button-edge: var(--color-primary);
+  }
+  @media (hover: hover) {
+    [data-slot="button"][data-variant="outline"]:hover {
+      --button-edge: var(--color-primary);
+    }
   }
   :is([data-slot="tabs-list"], [data-slot="segmented-control"]) {
     width: fit-content;
@@ -76,6 +84,7 @@
     border: 2px solid var(--color-border);
     border-radius: var(--radius-full);
     background: var(--dots), var(--color-background);
+    box-shadow: none;
     isolation: isolate;
   }
   :is([data-slot="tabs-tab"], [data-slot="segmented-control-item"]) {
@@ -97,7 +106,9 @@
   }
   [data-slot="badge"][data-variant="default"] {
     --badge-color: var(--tag-foreground);
+    --badge-dot: var(--tag-foreground);
     --badge-face: var(--tag);
+    --badge-inset: 8px;
 
     font-style: italic;
     font-weight: var(--weight-strong);

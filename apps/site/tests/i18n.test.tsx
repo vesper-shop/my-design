@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { flush } from "solid-js";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
-import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vite-plus/test";
 import { setLocale } from "../src/lib/i18n";
 import App from "../src/App";
 import { localeKey, themeKey } from "../src/lib/storage";
@@ -10,16 +10,18 @@ import chinese from "../src/content/showcase.zh.json";
 import documents from "../src/content/documents.zh.json";
 import { docs } from "@my-design/ui/docs";
 import dialog from "@ui/dialog/dialog.doc";
+import { loadPage } from "../src/lib/pages";
 import { pageMetadata, pagePath, resolvePage, sharingPages } from "../src/lib/metadata";
 
-const groups = english.navigation.groups.filter(({ area }) => area === "design");
+const groups = english.navigation.groups.filter(({ area }) => area === "guide");
 const guide = english.sections.filter(({ group }) => groups.some(({ id }) => id === group));
 
+beforeAll(() => loadPage("guide"));
 beforeEach(() => {
   document.documentElement.style.setProperty("--color-accent", "#526682");
   document.documentElement.className = "";
   localStorage.clear();
-  history.replaceState(null, "", "/");
+  history.replaceState(null, "", "/guide/");
   setLocale("en");
   document.head.innerHTML = `<meta name="description" content="">
     <meta property="og:title"><meta property="og:description"><meta property="og:locale">
@@ -57,10 +59,10 @@ it("changes live copy and metadata without discarding a comment draft", () => {
   ).toBe("/zh/documents/essay/");
   expect(document.documentElement.lang).toBe("zh-CN");
   expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
-    chinese.site.metadata,
+    chinese.pages.guide.description,
   );
   expect(localStorage.getItem(localeKey)).toBe("zh");
-  expect(document.title).toBe(`${chinese.site.name} — ${chinese.site.title.replaceAll("\n", " ")}`);
+  expect(document.title).toBe(`${chinese.pages.guide.title} — ${chinese.site.name}`);
   expect(document.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe(
     document.title,
   );
@@ -68,7 +70,7 @@ it("changes live copy and metadata without discarding a comment draft", () => {
     "zh_CN",
   );
   expect(document.querySelector('meta[name="twitter:description"]')?.getAttribute("content")).toBe(
-    chinese.site.metadata,
+    chinese.pages.guide.description,
   );
   fireEvent.click(screen.getByRole("button", { name: chinese.toolbar.switchLanguage }));
   expect(screen.getByLabelText("Message")).toBe(screen.getByDisplayValue("Keep my draft."));
@@ -77,7 +79,7 @@ it("changes live copy and metadata without discarding a comment draft", () => {
     "en_US",
   );
   expect(document.querySelector('meta[name="twitter:image:alt"]')?.getAttribute("content")).toBe(
-    pageMetadata("en").imageAlt,
+    pageMetadata("en", "guide").imageAlt,
   );
 });
 
@@ -139,7 +141,7 @@ it("switches the theme when browser storage is blocked", () => {
 
 it("links the sidebar to every chapter", () => {
   render(() => <App />);
-  expect(screen.getByRole("navigation", { name: english.navigation.areas.design })).toBeDefined();
+  expect(screen.getByRole("navigation", { name: english.navigation.areas.guide })).toBeDefined();
   for (const chapter of guide) {
     expect(screen.getByRole("link", { name: chapter.title }).getAttribute("href")).toBe(
       `#${chapter.id}`,
@@ -150,7 +152,7 @@ it("links the sidebar to every chapter", () => {
 });
 
 it("resolves every published page to its own route", () => {
-  expect(sharingPages).toHaveLength(2 * (1 + 3 + docs.length + documents.documents.length));
+  expect(sharingPages).toHaveLength(2 * (1 + 4 + docs.length + documents.documents.length));
   for (const { locale, route, path } of sharingPages) {
     expect(pagePath(locale, route)).toBe(path);
     expect(resolvePage(path)).toEqual({ locale, route });
@@ -166,7 +168,7 @@ it("resolves every published page to its own route", () => {
   });
 });
 
-it("preserves legacy document links and sends unknown addresses to the guide", () => {
+it("preserves legacy document links and sends unknown addresses home", () => {
   expect(resolvePage("/", "?document=report")).toEqual({ locale: "en", route: "documents/report" });
   for (const path of ["/documents/unknown/", "/components/unknown/", "/zh/other/"]) {
     expect(resolvePage(path).route).toBe("");
@@ -211,7 +213,7 @@ it("loads and switches locale when browser storage is blocked", async () => {
   expect(document.documentElement.lang).toBe("zh-CN");
   restored.setLocale("en");
   expect(document.documentElement.lang).toBe("en");
-  expect(location.pathname).toBe("/");
+  expect(location.pathname).toBe("/guide/");
 });
 
 it("does not suppress unexpected locale persistence errors", async () => {

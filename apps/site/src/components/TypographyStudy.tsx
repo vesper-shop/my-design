@@ -21,6 +21,7 @@ export function TypographyStudy(props: { values: Record<string, string> }) {
               <tr>
                 <td
                   style={{
+                    "font-family": `var(${row.font})`,
                     "font-size": `var(${row.size})`,
                     "line-height": `var(${row.line})`,
                     "font-weight": `var(${row.weight})`,

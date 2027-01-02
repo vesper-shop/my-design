@@ -150,67 +150,80 @@
   ],
   "colorGroups": [
     {
-      "id": "neutral",
-      "label": "中性色"
+      "id": "surface",
+      "label": "底色"
+    },
+    {
+      "id": "line",
+      "label": "线条"
+    },
+    {
+      "id": "text",
+      "label": "文字"
     },
     {
       "id": "accent",
-      "label": "强调色"
+      "label": "强调"
     },
     {
       "id": "state",
-      "label": "状态色"
+      "label": "状态"
     }
   ],
   "colors": [
     {
       "token": "--color-background",
       "role": "页面底色",
-      "group": "neutral"
+      "group": "surface"
     },
     {
       "token": "--color-surface",
       "role": "卡片、输入框、弹窗",
-      "group": "neutral"
+      "group": "surface"
     },
     {
       "token": "--color-muted",
       "role": "控件底槽、悬停和禁用",
-      "group": "neutral"
+      "group": "surface"
     },
     {
       "token": "--color-raised",
-      "role": "选中的分段",
-      "group": "neutral"
+      "role": "放在灰底上的部分",
+      "group": "surface"
     },
     {
       "token": "--color-border",
       "role": "分隔线、描边、输入框",
-      "group": "neutral"
+      "group": "line"
     },
     {
       "token": "--color-border-strong",
-      "role": "链接下划线、复选框、关着的开关",
-      "group": "neutral"
+      "role": "链接下划线、悬停的边框",
+      "group": "line"
+    },
+    {
+      "token": "--color-control",
+      "role": "复选框、关着的开关",
+      "group": "line"
     },
     {
       "token": "--color-muted-foreground",
       "role": "说明、元信息",
-      "group": "neutral"
+      "group": "text"
     },
     {
       "token": "--color-foreground",
       "role": "正文、标题",
-      "group": "neutral"
-    },
-    {
-      "token": "--color-primary",
-      "role": "主按钮、打开的开关、当前标签",
-      "group": "accent"
+      "group": "text"
     },
     {
       "token": "--color-primary-foreground",
       "role": "主按钮上的文字",
+      "group": "text"
+    },
+    {
+      "token": "--color-primary",
+      "role": "主按钮、打开的开关、当前标签",
       "group": "accent"
     },
     {
@@ -242,27 +255,27 @@
   "typography": [
     {
       "token": "--font-sans",
-      "name": "Geist",
+      "name": "Hanken Grotesk",
       "kind": "sans",
-      "role": "标题、界面和正文",
+      "role": "界面和正文",
       "sample": "14:32 部署完成，用时 48 秒",
       "detail": "会变化或需要上下对齐的数字用等宽数字。"
     },
     {
       "token": "--font-serif",
-      "name": "Lora",
+      "name": "Source Serif",
       "kind": "serif",
-      "role": "长文和引文",
+      "role": "标题、长文和引文",
       "sample": "行太长，眼睛会找不到下一行",
       "detail": "英文引文用斜体。中文没有真正的斜体，保持正体。"
     },
     {
       "token": "--font-mono",
-      "name": "Geist Mono",
+      "name": "Source Code Pro",
       "kind": "mono",
-      "role": "代码、token 和数值",
+      "role": "代码、token、数值和时间",
       "sample": "0O 1lI 8B {} => !=",
-      "detail": "标签和日期不用它。"
+      "detail": "数值和时间用小号灰字，放在所说明的内容旁边。标签仍用无衬线。"
     }
   ],
   "typeRulesTitle": "排版规则",
@@ -285,7 +298,7 @@
     },
     {
       "title": "标题",
-      "text": "不够突出时，先加大字号和上方间距。字重最高 600，不换颜色。"
+      "text": "不够突出时，先加大字号和上方间距。大标题字重 400，卡片标题 600，不换颜色。"
     },
     {
       "title": "次要文字",
@@ -462,7 +475,7 @@
     ],
     "notes": [
       "默认浅色，不跟随系统。给根元素加上 `dark` 类就切到深色。打印始终用浅色。",
-      "用 Tailwind 时，`bg-surface`、`rounded-lg` 这些类直接取这里的 token，也能盖过组件自带的样式。",
+      "用 Tailwind 时，`bg-surface`、`text-caption`、`duration-fast` 这些类直接取这里的 token，也能盖过组件自带的样式。",
       "Svelte 项目再装一个 `@ui-sdk/svelte`，并多引入 `styles/components.css`。两边的 `data-slot` 名称相同，不用重写。"
     ]
   },
@@ -473,48 +486,56 @@
       {
         "label": "页面标题",
         "size": "--text-display",
+        "font": "--font-heading",
         "line": "--leading-display",
-        "weight": "--weight-strong"
+        "weight": "--weight-display"
       },
       {
         "label": "章节标题",
         "size": "--text-section",
+        "font": "--font-heading",
         "line": "--leading-heading",
-        "weight": "--weight-strong"
+        "weight": "--weight-display"
       },
       {
         "label": "卡片标题",
         "size": "--text-heading",
+        "font": "--font-heading",
         "line": "--leading-heading",
-        "weight": "--weight-medium"
+        "weight": "--weight-strong"
       },
       {
         "label": "长文正文",
         "size": "--text-reading",
+        "font": "--font-serif",
         "line": "--leading-reading",
         "weight": "--weight-regular"
       },
       {
         "label": "界面文字",
         "size": "--text-body",
+        "font": "--font-sans",
         "line": "--leading-body",
         "weight": "--weight-regular"
       },
       {
         "label": "按钮、说明",
         "size": "--text-small",
+        "font": "--font-sans",
         "line": "--leading-small",
         "weight": "--weight-regular"
       },
       {
         "label": "代码",
         "size": "--text-code",
+        "font": "--font-mono",
         "line": "--leading-body",
         "weight": "--weight-regular"
       },
       {
         "label": "元信息",
         "size": "--text-caption",
+        "font": "--font-sans",
         "line": "--leading-small",
         "weight": "--weight-regular"
       }
@@ -645,7 +666,8 @@
   "navigation": {
     "areas": {
       "label": "全站栏目",
-      "design": "设计",
+      "home": "首页",
+      "guide": "设计",
       "components": "组件",
       "themes": "主题",
       "stickers": "贴纸"
@@ -653,12 +675,12 @@
     "groups": [
       {
         "id": "foundations",
-        "area": "design",
+        "area": "guide",
         "label": "基础"
       },
       {
         "id": "practice",
-        "area": "design",
+        "area": "guide",
         "label": "应用"
       },
       {
@@ -673,7 +695,17 @@
       }
     ]
   },
+  "home": {
+    "components": "浏览组件",
+    "guide": "查看规范",
+    "examples": "示例"
+  },
   "pages": {
+    "guide": {
+      "title": "设计规范",
+      "subtitle": "颜色、字体、间距和动效的取值与用法。",
+      "description": "My Design 的设计规范：颜色、字体、间距、层次和动效的取值与用法，以及安装方法。"
+    },
     "themes": {
       "title": "主题",
       "subtitle": "同一套组件的五种外观，只换 CSS。",

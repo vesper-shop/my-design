@@ -5,6 +5,7 @@ import { docs } from "@my-design/ui/docs";
 import { Button } from "@my-design/ui/button";
 import { CodeBlock } from "@my-design/ui/code-block";
 import { Table } from "@my-design/ui/table";
+import { createColumnCount, dealColumns } from "../lib/columns";
 import { components, content, locale, route } from "../lib/i18n";
 import { findComponent, pagePath } from "../lib/metadata";
 import { demos } from "../lib/pages";
@@ -13,13 +14,19 @@ import { matches } from "../lib/search";
 const demosOf = ({ id }: ComponentDoc<string, DemoText>) => Object.entries({ ...demos().get(id) });
 
 function Overview() {
+  const columns = createColumnCount([721, 1200]);
   const shown = () => matches().filter(({ id }) => demos().has(id));
   const groups = () =>
     Object.entries(components().groups).filter(([id]) => shown().some(({ group }) => group === id));
+  const columnsOf = (group: string) =>
+    dealColumns(
+      shown().filter((component) => component.group === group),
+      columns(),
+    );
   return (
     <>
       <header>
-        <h1 class="library-title">{components().labels.title}</h1>
+        <h1>{components().labels.title}</h1>
         <p class="page-description measure muted">{components().labels.description}</p>
       </header>
       <For each={groups()} keyed={([id]) => id}>
@@ -28,23 +35,29 @@ function Overview() {
             <h2 class="section-heading" id={group()[0]}>
               {group()[1]}
             </h2>
-            <div class="card-grid gallery">
-              <For each={shown().filter((component) => component.group === group()[0])}>
-                {(component) => {
-                  const [[, Demo]] = demosOf(component);
-                  return (
-                    <article class="gallery-item">
-                      <h3 lang="en">
-                        <a href={pagePath(locale(), `components/${component.id}`)}>
-                          {component.name}
-                        </a>
-                      </h3>
-                      <div class="demo panel">
-                        <Demo text={component.demo[locale()]} locale={locale()} />
-                      </div>
-                    </article>
-                  );
-                }}
+            <div class="gallery">
+              <For each={columnsOf(group()[0])} keyed={false}>
+                {(column) => (
+                  <div>
+                    <For each={column()}>
+                      {(component) => {
+                        const [[, Demo]] = demosOf(component);
+                        return (
+                          <article class="gallery-item">
+                            <h3 lang="en">
+                              <a href={pagePath(locale(), `components/${component.id}`)}>
+                                {component.name}
+                              </a>
+                            </h3>
+                            <div class="demo panel">
+                              <Demo text={component.demo[locale()]} locale={locale()} />
+                            </div>
+                          </article>
+                        );
+                      }}
+                    </For>
+                  </div>
+                )}
               </For>
             </div>
           </section>

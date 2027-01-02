@@ -23,3 +23,6 @@ jobs:
 
       - name: Check, test and build
         run: pnpm build
+
+      - name: Install the packed package in an empty project
+        run: pnpm test:package

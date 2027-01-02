@@ -4,6 +4,7 @@
   --palette-gray-100: #f2f1ef;
   --palette-gray-200: #e5e3e0;
   --palette-gray-300: #bab6b0;
+  --palette-gray-500: #8a857e;
   --palette-gray-600: #66625d;
   --palette-ink: #1c1a18;
   --palette-ice: #3a8aab;
@@ -20,6 +21,7 @@
   --palette-dark-raised: #3e3a36;
   --palette-dark-line: #34312d;
   --palette-dark-outline: #5a554e;
+  --palette-dark-control: #7a746b;
   --palette-dark-dim: #a8a299;
   --palette-dark-text: #eeebe6;
   --palette-dark-ice: #7cc0dc;

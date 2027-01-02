@@ -1,16 +1,13 @@
 import { createEffect, For, Show } from "solid-js";
-import { Languages, Moon, Sun } from "@lucide/solid";
-import { IconButton } from "@my-design/ui/icon-button";
-import { components, content, locale, route, setLocale } from "../lib/i18n";
-import { areaOf, areas, pagePath } from "../lib/metadata";
+import { components, content, locale, route } from "../lib/i18n";
+import { areaOf, pagePath } from "../lib/metadata";
 import { matches, query } from "../lib/search";
-import { changeTheme, dark } from "../lib/theme";
 import { ComponentSearch } from "./ComponentSearch";
+import { AreaLinks, Brand, Toolbar } from "./SiteHeader";
 
 export function Sidebar() {
   let list: HTMLElement | null = null;
   const area = () => areaOf(route());
-  const areaLinks = () => content().navigation.areas;
   const linkGroups = () =>
     area() === "components"
       ? Object.entries(components().groups)
@@ -40,28 +37,16 @@ export function Sidebar() {
   });
   return (
     <aside class="sidebar">
-      <a class="sidebar-brand" href={pagePath(locale())}>
-        <img src="/avatar.webp" width={32} height={32} alt="" />
-        {content().site.name}
-      </a>
-      <nav class="sidebar-links sidebar-areas" aria-label={areaLinks().label}>
-        {areas.map((id) => (
-          <a
-            href={pagePath(locale(), id === "design" ? "" : id)}
-            aria-current={area() === id ? "page" : undefined}
-          >
-            {areaLinks()[id]}
-          </a>
-        ))}
-      </nav>
+      <Brand />
+      <AreaLinks />
       <Show when={area() === "components"}>
         <ComponentSearch />
       </Show>
       <nav
-        class="sidebar-links sidebar-navigation"
+        class="site-links sidebar-navigation"
         data-area={area()}
-        data-searching={query() && route() !== "components" ? "" : undefined}
-        aria-label={areaLinks()[area()]}
+        data-searching={query() !== "" && route() !== "components"}
+        aria-label={content().navigation.areas[area()]}
         ref={(element) => {
           list = element;
         }}
@@ -75,9 +60,9 @@ export function Sidebar() {
                   {(link) => (
                     <li>
                       <a
-                        lang={area() === "components" ? "en" : undefined}
+                        lang={area() === "components" && "en"}
                         href={link().href}
-                        aria-current={link().current ? "page" : undefined}
+                        aria-current={link().current && "page"}
                       >
                         {link().title}
                       </a>
@@ -94,20 +79,7 @@ export function Sidebar() {
           </p>
         </Show>
       </nav>
-      <div class="sidebar-footer">
-        <IconButton
-          icon={dark() ? Sun : Moon}
-          label={dark() ? content().toolbar.light : content().toolbar.dark}
-          variant="outline"
-          onClick={({ currentTarget }) => changeTheme(!dark(), currentTarget)}
-        />
-        <IconButton
-          icon={Languages}
-          label={content().toolbar.switchLanguage}
-          variant="outline"
-          onClick={() => setLocale(locale() === "en" ? "zh" : "en")}
-        />
-      </div>
+      <Toolbar />
     </aside>
   );
 }

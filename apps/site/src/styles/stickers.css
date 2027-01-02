@@ -52,8 +52,10 @@
   cursor: zoom-in;
   transition: border-color var(--duration-base) var(--ease-out);
 }
-.picture:hover {
-  border-color: var(--color-gold);
+@media (hover: hover) {
+  .picture:hover {
+    border-color: var(--color-gold);
+  }
 }
 .picture img {
   display: block;

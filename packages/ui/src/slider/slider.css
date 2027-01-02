@@ -3,13 +3,10 @@
   [data-slot="slider"] {
     display: grid;
     grid-template-columns: 1fr auto;
+    align-items: baseline;
     gap: 2px 6px;
     width: 100%;
     font-size: var(--text-small);
-  }
-  [data-slot="slider-value"] {
-    color: var(--color-muted-foreground);
-    font-variant-numeric: tabular-nums;
   }
   [data-slot="slider-control"] {
     display: grid;
@@ -21,7 +18,7 @@
   }
   [data-slot="slider-track"] {
     position: relative;
-    height: 4px;
+    height: 2px;
     border-radius: var(--radius-full);
     background: var(--color-border);
   }
@@ -30,8 +27,8 @@
     border-radius: inherit;
   }
   [data-slot="slider-thumb"] {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     border-radius: var(--radius-full);
   }
   [data-slot="slider-thumb"]:has(:focus-visible) {

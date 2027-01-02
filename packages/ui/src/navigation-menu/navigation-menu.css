@@ -20,8 +20,13 @@
     text-decoration: none;
     cursor: pointer;
   }
-  [data-slot="navigation-menu-list"] > li > :is(a, button):is(:hover, [data-open]) {
+  [data-slot="navigation-menu-list"] > li > :is(a, button)[data-open] {
     background: var(--color-muted);
+  }
+  @media (hover: hover) {
+    [data-slot="navigation-menu-list"] > li > :is(a, button):hover {
+      background: var(--color-muted);
+    }
   }
   [data-slot="navigation-menu-trigger"] svg {
     color: var(--color-muted-foreground);
@@ -76,8 +81,10 @@
     font-weight: var(--weight-medium);
     text-decoration: none;
   }
-  [data-slot="navigation-menu-content"] > [data-slot="navigation-menu-link"]:hover {
-    background: var(--color-muted);
+  @media (hover: hover) {
+    [data-slot="navigation-menu-content"] > [data-slot="navigation-menu-link"]:hover {
+      background: var(--color-muted);
+    }
   }
   [data-slot="navigation-menu-content"] > [data-slot="navigation-menu-link"] > span {
     color: var(--color-muted-foreground);

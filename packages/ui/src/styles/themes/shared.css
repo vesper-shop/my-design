@@ -2,6 +2,8 @@
 :where([data-theme]) {
   --shadow-color: black;
   --color-raised: var(--color-surface);
+  --font-heading: var(--font-sans);
+  --weight-display: var(--weight-strong);
   --color-ring: var(--color-accent);
   --color-accent-soft: color-mix(in oklab, var(--color-accent) 22%, var(--color-surface));
   --color-primary-hover: var(--color-primary);

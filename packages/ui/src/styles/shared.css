@@ -17,12 +17,14 @@
 }
 
 /* Titles and descriptions */
+[data-slot="card-title"],
+[data-slot="empty-title"],
+[data-slot="calendar-heading"],
 [data-slot="dialog-title"],
 [data-slot="alert-dialog-title"],
 [data-slot="drawer-title"],
 [data-slot="popover-title"] {
-  font-size: var(--text-heading);
-  font-weight: var(--weight-medium);
+  font: var(--weight-strong) var(--text-heading)/var(--leading-heading) var(--font-heading);
   letter-spacing: 0;
 }
 [data-slot$="-description"] {
@@ -33,6 +35,15 @@
 [data-slot="field-description"],
 [data-slot="item-description"] {
   font-size: var(--text-small);
+}
+
+/* Amounts and times beside what they measure */
+[data-slot="slider-value"],
+[data-slot="progress-value"],
+[data-slot="timeline-time"],
+[data-slot="message-footer"] {
+  color: var(--color-muted-foreground);
+  font: var(--text-caption)/var(--leading-small) var(--font-mono);
 }
 
 /* Text fields */
@@ -57,17 +68,19 @@
   color: var(--color-muted-foreground);
   opacity: 1;
 }
-:is(
-    [data-slot="input"],
-    [data-slot="textarea"],
-    [data-slot="select-trigger"],
-    [data-slot="combobox-input"],
-    [data-slot="combobox-chips"],
-    [data-slot="input-group"],
-    [data-slot="number-input-group"],
-    [data-slot="date-picker"]
-  ):hover:not([data-disabled]) {
-  border-color: var(--color-border-strong);
+@media (hover: hover) {
+  :is(
+      [data-slot="input"],
+      [data-slot="textarea"],
+      [data-slot="select-trigger"],
+      [data-slot="combobox-input"],
+      [data-slot="combobox-chips"],
+      [data-slot="input-group"],
+      [data-slot="number-input-group"],
+      [data-slot="date-picker"]
+    ):hover:not([data-disabled]) {
+    border-color: var(--color-border-strong);
+  }
 }
 /* The line takes the focus color and a faint band surrounds it. */
 :is(
@@ -158,9 +171,13 @@
   [data-slot="command-item"]
 )[data-highlighted],
 [data-slot="menu-trigger"][data-open],
-[data-slot="tree-label"]:is(:hover, [data-selected]),
-[data-slot="collapsible-trigger"]:hover {
+[data-slot="tree-label"][data-selected] {
   background: var(--color-muted);
+}
+@media (hover: hover) {
+  :is([data-slot="tree-label"], [data-slot="collapsible-trigger"]):hover {
+    background: var(--color-muted);
+  }
 }
 [data-slot="menu-trigger"] > svg:last-child,
 [data-slot="menu-item-indicator"],

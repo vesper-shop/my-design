@@ -9,8 +9,7 @@
     justify-content: space-between;
   }
   [data-slot="calendar-heading"] {
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
+    font-size: var(--text-reading);
   }
   [data-slot="calendar-grid"] {
     width: 100%;
@@ -35,12 +34,16 @@
     font-variant-numeric: tabular-nums;
     cursor: pointer;
   }
-  [data-slot="calendar-day"]:hover,
   [data-slot="calendar-day"]:is([data-range-middle], [data-preview]) {
     background: var(--color-muted);
   }
+  @media (hover: hover) {
+    [data-slot="calendar-day"]:hover {
+      background: var(--color-muted);
+    }
+  }
   [data-slot="calendar-day"][data-today] {
-    border-color: var(--color-border-strong);
+    border-color: var(--color-control);
   }
   [data-slot="calendar-day"]:is([data-outside], [data-disabled], [data-unavailable]) {
     color: var(--color-muted-foreground);

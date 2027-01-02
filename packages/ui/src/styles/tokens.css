@@ -10,6 +10,7 @@
   --color-raised: var(--palette-white);
   --color-border: var(--palette-gray-200);
   --color-border-strong: var(--palette-gray-300);
+  --color-control: var(--palette-gray-500);
   --color-muted-foreground: var(--palette-gray-600);
   --color-foreground: var(--palette-ink);
   --color-primary: var(--palette-ink);
@@ -25,16 +26,18 @@
   --color-art: var(--palette-white);
 
   --font-sans:
-    "Geist Variable", "Geist Fallback", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei",
-    sans-serif;
+    "Hanken Grotesk Variable", "Hanken Grotesk Fallback", system-ui, "PingFang SC", "Noto Sans SC",
+    "Microsoft YaHei", sans-serif;
   --font-serif:
-    "Lora Variable", "Lora Fallback", "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia,
-    serif;
-  --font-mono: "Geist Mono Variable", "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+    "Source Serif 4 Variable", "Source Serif 4 Fallback", "Songti SC", "Noto Serif SC",
+    "Source Han Serif SC", "Microsoft YaHei", serif;
+  --font-heading: var(--font-serif);
+  --font-mono:
+    "Source Code Pro Variable", "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
 
   --text-display: 3rem;
   --text-section: 1.5rem;
-  --text-heading: 1rem;
+  --text-heading: 1.125rem;
   --text-body: 0.875rem;
   --text-reading: 1rem;
   --text-small: 0.8125rem;
@@ -49,6 +52,7 @@
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-strong: 600;
+  --weight-display: var(--weight-regular);
 
   --radius-xs: 3px;
   --radius-sm: 5px;
@@ -90,6 +94,7 @@
     --color-raised: var(--palette-dark-raised);
     --color-border: var(--palette-dark-line);
     --color-border-strong: var(--palette-dark-outline);
+    --color-control: var(--palette-dark-control);
     --color-muted-foreground: var(--palette-dark-dim);
     --color-foreground: var(--palette-dark-text);
     --color-primary: var(--palette-dark-text);
@@ -121,5 +126,6 @@
   :root {
     --color-border: var(--color-muted-foreground);
     --color-border-strong: var(--color-foreground);
+    --color-control: var(--color-foreground);
   }
 }

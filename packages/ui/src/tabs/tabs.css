@@ -18,8 +18,13 @@
     white-space: nowrap;
     cursor: pointer;
   }
-  [data-slot="tabs-tab"]:is(:hover, [data-selected]) {
+  [data-slot="tabs-tab"][data-selected] {
     color: var(--color-foreground);
+  }
+  @media (hover: hover) {
+    [data-slot="tabs-tab"]:hover {
+      color: var(--color-foreground);
+    }
   }
   [data-slot="tabs-indicator"] {
     position: absolute;

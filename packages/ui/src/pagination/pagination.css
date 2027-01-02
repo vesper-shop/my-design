@@ -24,8 +24,10 @@
   [data-slot="pagination-item"] > :is(a, button) {
     cursor: pointer;
   }
-  [data-slot="pagination-item"] > :is(a, button):hover {
-    background: var(--color-muted);
+  @media (hover: hover) {
+    [data-slot="pagination-item"] > :is(a, button):hover {
+      background: var(--color-muted);
+    }
   }
   [data-slot="pagination-item"] > [data-current] {
     border-color: var(--color-border);

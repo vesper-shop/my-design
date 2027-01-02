@@ -14,9 +14,6 @@
     margin-bottom: 8px;
     color: var(--color-muted-foreground);
   }
-  [data-slot="empty-title"] {
-    font-weight: var(--weight-medium);
-  }
   [data-slot="empty"] > [data-slot="button"] {
     margin-top: 16px;
   }

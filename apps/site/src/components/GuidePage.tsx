@@ -18,14 +18,14 @@ const spacing: { kind: "compact" | "comfortable" | "generous"; gap: string }[] =
   { kind: "generous", gap: "48px" },
 ];
 
-export function DesignPage() {
+export default function GuidePage() {
   const values = createTokenValues();
   const [moved, setMoved] = createSignal(false);
   return (
     <>
       <header>
-        <h1 lang="en">{content().site.name}</h1>
-        <p class="page-description measure muted">{content().site.description}</p>
+        <h1>{content().pages.guide.title}</h1>
+        <p class="page-description measure muted">{content().pages.guide.subtitle}</p>
       </header>
       <Section id="principles">
         <RuleList rules={content().principles} columns={2} />

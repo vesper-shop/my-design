@@ -5,21 +5,19 @@
     display: inline-grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
-    gap: 2px;
     max-width: 100%;
     overflow-x: auto;
-    padding: 3px;
-    border-radius: var(--radius-md);
-    background: var(--color-muted);
+    /* A border would sit outside the area that scrolls, where the indicator cannot cover it. */
+    box-shadow: inset 0 -1px var(--color-border);
     isolation: isolate;
   }
   [data-slot="segmented-control-item"] {
     display: grid;
     place-items: center;
-    min-height: calc(var(--control-height) - 6px);
+    min-height: var(--control-height);
     padding: 0 12px;
     border: 0;
-    border-radius: calc(var(--radius-md) - 3px);
+    border-radius: var(--radius-md);
     background: none;
     color: var(--color-muted-foreground);
     text-decoration: none;
@@ -27,18 +25,22 @@
     cursor: pointer;
     transition: color var(--duration-base) var(--ease-out);
   }
-  [data-slot="segmented-control-item"]:is(:hover, [data-checked]) {
+  [data-slot="segmented-control-item"][data-checked] {
     color: var(--color-foreground);
+  }
+  @media (hover: hover) {
+    [data-slot="segmented-control-item"]:hover {
+      color: var(--color-foreground);
+    }
   }
   [data-slot="segmented-control-indicator"] {
     position: absolute;
-    top: var(--segmented-control-indicator-top);
+    bottom: 0;
     left: var(--segmented-control-indicator-left);
     z-index: -1;
     width: var(--segmented-control-indicator-width);
-    height: var(--segmented-control-indicator-height);
-    border-radius: calc(var(--radius-md) - 3px);
-    background: var(--color-raised);
+    height: 2px;
+    background: var(--color-primary);
     transition:
       left var(--duration-base) var(--ease-in-out),
       width var(--duration-base) var(--ease-in-out);

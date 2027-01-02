@@ -7,7 +7,14 @@ import chineseComponentText from "../src/content/components.zh.json" with { type
 import stickers from "../src/content/stickers.json" with { type: "json" };
 import chineseStickers from "../src/content/stickers.zh.json" with { type: "json" };
 import { docs } from "@my-design/ui/docs";
-import { areaOf, findComponent, pageMetadata, pagePath } from "../src/lib/metadata.ts";
+import {
+  areaOf,
+  areaPath,
+  areas,
+  findComponent,
+  pageMetadata,
+  pagePath,
+} from "../src/lib/metadata.ts";
 import type { Locale, PageMetadata } from "../src/lib/metadata.ts";
 import { themeKey } from "../src/lib/storage.ts";
 import { readFileSync } from "node:fs";
@@ -86,12 +93,23 @@ function stickerBlocks(locale: Locale) {
   ];
 }
 
+function siteLinks(locale: Locale) {
+  const { navigation } = locale === "zh" ? chinese : content;
+  return `<ul>${areas
+    .map(
+      (area) =>
+        `<li><a href="${areaPath(locale, area)}">${escapeHtml(navigation.areas[area])}</a></li>`,
+    )
+    .join("")}</ul>`;
+}
+
 function readableText(locale: Locale, page: PageMetadata) {
   const { principles, colors, typography } = locale === "zh" ? chinese : content;
   const blocks = [
     `<h1>${escapeHtml(page.heading)}</h1>`,
     `<p>${escapeHtml(page.subtitle)}</p>`,
-    ...(page.route
+    ...(page.route === "" ? [siteLinks(locale)] : []),
+    ...(page.route !== "guide"
       ? pageSections(locale, page.route).map(
           ({ title, description }) =>
             `<h2>${escapeHtml(title)}</h2><p>${escapeHtml(description)}</p>`,
@@ -147,10 +165,11 @@ function areaBlocks(locale: Locale, route: string) {
   ];
 }
 
+/** The home page has no text of its own, so its Markdown is the guide. */
 export function renderMarkdown(locale: Locale, route = "") {
   const page = pageMetadata(locale, route);
-  const { principles, colors, typography, typeRules, patterns, layers } =
-    locale === "zh" ? chinese : content;
+  const copy = locale === "zh" ? chinese : content;
+  const { principles, colors, typography, typeRules, patterns, layers, structure, usage } = copy;
   const { documents } = locale === "zh" ? chineseDocuments : englishDocuments;
   const blocks = documents
     .filter(({ id }) => route === `documents/${id}`)
@@ -178,9 +197,40 @@ export function renderMarkdown(locale: Locale, route = "") {
       text: `${text}\n\n${avoid}`,
     })),
   ];
+  const list = (entries: { token: string; label: string }[]) =>
+    entries.map(({ token, label }) => `- \`${token}\`: ${label}`).join("\n");
+  /** What the page shows with samples instead of words. */
+  const samples: Record<string, string[]> = {
+    typography: [
+      `### ${copy.typeScale.title}`,
+      copy.typeScale.rows
+        .map(({ label, size, line, weight }) => `- ${label}: \`${size}\` \`${line}\` \`${weight}\``)
+        .join("\n"),
+    ],
+    structure: [
+      `### ${structure.spacingTitle}`,
+      [structure.compact, structure.comfortable, structure.generous]
+        .map((text) => `- ${text}`)
+        .join("\n"),
+      `### ${structure.radiusTitle}`,
+      list(copy.radii),
+      structure.nested,
+    ],
+    layers: [
+      list(
+        layers.kinds.map(({ title, fill, shadow }) => ({ token: shadow || fill, label: title })),
+      ),
+    ],
+    motion: [list(copy.motion), copy.motionNote],
+    usage: [
+      ...usage.steps.map(({ title, code }) => `### ${title}\n\n\`\`\`\n${code}\n\`\`\``),
+      usage.notes.map((note) => `- ${note}`).join("\n"),
+    ],
+  };
   const guide = [
-    ...pageSections(locale, "").flatMap(({ id, title, description }) => [
+    ...pageSections(locale, "guide").flatMap(({ id, title, description }) => [
       `## ${title}\n\n${description}`,
+      ...(samples[id] ?? []),
       ...rules
         .filter((rule) => rule.section === id)
         .map((rule) => `### ${rule.title}\n\n${rule.text}`),
@@ -193,11 +243,12 @@ export function renderMarkdown(locale: Locale, route = "") {
       ),
       ...typography.map(({ token, name, role }) => `- \`${token}\`: ${name}, ${role}`),
     ].join("\n"),
+    `### tokens.css\n\n\`\`\`css\n${tokens.trim()}\n\`\`\``,
   ];
   return `${[
     `# ${page.heading.replaceAll("\n", " ")}`,
     `> ${page.subtitle}`,
-    ...(route ? [...areaBlocks(locale, route), ...blocks] : guide),
+    ...(route === "" || route === "guide" ? guide : [...areaBlocks(locale, route), ...blocks]),
   ].join("\n\n")}\n`;
 }
 

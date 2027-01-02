@@ -7,6 +7,8 @@ import { areaOf, findComponent, type Area } from "./metadata";
 type Demo = Component<{ text: DemoText; locale: Locale }>;
 
 const downloads = {
+  home: () => import("../components/HomePage"),
+  guide: () => import("../components/GuidePage"),
   components: () => import("../components/ComponentsPage"),
   themes: () => import("../components/ThemesPage"),
   stickers: () => import("../components/StickersPage"),
@@ -15,7 +17,7 @@ const demoDownloads = import.meta.glob<Record<string, Demo>>("@ui/*/*.demo.tsx",
   import: "default",
 });
 
-export const pages: { [area in Exclude<Area, "design">]?: Component } = {};
+export const pages: { [area in Area]?: Component } = {};
 const [demos, setDemos] = createSignal(new Map<string, Record<string, Demo>>());
 export { demos };
 
@@ -41,8 +43,8 @@ async function loadComponents(route: string) {
 
 /** What a route shows is downloaded before the route is rendered. */
 export async function loadPage(route: string) {
+  if (route.startsWith("documents/")) return;
   const area = areaOf(route);
-  if (area === "design") return;
   const [page] = await Promise.all([
     area in pages ? null : downloads[area](),
     area === "components" ? loadComponents(route) : null,

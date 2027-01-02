@@ -27,8 +27,6 @@
   }
   [data-slot="message-footer"] {
     margin-top: 4px;
-    color: var(--color-muted-foreground);
-    font-size: var(--text-caption);
   }
   [data-slot="message-input"] {
     display: flex;

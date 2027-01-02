@@ -29,9 +29,11 @@
     color: var(--color-muted-foreground);
     cursor: pointer;
   }
-  :is([data-slot="number-input-decrement"], [data-slot="number-input-increment"]):hover {
-    background: var(--color-muted);
-    color: var(--color-foreground);
+  @media (hover: hover) {
+    :is([data-slot="number-input-decrement"], [data-slot="number-input-increment"]):hover {
+      background: var(--color-muted);
+      color: var(--color-foreground);
+    }
   }
   :is([data-slot="number-input-decrement"], [data-slot="number-input-increment"]) svg {
     width: 14px;

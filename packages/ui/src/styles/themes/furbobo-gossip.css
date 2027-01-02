@@ -7,6 +7,7 @@
   --color-muted: light-dark(#e4e0dd, #3a3431);
   --color-border: light-dark(#c9c5c2, #4c4542);
   --color-border-strong: light-dark(#8f8782, #8f8782);
+  --color-control: light-dark(#847c77, #8f8782);
   --color-foreground: light-dark(#3a3330, #f1ece8);
   --color-muted-foreground: light-dark(#5f5a57, #b5ada8);
   --color-primary: light-dark(#ee8d23, #ee8d23);

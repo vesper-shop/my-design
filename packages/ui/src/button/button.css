@@ -30,8 +30,13 @@
       border-color var(--duration-fast) var(--ease-out),
       color var(--duration-fast) var(--ease-out);
   }
-  [data-slot="button"]:is(:hover, :active, [data-open], [aria-pressed="true"]) {
+  [data-slot="button"]:is(:active, [data-open], [aria-pressed="true"]) {
     background: var(--button-face-hover);
+  }
+  @media (hover: hover) {
+    [data-slot="button"]:hover {
+      background: var(--button-face-hover);
+    }
   }
   [data-slot="button"][data-variant="default"] {
     --button-color: var(--color-primary-foreground);
@@ -56,9 +61,11 @@
   [data-slot="button"][data-variant="link"] {
     --button-color: var(--color-muted-foreground);
   }
-  [data-slot="button"][data-variant="link"]:hover {
-    --button-color: var(--color-foreground);
-    text-decoration: underline;
+  @media (hover: hover) {
+    [data-slot="button"][data-variant="link"]:hover {
+      --button-color: var(--color-foreground);
+      text-decoration: underline;
+    }
   }
   [data-slot="button"][data-size="sm"] {
     --button-height: 32px;

@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Apply the My Design visual language to a page or component. Use when asked to build or restyle UI in this style.",
       "url": "/.well-known/agent-skills/apply-my-design/SKILL.md",
-      "digest": "sha256:645589523a2066d42e783b4cf12a7703bbdce6a704fb40d5a6b93a5357f4a024"
+      "digest": "sha256:a49bc0f52a198c13f77707cadf291d0623f3ee23f34c885a7b6dab1ccc2b7b27"
     }
   ]
 }

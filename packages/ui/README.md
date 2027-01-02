@@ -14,7 +14,7 @@ Import the styles once:
 
 Each component brings its own styles, so a page loads only those of the components it uses.
 
-With Tailwind 4, import `styles/tailwind.css` after `tailwindcss` instead. Tailwind's classes then use the same tokens and win over the components.
+With Tailwind 4, import `styles/tailwind.css` after `tailwindcss` instead. Tailwind's classes then use the same tokens and win over the components: `bg-surface`, `text-caption` with its line height, `font-strong`, `max-w-measure`, `rounded-lg`, `shadow-md`, `duration-fast`.
 
 ```tsx
 import { Button } from "@my-design/ui/button";

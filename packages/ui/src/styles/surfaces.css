@@ -55,6 +55,6 @@
 }
 [data-slot="checkbox"],
 [data-slot="radio"] {
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-control);
   background: var(--color-surface);
 }

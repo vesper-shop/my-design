@@ -10,6 +10,7 @@
     "test": "vp test --run",
     "test:coverage": "vp test --run --coverage",
     "test:e2e": "playwright test",
+    "test:package": "node --test tests/package.ts",
     "og": "node scripts/generate-og.ts",
     "telegram": "node scripts/assets.ts --telegram",
     "telegram:publish": "pnpm run telegram && node --env-file=.env scripts/telegram.ts"
